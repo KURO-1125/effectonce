@@ -50,6 +50,7 @@ Python/pip overhead and needed no change.
 | Five ADRs (intent vs key, effects separate from ledger, read-back, unresolved, SQLite) | [docs/adr/](docs/adr/) |
 | Guard design (one page) | [docs/GUARD.md](docs/GUARD.md) |
 | Adversarial cases: changed args, wrong target, lost receipt, budget, forged intent | [docs/ADVERSARIAL.md](docs/ADVERSARIAL.md) and [tests/test_adversarial.py](tests/test_adversarial.py) |
+| Observed tester protocol and findings log (5.5, awaiting sessions) | [docs/TESTERS.md](docs/TESTERS.md) and [docs/findings/5.5-observed-testers.md](docs/findings/5.5-observed-testers.md) |
 | Offline provider-shaped HTTP stub, SDK adapter and secret redaction | [examples/provider_shape.py](examples/provider_shape.py) and [docs/PROVIDER_EXAMPLE.md](docs/PROVIDER_EXAMPLE.md) |
 | Session log and measured evidence | [docs/evidence.md](docs/evidence.md) |
 | Published results: 10,000-run scripted matrix, live batch, baseline | [benchmarks/published/results.md](benchmarks/published/results.md) and [benchmarks/published/README.md](benchmarks/published/README.md) |
@@ -88,8 +89,9 @@ receipts, lost receipts, over-budget retries and forged intents. 149 tests pass.
 
 **Not yet** • Nothing public: no remote, no push; no PyPI release. The package and CLI were
 renamed to EffectOnce in Week 5.1, and the wheel, provider-shaped example and adversarial
-hardening are done (5.2–5.4). An external tester comes next (5.5); the public push is
-Week 6. No customer, payment or production readiness is claimed.
+hardening are done (5.2–5.4). Observed external tester sessions are next (5.5; protocol in
+[docs/TESTERS.md](docs/TESTERS.md), none recorded yet); the public push is Week 6. No
+customer, payment or production readiness is claimed.
 
 **Trade-offs** • Runs on the existing 8 GB GPU with one local Qwen3 4B request at a time.
 Scripted tests cover scale and live runs cover agent behavior. No cloud account, paid GPU
