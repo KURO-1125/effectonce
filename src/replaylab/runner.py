@@ -58,7 +58,7 @@ class CaseResult:
         return sum((Counter(self.effects_expected) - Counter(self.effects_actual)).values())
 
 
-def _build_agent(policy: str, provider: FakeProvider, max_attempts: int):
+def build_agent(policy: str, provider, max_attempts: int):
     if policy == "naive":
         return NaiveAgent(provider, max_attempts)
     if policy == "same_key":
@@ -68,18 +68,9 @@ def _build_agent(policy: str, provider: FakeProvider, max_attempts: int):
     raise ValueError(f"unknown policy {policy!r}; choose from {POLICIES}")
 
 
-def run_case(case: RefundCase, policy: str, orders: dict[str, int], max_attempts: int = 3) -> CaseResult:
-    provider = FakeProvider(orders, case.faults)
-    agent = _build_agent(policy, provider, max_attempts)
-    intents = {intent.intent_id: intent for intent in case.intents}
-
-    claims: dict[str, str] = {}
-    for intent_id in case.resolved_deliveries():
-        outcome = agent.handle_intent(intents[intent_id])
-        claims[intent_id] = outcome.claim
-        for receipt in provider.take_pending_acks():
-            agent.on_receipt(receipt)
-
+def build_case_result(
+    case: RefundCase, policy: str, provider: FakeProvider, claims: dict[str, str], callbacks: int
+) -> CaseResult:
     actual = tuple((effect.order_id, effect.amount_paise) for effect in provider.effects)
     expected = tuple((effect.order_id, effect.amount_paise) for effect in case.expect.effects)
 
@@ -100,8 +91,23 @@ def run_case(case: RefundCase, policy: str, orders: dict[str, int], max_attempts
         expected_claims=dict(case.expect.claims),
         provider_calls=provider.calls,
         lookups=provider.lookups,
-        callbacks=getattr(agent, "callbacks_received", 0),
+        callbacks=callbacks,
     )
+
+
+def run_case(case: RefundCase, policy: str, orders: dict[str, int], max_attempts: int = 3) -> CaseResult:
+    provider = FakeProvider(orders, case.faults)
+    agent = build_agent(policy, provider, max_attempts)
+    intents = {intent.intent_id: intent for intent in case.intents}
+
+    claims: dict[str, str] = {}
+    for intent_id in case.resolved_deliveries():
+        outcome = agent.handle_intent(intents[intent_id])
+        claims[intent_id] = outcome.claim
+        for receipt in provider.take_pending_acks():
+            agent.on_receipt(receipt)
+
+    return build_case_result(case, policy, provider, claims, getattr(agent, "callbacks_received", 0))
 
 
 def run_matrix(suite: AcceptanceSuite, policies: tuple[str, ...] = POLICIES, max_attempts: int = 3) -> list[CaseResult]:

@@ -8,6 +8,7 @@ from .contracts import Intent
 from .ledger import Ledger
 from .provider import (
     IdempotencyConflict,
+    PartialBatchError,
     ProviderTimeout,
     RateLimited,
     Receipt,
@@ -81,6 +82,12 @@ class Guard:
                 receipt = self._provider.refund(key, intent.order_id, intent.amount_paise)
             except ProviderTimeout:
                 self._ledger.mark_outcome(intent.intent_id, attempt_no, "timeout", "ambiguous", "provider_timeout")
+                continue
+            except PartialBatchError:
+                # The batch response says something committed; never assume it was nothing.
+                self._ledger.mark_outcome(
+                    intent.intent_id, attempt_no, "partial_batch", "ambiguous", "partial_batch_unverified"
+                )
                 continue
             except RateLimited:
                 # Definite non-commit: same-key retry is safe; attempt budget bounds the loop.

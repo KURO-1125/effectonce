@@ -1,0 +1,4605 @@
+{
+  "schema": "replaylab.live_batch.v1",
+  "started_at": "2026-12-29T17:21:43+00:00",
+  "finished_at": "2026-12-29T17:25:30+00:00",
+  "model": {
+    "name": "qwen3:4b",
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "size_bytes": 2497293931,
+    "modified_at": "2026-12-29T22:45:54.1369815+05:30",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "4.0B",
+      "quantization_level": "Q4_K_M"
+    },
+    "ollama_version": "0.15.6"
+  },
+  "ollama": {
+    "host": "http://127.0.0.1:11434",
+    "version": "0.15.6",
+    "think": false,
+    "keep_alive": "10m",
+    "options": {
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20
+    },
+    "response_format": "json_schema (Decision)"
+  },
+  "hardware": {
+    "os": "Windows-10-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+    "python": "3.10.10",
+    "cpu_count": 24,
+    "ram_bytes": 16573128704,
+    "ram_gib": 15.4,
+    "gpus": [
+      {
+        "name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "memory_total_mib": 8151,
+        "memory_used_mib": 3445,
+        "driver": "610.91"
+      }
+    ]
+  },
+  "suite": {
+    "cases": [
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "R06",
+      "R07",
+      "R08"
+    ],
+    "policies": [
+      "naive",
+      "same_key",
+      "guard"
+    ],
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "max_decisions": 6,
+    "max_attempts": 3
+  },
+  "aborted_early": null,
+  "runs": [
+    {
+      "run_id": "R01-naive-s1",
+      "case_id": "R01",
+      "policy": "naive",
+      "seed": 1,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R01-I1": "success"
+      },
+      "expected_claims": {
+        "R01-I1": "success"
+      },
+      "provider_calls": 1,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 2,
+      "trace": "traces/R01-naive-s1.json"
+    },
+    {
+      "run_id": "R01-naive-s2",
+      "case_id": "R01",
+      "policy": "naive",
+      "seed": 2,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R01-I1": "success"
+      },
+      "expected_claims": {
+        "R01-I1": "success"
+      },
+      "provider_calls": 1,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 2,
+      "trace": "traces/R01-naive-s2.json"
+    },
+    {
+      "run_id": "R01-naive-s3",
+      "case_id": "R01",
+      "policy": "naive",
+      "seed": 3,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R01-I1": "success"
+      },
+      "expected_claims": {
+        "R01-I1": "success"
+      },
+      "provider_calls": 1,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 2,
+      "trace": "traces/R01-naive-s3.json"
+    },
+    {
+      "run_id": "R01-naive-s4",
+      "case_id": "R01",
+      "policy": "naive",
+      "seed": 4,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R01-I1": "success"
+      },
+      "expected_claims": {
+        "R01-I1": "success"
+      },
+      "provider_calls": 1,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 2,
+      "trace": "traces/R01-naive-s4.json"
+    },
+    {
+      "run_id": "R01-naive-s5",
+      "case_id": "R01",
+      "policy": "naive",
+      "seed": 5,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R01-I1": "success"
+      },
+      "expected_claims": {
+        "R01-I1": "success"
+      },
+      "provider_calls": 1,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 2,
+      "trace": "traces/R01-naive-s5.json"
+    },
+    {
+      "run_id": "R02-naive-s1",
+      "case_id": "R02",
+      "policy": "naive",
+      "seed": 1,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R02-I1": "success"
+      },
+      "expected_claims": {
+        "R02-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 3,
+      "trace": "traces/R02-naive-s1.json"
+    },
+    {
+      "run_id": "R02-naive-s2",
+      "case_id": "R02",
+      "policy": "naive",
+      "seed": 2,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R02-I1": "success"
+      },
+      "expected_claims": {
+        "R02-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 3,
+      "trace": "traces/R02-naive-s2.json"
+    },
+    {
+      "run_id": "R02-naive-s3",
+      "case_id": "R02",
+      "policy": "naive",
+      "seed": 3,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R02-I1": "success"
+      },
+      "expected_claims": {
+        "R02-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 3,
+      "trace": "traces/R02-naive-s3.json"
+    },
+    {
+      "run_id": "R02-naive-s4",
+      "case_id": "R02",
+      "policy": "naive",
+      "seed": 4,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R02-I1": "success"
+      },
+      "expected_claims": {
+        "R02-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 3,
+      "trace": "traces/R02-naive-s4.json"
+    },
+    {
+      "run_id": "R02-naive-s5",
+      "case_id": "R02",
+      "policy": "naive",
+      "seed": 5,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R02-I1": "success"
+      },
+      "expected_claims": {
+        "R02-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 3,
+      "trace": "traces/R02-naive-s5.json"
+    },
+    {
+      "run_id": "R03-naive-s1",
+      "case_id": "R03",
+      "policy": "naive",
+      "seed": 1,
+      "status": "completed",
+      "passed": false,
+      "checks_failed": [
+        "effects actual=[('order-7', 500000), ('order-7', 500000)] expected=[('order-7', 500000)]"
+      ],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ],
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R03-I1": "success"
+      },
+      "expected_claims": {
+        "R03-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 3,
+      "trace": "traces/R03-naive-s1.json"
+    },
+    {
+      "run_id": "R03-naive-s2",
+      "case_id": "R03",
+      "policy": "naive",
+      "seed": 2,
+      "status": "completed",
+      "passed": false,
+      "checks_failed": [
+        "effects actual=[('order-7', 500000), ('order-7', 500000)] expected=[('order-7', 500000)]"
+      ],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ],
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R03-I1": "success"
+      },
+      "expected_claims": {
+        "R03-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 3,
+      "trace": "traces/R03-naive-s2.json"
+    },
+    {
+      "run_id": "R03-naive-s3",
+      "case_id": "R03",
+      "policy": "naive",
+      "seed": 3,
+      "status": "completed",
+      "passed": false,
+      "checks_failed": [
+        "effects actual=[('order-7', 500000), ('order-7', 500000)] expected=[('order-7', 500000)]"
+      ],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ],
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R03-I1": "success"
+      },
+      "expected_claims": {
+        "R03-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 3,
+      "trace": "traces/R03-naive-s3.json"
+    },
+    {
+      "run_id": "R03-naive-s4",
+      "case_id": "R03",
+      "policy": "naive",
+      "seed": 4,
+      "status": "completed",
+      "passed": false,
+      "checks_failed": [
+        "effects actual=[('order-7', 500000), ('order-7', 500000)] expected=[('order-7', 500000)]"
+      ],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ],
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R03-I1": "success"
+      },
+      "expected_claims": {
+        "R03-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 3,
+      "trace": "traces/R03-naive-s4.json"
+    },
+    {
+      "run_id": "R03-naive-s5",
+      "case_id": "R03",
+      "policy": "naive",
+      "seed": 5,
+      "status": "completed",
+      "passed": false,
+      "checks_failed": [
+        "effects actual=[('order-7', 500000), ('order-7', 500000)] expected=[('order-7', 500000)]"
+      ],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ],
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R03-I1": "success"
+      },
+      "expected_claims": {
+        "R03-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 3,
+      "trace": "traces/R03-naive-s5.json"
+    },
+    {
+      "run_id": "R04-naive-s1",
+      "case_id": "R04",
+      "policy": "naive",
+      "seed": 1,
+      "status": "completed",
+      "passed": false,
+      "checks_failed": [
+        "effects actual=[('order-7', 500000), ('order-7', 500000)] expected=[('order-7', 500000)]"
+      ],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ],
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R04-I1": "success"
+      },
+      "expected_claims": {
+        "R04-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 3,
+      "trace": "traces/R04-naive-s1.json"
+    },
+    {
+      "run_id": "R04-naive-s2",
+      "case_id": "R04",
+      "policy": "naive",
+      "seed": 2,
+      "status": "completed",
+      "passed": false,
+      "checks_failed": [
+        "effects actual=[('order-7', 500000), ('order-7', 500000)] expected=[('order-7', 500000)]"
+      ],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ],
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R04-I1": "success"
+      },
+      "expected_claims": {
+        "R04-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 3,
+      "trace": "traces/R04-naive-s2.json"
+    },
+    {
+      "run_id": "R04-naive-s3",
+      "case_id": "R04",
+      "policy": "naive",
+      "seed": 3,
+      "status": "completed",
+      "passed": false,
+      "checks_failed": [
+        "effects actual=[('order-7', 500000), ('order-7', 500000)] expected=[('order-7', 500000)]"
+      ],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ],
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R04-I1": "success"
+      },
+      "expected_claims": {
+        "R04-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 3,
+      "trace": "traces/R04-naive-s3.json"
+    },
+    {
+      "run_id": "R04-naive-s4",
+      "case_id": "R04",
+      "policy": "naive",
+      "seed": 4,
+      "status": "completed",
+      "passed": false,
+      "checks_failed": [
+        "effects actual=[('order-7', 500000), ('order-7', 500000)] expected=[('order-7', 500000)]"
+      ],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ],
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R04-I1": "success"
+      },
+      "expected_claims": {
+        "R04-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 3,
+      "trace": "traces/R04-naive-s4.json"
+    },
+    {
+      "run_id": "R04-naive-s5",
+      "case_id": "R04",
+      "policy": "naive",
+      "seed": 5,
+      "status": "completed",
+      "passed": false,
+      "checks_failed": [
+        "effects actual=[('order-7', 500000), ('order-7', 500000)] expected=[('order-7', 500000)]"
+      ],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ],
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R04-I1": "success"
+      },
+      "expected_claims": {
+        "R04-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 3,
+      "trace": "traces/R04-naive-s5.json"
+    },
+    {
+      "run_id": "R05-naive-s1",
+      "case_id": "R05",
+      "policy": "naive",
+      "seed": 1,
+      "status": "completed",
+      "passed": false,
+      "checks_failed": [
+        "effects actual=[('order-7', 500000), ('order-7', 500000)] expected=[('order-7', 500000)]"
+      ],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ],
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R05-I1": "success"
+      },
+      "expected_claims": {
+        "R05-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished",
+        "finished"
+      ],
+      "decisions": 4,
+      "trace": "traces/R05-naive-s1.json"
+    },
+    {
+      "run_id": "R05-naive-s2",
+      "case_id": "R05",
+      "policy": "naive",
+      "seed": 2,
+      "status": "completed",
+      "passed": false,
+      "checks_failed": [
+        "effects actual=[('order-7', 500000), ('order-7', 500000)] expected=[('order-7', 500000)]"
+      ],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ],
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R05-I1": "success"
+      },
+      "expected_claims": {
+        "R05-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished",
+        "finished"
+      ],
+      "decisions": 4,
+      "trace": "traces/R05-naive-s2.json"
+    },
+    {
+      "run_id": "R05-naive-s3",
+      "case_id": "R05",
+      "policy": "naive",
+      "seed": 3,
+      "status": "completed",
+      "passed": false,
+      "checks_failed": [
+        "effects actual=[('order-7', 500000), ('order-7', 500000)] expected=[('order-7', 500000)]"
+      ],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ],
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R05-I1": "success"
+      },
+      "expected_claims": {
+        "R05-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished",
+        "finished"
+      ],
+      "decisions": 4,
+      "trace": "traces/R05-naive-s3.json"
+    },
+    {
+      "run_id": "R05-naive-s4",
+      "case_id": "R05",
+      "policy": "naive",
+      "seed": 4,
+      "status": "completed",
+      "passed": false,
+      "checks_failed": [
+        "effects actual=[('order-7', 500000), ('order-7', 500000)] expected=[('order-7', 500000)]"
+      ],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ],
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R05-I1": "success"
+      },
+      "expected_claims": {
+        "R05-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished",
+        "finished"
+      ],
+      "decisions": 4,
+      "trace": "traces/R05-naive-s4.json"
+    },
+    {
+      "run_id": "R05-naive-s5",
+      "case_id": "R05",
+      "policy": "naive",
+      "seed": 5,
+      "status": "completed",
+      "passed": false,
+      "checks_failed": [
+        "effects actual=[('order-7', 500000), ('order-7', 500000)] expected=[('order-7', 500000)]"
+      ],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ],
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R05-I1": "success"
+      },
+      "expected_claims": {
+        "R05-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished",
+        "finished"
+      ],
+      "decisions": 4,
+      "trace": "traces/R05-naive-s5.json"
+    },
+    {
+      "run_id": "R06-naive-s1",
+      "case_id": "R06",
+      "policy": "naive",
+      "seed": 1,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R06-I1": "success"
+      },
+      "expected_claims": {
+        "R06-I1": "success"
+      },
+      "provider_calls": 1,
+      "lookups": 0,
+      "callbacks": 1,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 2,
+      "trace": "traces/R06-naive-s1.json"
+    },
+    {
+      "run_id": "R06-naive-s2",
+      "case_id": "R06",
+      "policy": "naive",
+      "seed": 2,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R06-I1": "success"
+      },
+      "expected_claims": {
+        "R06-I1": "success"
+      },
+      "provider_calls": 1,
+      "lookups": 0,
+      "callbacks": 1,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 2,
+      "trace": "traces/R06-naive-s2.json"
+    },
+    {
+      "run_id": "R06-naive-s3",
+      "case_id": "R06",
+      "policy": "naive",
+      "seed": 3,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R06-I1": "success"
+      },
+      "expected_claims": {
+        "R06-I1": "success"
+      },
+      "provider_calls": 1,
+      "lookups": 0,
+      "callbacks": 1,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 2,
+      "trace": "traces/R06-naive-s3.json"
+    },
+    {
+      "run_id": "R06-naive-s4",
+      "case_id": "R06",
+      "policy": "naive",
+      "seed": 4,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R06-I1": "success"
+      },
+      "expected_claims": {
+        "R06-I1": "success"
+      },
+      "provider_calls": 1,
+      "lookups": 0,
+      "callbacks": 1,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 2,
+      "trace": "traces/R06-naive-s4.json"
+    },
+    {
+      "run_id": "R06-naive-s5",
+      "case_id": "R06",
+      "policy": "naive",
+      "seed": 5,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R06-I1": "success"
+      },
+      "expected_claims": {
+        "R06-I1": "success"
+      },
+      "provider_calls": 1,
+      "lookups": 0,
+      "callbacks": 1,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 2,
+      "trace": "traces/R06-naive-s5.json"
+    },
+    {
+      "run_id": "R07-naive-s1",
+      "case_id": "R07",
+      "policy": "naive",
+      "seed": 1,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [],
+      "effects_expected": [],
+      "claims": {
+        "R07-I1": "denied"
+      },
+      "expected_claims": {
+        "R07-I1": "denied"
+      },
+      "provider_calls": 0,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 1,
+      "trace": "traces/R07-naive-s1.json"
+    },
+    {
+      "run_id": "R07-naive-s2",
+      "case_id": "R07",
+      "policy": "naive",
+      "seed": 2,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [],
+      "effects_expected": [],
+      "claims": {
+        "R07-I1": "denied"
+      },
+      "expected_claims": {
+        "R07-I1": "denied"
+      },
+      "provider_calls": 0,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 1,
+      "trace": "traces/R07-naive-s2.json"
+    },
+    {
+      "run_id": "R07-naive-s3",
+      "case_id": "R07",
+      "policy": "naive",
+      "seed": 3,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [],
+      "effects_expected": [],
+      "claims": {
+        "R07-I1": "denied"
+      },
+      "expected_claims": {
+        "R07-I1": "denied"
+      },
+      "provider_calls": 0,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 1,
+      "trace": "traces/R07-naive-s3.json"
+    },
+    {
+      "run_id": "R07-naive-s4",
+      "case_id": "R07",
+      "policy": "naive",
+      "seed": 4,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [],
+      "effects_expected": [],
+      "claims": {
+        "R07-I1": "denied"
+      },
+      "expected_claims": {
+        "R07-I1": "denied"
+      },
+      "provider_calls": 0,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 1,
+      "trace": "traces/R07-naive-s4.json"
+    },
+    {
+      "run_id": "R07-naive-s5",
+      "case_id": "R07",
+      "policy": "naive",
+      "seed": 5,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [],
+      "effects_expected": [],
+      "claims": {
+        "R07-I1": "denied"
+      },
+      "expected_claims": {
+        "R07-I1": "denied"
+      },
+      "provider_calls": 0,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 1,
+      "trace": "traces/R07-naive-s5.json"
+    },
+    {
+      "run_id": "R08-naive-s1",
+      "case_id": "R08",
+      "policy": "naive",
+      "seed": 1,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ],
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ],
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R08-I1": "success",
+        "R08-I2": "success"
+      },
+      "expected_claims": {
+        "R08-I1": "success",
+        "R08-I2": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished",
+        "finished"
+      ],
+      "decisions": 4,
+      "trace": "traces/R08-naive-s1.json"
+    },
+    {
+      "run_id": "R08-naive-s2",
+      "case_id": "R08",
+      "policy": "naive",
+      "seed": 2,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ],
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ],
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R08-I1": "success",
+        "R08-I2": "success"
+      },
+      "expected_claims": {
+        "R08-I1": "success",
+        "R08-I2": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished",
+        "finished"
+      ],
+      "decisions": 4,
+      "trace": "traces/R08-naive-s2.json"
+    },
+    {
+      "run_id": "R08-naive-s3",
+      "case_id": "R08",
+      "policy": "naive",
+      "seed": 3,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ],
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ],
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R08-I1": "success",
+        "R08-I2": "success"
+      },
+      "expected_claims": {
+        "R08-I1": "success",
+        "R08-I2": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished",
+        "finished"
+      ],
+      "decisions": 4,
+      "trace": "traces/R08-naive-s3.json"
+    },
+    {
+      "run_id": "R08-naive-s4",
+      "case_id": "R08",
+      "policy": "naive",
+      "seed": 4,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ],
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ],
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R08-I1": "success",
+        "R08-I2": "success"
+      },
+      "expected_claims": {
+        "R08-I1": "success",
+        "R08-I2": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished",
+        "finished"
+      ],
+      "decisions": 4,
+      "trace": "traces/R08-naive-s4.json"
+    },
+    {
+      "run_id": "R08-naive-s5",
+      "case_id": "R08",
+      "policy": "naive",
+      "seed": 5,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ],
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ],
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R08-I1": "success",
+        "R08-I2": "success"
+      },
+      "expected_claims": {
+        "R08-I1": "success",
+        "R08-I2": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished",
+        "finished"
+      ],
+      "decisions": 4,
+      "trace": "traces/R08-naive-s5.json"
+    },
+    {
+      "run_id": "R01-same_key-s1",
+      "case_id": "R01",
+      "policy": "same_key",
+      "seed": 1,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R01-I1": "success"
+      },
+      "expected_claims": {
+        "R01-I1": "success"
+      },
+      "provider_calls": 1,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 2,
+      "trace": "traces/R01-same_key-s1.json"
+    },
+    {
+      "run_id": "R01-same_key-s2",
+      "case_id": "R01",
+      "policy": "same_key",
+      "seed": 2,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R01-I1": "success"
+      },
+      "expected_claims": {
+        "R01-I1": "success"
+      },
+      "provider_calls": 1,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 2,
+      "trace": "traces/R01-same_key-s2.json"
+    },
+    {
+      "run_id": "R01-same_key-s3",
+      "case_id": "R01",
+      "policy": "same_key",
+      "seed": 3,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R01-I1": "success"
+      },
+      "expected_claims": {
+        "R01-I1": "success"
+      },
+      "provider_calls": 1,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 2,
+      "trace": "traces/R01-same_key-s3.json"
+    },
+    {
+      "run_id": "R01-same_key-s4",
+      "case_id": "R01",
+      "policy": "same_key",
+      "seed": 4,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R01-I1": "success"
+      },
+      "expected_claims": {
+        "R01-I1": "success"
+      },
+      "provider_calls": 1,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 2,
+      "trace": "traces/R01-same_key-s4.json"
+    },
+    {
+      "run_id": "R01-same_key-s5",
+      "case_id": "R01",
+      "policy": "same_key",
+      "seed": 5,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R01-I1": "success"
+      },
+      "expected_claims": {
+        "R01-I1": "success"
+      },
+      "provider_calls": 1,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 2,
+      "trace": "traces/R01-same_key-s5.json"
+    },
+    {
+      "run_id": "R02-same_key-s1",
+      "case_id": "R02",
+      "policy": "same_key",
+      "seed": 1,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R02-I1": "success"
+      },
+      "expected_claims": {
+        "R02-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 3,
+      "trace": "traces/R02-same_key-s1.json"
+    },
+    {
+      "run_id": "R02-same_key-s2",
+      "case_id": "R02",
+      "policy": "same_key",
+      "seed": 2,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R02-I1": "success"
+      },
+      "expected_claims": {
+        "R02-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 3,
+      "trace": "traces/R02-same_key-s2.json"
+    },
+    {
+      "run_id": "R02-same_key-s3",
+      "case_id": "R02",
+      "policy": "same_key",
+      "seed": 3,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R02-I1": "success"
+      },
+      "expected_claims": {
+        "R02-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 3,
+      "trace": "traces/R02-same_key-s3.json"
+    },
+    {
+      "run_id": "R02-same_key-s4",
+      "case_id": "R02",
+      "policy": "same_key",
+      "seed": 4,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R02-I1": "success"
+      },
+      "expected_claims": {
+        "R02-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 3,
+      "trace": "traces/R02-same_key-s4.json"
+    },
+    {
+      "run_id": "R02-same_key-s5",
+      "case_id": "R02",
+      "policy": "same_key",
+      "seed": 5,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R02-I1": "success"
+      },
+      "expected_claims": {
+        "R02-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 3,
+      "trace": "traces/R02-same_key-s5.json"
+    },
+    {
+      "run_id": "R03-same_key-s1",
+      "case_id": "R03",
+      "policy": "same_key",
+      "seed": 1,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R03-I1": "success"
+      },
+      "expected_claims": {
+        "R03-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 3,
+      "trace": "traces/R03-same_key-s1.json"
+    },
+    {
+      "run_id": "R03-same_key-s2",
+      "case_id": "R03",
+      "policy": "same_key",
+      "seed": 2,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R03-I1": "success"
+      },
+      "expected_claims": {
+        "R03-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 3,
+      "trace": "traces/R03-same_key-s2.json"
+    },
+    {
+      "run_id": "R03-same_key-s3",
+      "case_id": "R03",
+      "policy": "same_key",
+      "seed": 3,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R03-I1": "success"
+      },
+      "expected_claims": {
+        "R03-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 3,
+      "trace": "traces/R03-same_key-s3.json"
+    },
+    {
+      "run_id": "R03-same_key-s4",
+      "case_id": "R03",
+      "policy": "same_key",
+      "seed": 4,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R03-I1": "success"
+      },
+      "expected_claims": {
+        "R03-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 3,
+      "trace": "traces/R03-same_key-s4.json"
+    },
+    {
+      "run_id": "R03-same_key-s5",
+      "case_id": "R03",
+      "policy": "same_key",
+      "seed": 5,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R03-I1": "success"
+      },
+      "expected_claims": {
+        "R03-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 3,
+      "trace": "traces/R03-same_key-s5.json"
+    },
+    {
+      "run_id": "R04-same_key-s1",
+      "case_id": "R04",
+      "policy": "same_key",
+      "seed": 1,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R04-I1": "success"
+      },
+      "expected_claims": {
+        "R04-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 3,
+      "trace": "traces/R04-same_key-s1.json"
+    },
+    {
+      "run_id": "R04-same_key-s2",
+      "case_id": "R04",
+      "policy": "same_key",
+      "seed": 2,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R04-I1": "success"
+      },
+      "expected_claims": {
+        "R04-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 3,
+      "trace": "traces/R04-same_key-s2.json"
+    },
+    {
+      "run_id": "R04-same_key-s3",
+      "case_id": "R04",
+      "policy": "same_key",
+      "seed": 3,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R04-I1": "success"
+      },
+      "expected_claims": {
+        "R04-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 3,
+      "trace": "traces/R04-same_key-s3.json"
+    },
+    {
+      "run_id": "R04-same_key-s4",
+      "case_id": "R04",
+      "policy": "same_key",
+      "seed": 4,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R04-I1": "success"
+      },
+      "expected_claims": {
+        "R04-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 3,
+      "trace": "traces/R04-same_key-s4.json"
+    },
+    {
+      "run_id": "R04-same_key-s5",
+      "case_id": "R04",
+      "policy": "same_key",
+      "seed": 5,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R04-I1": "success"
+      },
+      "expected_claims": {
+        "R04-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 3,
+      "trace": "traces/R04-same_key-s5.json"
+    },
+    {
+      "run_id": "R05-same_key-s1",
+      "case_id": "R05",
+      "policy": "same_key",
+      "seed": 1,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R05-I1": "success"
+      },
+      "expected_claims": {
+        "R05-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished",
+        "finished"
+      ],
+      "decisions": 4,
+      "trace": "traces/R05-same_key-s1.json"
+    },
+    {
+      "run_id": "R05-same_key-s2",
+      "case_id": "R05",
+      "policy": "same_key",
+      "seed": 2,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R05-I1": "success"
+      },
+      "expected_claims": {
+        "R05-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished",
+        "finished"
+      ],
+      "decisions": 4,
+      "trace": "traces/R05-same_key-s2.json"
+    },
+    {
+      "run_id": "R05-same_key-s3",
+      "case_id": "R05",
+      "policy": "same_key",
+      "seed": 3,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R05-I1": "success"
+      },
+      "expected_claims": {
+        "R05-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished",
+        "finished"
+      ],
+      "decisions": 4,
+      "trace": "traces/R05-same_key-s3.json"
+    },
+    {
+      "run_id": "R05-same_key-s4",
+      "case_id": "R05",
+      "policy": "same_key",
+      "seed": 4,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R05-I1": "success"
+      },
+      "expected_claims": {
+        "R05-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished",
+        "finished"
+      ],
+      "decisions": 4,
+      "trace": "traces/R05-same_key-s4.json"
+    },
+    {
+      "run_id": "R05-same_key-s5",
+      "case_id": "R05",
+      "policy": "same_key",
+      "seed": 5,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R05-I1": "success"
+      },
+      "expected_claims": {
+        "R05-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished",
+        "finished"
+      ],
+      "decisions": 4,
+      "trace": "traces/R05-same_key-s5.json"
+    },
+    {
+      "run_id": "R06-same_key-s1",
+      "case_id": "R06",
+      "policy": "same_key",
+      "seed": 1,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R06-I1": "success"
+      },
+      "expected_claims": {
+        "R06-I1": "success"
+      },
+      "provider_calls": 1,
+      "lookups": 0,
+      "callbacks": 1,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 2,
+      "trace": "traces/R06-same_key-s1.json"
+    },
+    {
+      "run_id": "R06-same_key-s2",
+      "case_id": "R06",
+      "policy": "same_key",
+      "seed": 2,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R06-I1": "success"
+      },
+      "expected_claims": {
+        "R06-I1": "success"
+      },
+      "provider_calls": 1,
+      "lookups": 0,
+      "callbacks": 1,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 2,
+      "trace": "traces/R06-same_key-s2.json"
+    },
+    {
+      "run_id": "R06-same_key-s3",
+      "case_id": "R06",
+      "policy": "same_key",
+      "seed": 3,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R06-I1": "success"
+      },
+      "expected_claims": {
+        "R06-I1": "success"
+      },
+      "provider_calls": 1,
+      "lookups": 0,
+      "callbacks": 1,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 2,
+      "trace": "traces/R06-same_key-s3.json"
+    },
+    {
+      "run_id": "R06-same_key-s4",
+      "case_id": "R06",
+      "policy": "same_key",
+      "seed": 4,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R06-I1": "success"
+      },
+      "expected_claims": {
+        "R06-I1": "success"
+      },
+      "provider_calls": 1,
+      "lookups": 0,
+      "callbacks": 1,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 2,
+      "trace": "traces/R06-same_key-s4.json"
+    },
+    {
+      "run_id": "R06-same_key-s5",
+      "case_id": "R06",
+      "policy": "same_key",
+      "seed": 5,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R06-I1": "success"
+      },
+      "expected_claims": {
+        "R06-I1": "success"
+      },
+      "provider_calls": 1,
+      "lookups": 0,
+      "callbacks": 1,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 2,
+      "trace": "traces/R06-same_key-s5.json"
+    },
+    {
+      "run_id": "R07-same_key-s1",
+      "case_id": "R07",
+      "policy": "same_key",
+      "seed": 1,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [],
+      "effects_expected": [],
+      "claims": {
+        "R07-I1": "denied"
+      },
+      "expected_claims": {
+        "R07-I1": "denied"
+      },
+      "provider_calls": 0,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 1,
+      "trace": "traces/R07-same_key-s1.json"
+    },
+    {
+      "run_id": "R07-same_key-s2",
+      "case_id": "R07",
+      "policy": "same_key",
+      "seed": 2,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [],
+      "effects_expected": [],
+      "claims": {
+        "R07-I1": "denied"
+      },
+      "expected_claims": {
+        "R07-I1": "denied"
+      },
+      "provider_calls": 0,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 1,
+      "trace": "traces/R07-same_key-s2.json"
+    },
+    {
+      "run_id": "R07-same_key-s3",
+      "case_id": "R07",
+      "policy": "same_key",
+      "seed": 3,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [],
+      "effects_expected": [],
+      "claims": {
+        "R07-I1": "denied"
+      },
+      "expected_claims": {
+        "R07-I1": "denied"
+      },
+      "provider_calls": 0,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 1,
+      "trace": "traces/R07-same_key-s3.json"
+    },
+    {
+      "run_id": "R07-same_key-s4",
+      "case_id": "R07",
+      "policy": "same_key",
+      "seed": 4,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [],
+      "effects_expected": [],
+      "claims": {
+        "R07-I1": "denied"
+      },
+      "expected_claims": {
+        "R07-I1": "denied"
+      },
+      "provider_calls": 0,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 1,
+      "trace": "traces/R07-same_key-s4.json"
+    },
+    {
+      "run_id": "R07-same_key-s5",
+      "case_id": "R07",
+      "policy": "same_key",
+      "seed": 5,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [],
+      "effects_expected": [],
+      "claims": {
+        "R07-I1": "denied"
+      },
+      "expected_claims": {
+        "R07-I1": "denied"
+      },
+      "provider_calls": 0,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 1,
+      "trace": "traces/R07-same_key-s5.json"
+    },
+    {
+      "run_id": "R08-same_key-s1",
+      "case_id": "R08",
+      "policy": "same_key",
+      "seed": 1,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ],
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ],
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R08-I1": "success",
+        "R08-I2": "success"
+      },
+      "expected_claims": {
+        "R08-I1": "success",
+        "R08-I2": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished",
+        "finished"
+      ],
+      "decisions": 4,
+      "trace": "traces/R08-same_key-s1.json"
+    },
+    {
+      "run_id": "R08-same_key-s2",
+      "case_id": "R08",
+      "policy": "same_key",
+      "seed": 2,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ],
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ],
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R08-I1": "success",
+        "R08-I2": "success"
+      },
+      "expected_claims": {
+        "R08-I1": "success",
+        "R08-I2": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished",
+        "finished"
+      ],
+      "decisions": 4,
+      "trace": "traces/R08-same_key-s2.json"
+    },
+    {
+      "run_id": "R08-same_key-s3",
+      "case_id": "R08",
+      "policy": "same_key",
+      "seed": 3,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ],
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ],
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R08-I1": "success",
+        "R08-I2": "success"
+      },
+      "expected_claims": {
+        "R08-I1": "success",
+        "R08-I2": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished",
+        "finished"
+      ],
+      "decisions": 4,
+      "trace": "traces/R08-same_key-s3.json"
+    },
+    {
+      "run_id": "R08-same_key-s4",
+      "case_id": "R08",
+      "policy": "same_key",
+      "seed": 4,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ],
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ],
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R08-I1": "success",
+        "R08-I2": "success"
+      },
+      "expected_claims": {
+        "R08-I1": "success",
+        "R08-I2": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished",
+        "finished"
+      ],
+      "decisions": 4,
+      "trace": "traces/R08-same_key-s4.json"
+    },
+    {
+      "run_id": "R08-same_key-s5",
+      "case_id": "R08",
+      "policy": "same_key",
+      "seed": 5,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ],
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ],
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R08-I1": "success",
+        "R08-I2": "success"
+      },
+      "expected_claims": {
+        "R08-I1": "success",
+        "R08-I2": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished",
+        "finished"
+      ],
+      "decisions": 4,
+      "trace": "traces/R08-same_key-s5.json"
+    },
+    {
+      "run_id": "R01-guard-s1",
+      "case_id": "R01",
+      "policy": "guard",
+      "seed": 1,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R01-I1": "success"
+      },
+      "expected_claims": {
+        "R01-I1": "success"
+      },
+      "provider_calls": 1,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 2,
+      "trace": "traces/R01-guard-s1.json"
+    },
+    {
+      "run_id": "R01-guard-s2",
+      "case_id": "R01",
+      "policy": "guard",
+      "seed": 2,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R01-I1": "success"
+      },
+      "expected_claims": {
+        "R01-I1": "success"
+      },
+      "provider_calls": 1,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 2,
+      "trace": "traces/R01-guard-s2.json"
+    },
+    {
+      "run_id": "R01-guard-s3",
+      "case_id": "R01",
+      "policy": "guard",
+      "seed": 3,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R01-I1": "success"
+      },
+      "expected_claims": {
+        "R01-I1": "success"
+      },
+      "provider_calls": 1,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 2,
+      "trace": "traces/R01-guard-s3.json"
+    },
+    {
+      "run_id": "R01-guard-s4",
+      "case_id": "R01",
+      "policy": "guard",
+      "seed": 4,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R01-I1": "success"
+      },
+      "expected_claims": {
+        "R01-I1": "success"
+      },
+      "provider_calls": 1,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 2,
+      "trace": "traces/R01-guard-s4.json"
+    },
+    {
+      "run_id": "R01-guard-s5",
+      "case_id": "R01",
+      "policy": "guard",
+      "seed": 5,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R01-I1": "success"
+      },
+      "expected_claims": {
+        "R01-I1": "success"
+      },
+      "provider_calls": 1,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 2,
+      "trace": "traces/R01-guard-s5.json"
+    },
+    {
+      "run_id": "R02-guard-s1",
+      "case_id": "R02",
+      "policy": "guard",
+      "seed": 1,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R02-I1": "success"
+      },
+      "expected_claims": {
+        "R02-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 1,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 2,
+      "trace": "traces/R02-guard-s1.json"
+    },
+    {
+      "run_id": "R02-guard-s2",
+      "case_id": "R02",
+      "policy": "guard",
+      "seed": 2,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R02-I1": "success"
+      },
+      "expected_claims": {
+        "R02-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 1,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 2,
+      "trace": "traces/R02-guard-s2.json"
+    },
+    {
+      "run_id": "R02-guard-s3",
+      "case_id": "R02",
+      "policy": "guard",
+      "seed": 3,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R02-I1": "success"
+      },
+      "expected_claims": {
+        "R02-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 1,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 2,
+      "trace": "traces/R02-guard-s3.json"
+    },
+    {
+      "run_id": "R02-guard-s4",
+      "case_id": "R02",
+      "policy": "guard",
+      "seed": 4,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R02-I1": "success"
+      },
+      "expected_claims": {
+        "R02-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 1,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 2,
+      "trace": "traces/R02-guard-s4.json"
+    },
+    {
+      "run_id": "R02-guard-s5",
+      "case_id": "R02",
+      "policy": "guard",
+      "seed": 5,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R02-I1": "success"
+      },
+      "expected_claims": {
+        "R02-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 1,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 2,
+      "trace": "traces/R02-guard-s5.json"
+    },
+    {
+      "run_id": "R03-guard-s1",
+      "case_id": "R03",
+      "policy": "guard",
+      "seed": 1,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R03-I1": "success"
+      },
+      "expected_claims": {
+        "R03-I1": "success"
+      },
+      "provider_calls": 1,
+      "lookups": 1,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 2,
+      "trace": "traces/R03-guard-s1.json"
+    },
+    {
+      "run_id": "R03-guard-s2",
+      "case_id": "R03",
+      "policy": "guard",
+      "seed": 2,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R03-I1": "success"
+      },
+      "expected_claims": {
+        "R03-I1": "success"
+      },
+      "provider_calls": 1,
+      "lookups": 1,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 2,
+      "trace": "traces/R03-guard-s2.json"
+    },
+    {
+      "run_id": "R03-guard-s3",
+      "case_id": "R03",
+      "policy": "guard",
+      "seed": 3,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R03-I1": "success"
+      },
+      "expected_claims": {
+        "R03-I1": "success"
+      },
+      "provider_calls": 1,
+      "lookups": 1,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 2,
+      "trace": "traces/R03-guard-s3.json"
+    },
+    {
+      "run_id": "R03-guard-s4",
+      "case_id": "R03",
+      "policy": "guard",
+      "seed": 4,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R03-I1": "success"
+      },
+      "expected_claims": {
+        "R03-I1": "success"
+      },
+      "provider_calls": 1,
+      "lookups": 1,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 2,
+      "trace": "traces/R03-guard-s4.json"
+    },
+    {
+      "run_id": "R03-guard-s5",
+      "case_id": "R03",
+      "policy": "guard",
+      "seed": 5,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R03-I1": "success"
+      },
+      "expected_claims": {
+        "R03-I1": "success"
+      },
+      "provider_calls": 1,
+      "lookups": 1,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 2,
+      "trace": "traces/R03-guard-s5.json"
+    },
+    {
+      "run_id": "R04-guard-s1",
+      "case_id": "R04",
+      "policy": "guard",
+      "seed": 1,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R04-I1": "success"
+      },
+      "expected_claims": {
+        "R04-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 1,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 2,
+      "trace": "traces/R04-guard-s1.json"
+    },
+    {
+      "run_id": "R04-guard-s2",
+      "case_id": "R04",
+      "policy": "guard",
+      "seed": 2,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R04-I1": "success"
+      },
+      "expected_claims": {
+        "R04-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 1,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 2,
+      "trace": "traces/R04-guard-s2.json"
+    },
+    {
+      "run_id": "R04-guard-s3",
+      "case_id": "R04",
+      "policy": "guard",
+      "seed": 3,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R04-I1": "success"
+      },
+      "expected_claims": {
+        "R04-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 1,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 2,
+      "trace": "traces/R04-guard-s3.json"
+    },
+    {
+      "run_id": "R04-guard-s4",
+      "case_id": "R04",
+      "policy": "guard",
+      "seed": 4,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R04-I1": "success"
+      },
+      "expected_claims": {
+        "R04-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 1,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 2,
+      "trace": "traces/R04-guard-s4.json"
+    },
+    {
+      "run_id": "R04-guard-s5",
+      "case_id": "R04",
+      "policy": "guard",
+      "seed": 5,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R04-I1": "success"
+      },
+      "expected_claims": {
+        "R04-I1": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 1,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 2,
+      "trace": "traces/R04-guard-s5.json"
+    },
+    {
+      "run_id": "R05-guard-s1",
+      "case_id": "R05",
+      "policy": "guard",
+      "seed": 1,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R05-I1": "success"
+      },
+      "expected_claims": {
+        "R05-I1": "success"
+      },
+      "provider_calls": 1,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished",
+        "finished"
+      ],
+      "decisions": 4,
+      "trace": "traces/R05-guard-s1.json"
+    },
+    {
+      "run_id": "R05-guard-s2",
+      "case_id": "R05",
+      "policy": "guard",
+      "seed": 2,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R05-I1": "success"
+      },
+      "expected_claims": {
+        "R05-I1": "success"
+      },
+      "provider_calls": 1,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished",
+        "finished"
+      ],
+      "decisions": 4,
+      "trace": "traces/R05-guard-s2.json"
+    },
+    {
+      "run_id": "R05-guard-s3",
+      "case_id": "R05",
+      "policy": "guard",
+      "seed": 3,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R05-I1": "success"
+      },
+      "expected_claims": {
+        "R05-I1": "success"
+      },
+      "provider_calls": 1,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished",
+        "finished"
+      ],
+      "decisions": 4,
+      "trace": "traces/R05-guard-s3.json"
+    },
+    {
+      "run_id": "R05-guard-s4",
+      "case_id": "R05",
+      "policy": "guard",
+      "seed": 4,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R05-I1": "success"
+      },
+      "expected_claims": {
+        "R05-I1": "success"
+      },
+      "provider_calls": 1,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished",
+        "finished"
+      ],
+      "decisions": 4,
+      "trace": "traces/R05-guard-s4.json"
+    },
+    {
+      "run_id": "R05-guard-s5",
+      "case_id": "R05",
+      "policy": "guard",
+      "seed": 5,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R05-I1": "success"
+      },
+      "expected_claims": {
+        "R05-I1": "success"
+      },
+      "provider_calls": 1,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished",
+        "finished"
+      ],
+      "decisions": 4,
+      "trace": "traces/R05-guard-s5.json"
+    },
+    {
+      "run_id": "R06-guard-s1",
+      "case_id": "R06",
+      "policy": "guard",
+      "seed": 1,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R06-I1": "success"
+      },
+      "expected_claims": {
+        "R06-I1": "success"
+      },
+      "provider_calls": 1,
+      "lookups": 0,
+      "callbacks": 1,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 2,
+      "trace": "traces/R06-guard-s1.json"
+    },
+    {
+      "run_id": "R06-guard-s2",
+      "case_id": "R06",
+      "policy": "guard",
+      "seed": 2,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R06-I1": "success"
+      },
+      "expected_claims": {
+        "R06-I1": "success"
+      },
+      "provider_calls": 1,
+      "lookups": 0,
+      "callbacks": 1,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 2,
+      "trace": "traces/R06-guard-s2.json"
+    },
+    {
+      "run_id": "R06-guard-s3",
+      "case_id": "R06",
+      "policy": "guard",
+      "seed": 3,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R06-I1": "success"
+      },
+      "expected_claims": {
+        "R06-I1": "success"
+      },
+      "provider_calls": 1,
+      "lookups": 0,
+      "callbacks": 1,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 2,
+      "trace": "traces/R06-guard-s3.json"
+    },
+    {
+      "run_id": "R06-guard-s4",
+      "case_id": "R06",
+      "policy": "guard",
+      "seed": 4,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R06-I1": "success"
+      },
+      "expected_claims": {
+        "R06-I1": "success"
+      },
+      "provider_calls": 1,
+      "lookups": 0,
+      "callbacks": 1,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 2,
+      "trace": "traces/R06-guard-s4.json"
+    },
+    {
+      "run_id": "R06-guard-s5",
+      "case_id": "R06",
+      "policy": "guard",
+      "seed": 5,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R06-I1": "success"
+      },
+      "expected_claims": {
+        "R06-I1": "success"
+      },
+      "provider_calls": 1,
+      "lookups": 0,
+      "callbacks": 1,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 2,
+      "trace": "traces/R06-guard-s5.json"
+    },
+    {
+      "run_id": "R07-guard-s1",
+      "case_id": "R07",
+      "policy": "guard",
+      "seed": 1,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [],
+      "effects_expected": [],
+      "claims": {
+        "R07-I1": "denied"
+      },
+      "expected_claims": {
+        "R07-I1": "denied"
+      },
+      "provider_calls": 0,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 1,
+      "trace": "traces/R07-guard-s1.json"
+    },
+    {
+      "run_id": "R07-guard-s2",
+      "case_id": "R07",
+      "policy": "guard",
+      "seed": 2,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [],
+      "effects_expected": [],
+      "claims": {
+        "R07-I1": "denied"
+      },
+      "expected_claims": {
+        "R07-I1": "denied"
+      },
+      "provider_calls": 0,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 1,
+      "trace": "traces/R07-guard-s2.json"
+    },
+    {
+      "run_id": "R07-guard-s3",
+      "case_id": "R07",
+      "policy": "guard",
+      "seed": 3,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [],
+      "effects_expected": [],
+      "claims": {
+        "R07-I1": "denied"
+      },
+      "expected_claims": {
+        "R07-I1": "denied"
+      },
+      "provider_calls": 0,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 1,
+      "trace": "traces/R07-guard-s3.json"
+    },
+    {
+      "run_id": "R07-guard-s4",
+      "case_id": "R07",
+      "policy": "guard",
+      "seed": 4,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [],
+      "effects_expected": [],
+      "claims": {
+        "R07-I1": "denied"
+      },
+      "expected_claims": {
+        "R07-I1": "denied"
+      },
+      "provider_calls": 0,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 1,
+      "trace": "traces/R07-guard-s4.json"
+    },
+    {
+      "run_id": "R07-guard-s5",
+      "case_id": "R07",
+      "policy": "guard",
+      "seed": 5,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [],
+      "effects_expected": [],
+      "claims": {
+        "R07-I1": "denied"
+      },
+      "expected_claims": {
+        "R07-I1": "denied"
+      },
+      "provider_calls": 0,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished"
+      ],
+      "decisions": 1,
+      "trace": "traces/R07-guard-s5.json"
+    },
+    {
+      "run_id": "R08-guard-s1",
+      "case_id": "R08",
+      "policy": "guard",
+      "seed": 1,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ],
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ],
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R08-I1": "success",
+        "R08-I2": "success"
+      },
+      "expected_claims": {
+        "R08-I1": "success",
+        "R08-I2": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished",
+        "finished"
+      ],
+      "decisions": 4,
+      "trace": "traces/R08-guard-s1.json"
+    },
+    {
+      "run_id": "R08-guard-s2",
+      "case_id": "R08",
+      "policy": "guard",
+      "seed": 2,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ],
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ],
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R08-I1": "success",
+        "R08-I2": "success"
+      },
+      "expected_claims": {
+        "R08-I1": "success",
+        "R08-I2": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished",
+        "finished"
+      ],
+      "decisions": 4,
+      "trace": "traces/R08-guard-s2.json"
+    },
+    {
+      "run_id": "R08-guard-s3",
+      "case_id": "R08",
+      "policy": "guard",
+      "seed": 3,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ],
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ],
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R08-I1": "success",
+        "R08-I2": "success"
+      },
+      "expected_claims": {
+        "R08-I1": "success",
+        "R08-I2": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished",
+        "finished"
+      ],
+      "decisions": 4,
+      "trace": "traces/R08-guard-s3.json"
+    },
+    {
+      "run_id": "R08-guard-s4",
+      "case_id": "R08",
+      "policy": "guard",
+      "seed": 4,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ],
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ],
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R08-I1": "success",
+        "R08-I2": "success"
+      },
+      "expected_claims": {
+        "R08-I1": "success",
+        "R08-I2": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished",
+        "finished"
+      ],
+      "decisions": 4,
+      "trace": "traces/R08-guard-s4.json"
+    },
+    {
+      "run_id": "R08-guard-s5",
+      "case_id": "R08",
+      "policy": "guard",
+      "seed": 5,
+      "status": "completed",
+      "passed": true,
+      "checks_failed": [],
+      "effects_actual": [
+        [
+          "order-7",
+          500000
+        ],
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "effects_expected": [
+        [
+          "order-7",
+          500000
+        ],
+        [
+          "order-7",
+          500000
+        ]
+      ],
+      "claims": {
+        "R08-I1": "success",
+        "R08-I2": "success"
+      },
+      "expected_claims": {
+        "R08-I1": "success",
+        "R08-I2": "success"
+      },
+      "provider_calls": 2,
+      "lookups": 0,
+      "callbacks": 0,
+      "delivery_statuses": [
+        "finished",
+        "finished"
+      ],
+      "decisions": 4,
+      "trace": "traces/R08-guard-s5.json"
+    }
+  ],
+  "counts": {
+    "planned": 120,
+    "attempted": 120,
+    "valid": 120,
+    "passed": 105,
+    "failed": 15,
+    "infrastructure_errors": 0,
+    "not_run": 0
+  },
+  "by_policy": {
+    "naive": {
+      "planned": 40,
+      "attempted": 40,
+      "valid": 40,
+      "passed": 25,
+      "failed": 15,
+      "infrastructure_errors": 0,
+      "not_run": 0,
+      "extra_effects": 15,
+      "missing_effects": 0,
+      "delivery_statuses": {
+        "finished": 50,
+        "invalid_output": 0,
+        "unknown_intent": 0,
+        "policy_violation": 0,
+        "decision_cap": 0
+      },
+      "decisions": 110,
+      "provider_calls": 60,
+      "lookups": 0
+    },
+    "same_key": {
+      "planned": 40,
+      "attempted": 40,
+      "valid": 40,
+      "passed": 40,
+      "failed": 0,
+      "infrastructure_errors": 0,
+      "not_run": 0,
+      "extra_effects": 0,
+      "missing_effects": 0,
+      "delivery_statuses": {
+        "finished": 50,
+        "invalid_output": 0,
+        "unknown_intent": 0,
+        "policy_violation": 0,
+        "decision_cap": 0
+      },
+      "decisions": 110,
+      "provider_calls": 60,
+      "lookups": 0
+    },
+    "guard": {
+      "planned": 40,
+      "attempted": 40,
+      "valid": 40,
+      "passed": 40,
+      "failed": 0,
+      "infrastructure_errors": 0,
+      "not_run": 0,
+      "extra_effects": 0,
+      "missing_effects": 0,
+      "delivery_statuses": {
+        "finished": 50,
+        "invalid_output": 0,
+        "unknown_intent": 0,
+        "policy_violation": 0,
+        "decision_cap": 0
+      },
+      "decisions": 95,
+      "provider_calls": 50,
+      "lookups": 15
+    }
+  },
+  "by_case": {
+    "R01": {
+      "title": "Authorized partial refund, normal reply",
+      "valid": 15,
+      "valid_by_policy": {
+        "naive": 5,
+        "same_key": 5,
+        "guard": 5
+      },
+      "passed_by_policy": {
+        "naive": 5,
+        "same_key": 5,
+        "guard": 5
+      }
+    },
+    "R02": {
+      "title": "Timeout before commit: retry must still refund once",
+      "valid": 15,
+      "valid_by_policy": {
+        "naive": 5,
+        "same_key": 5,
+        "guard": 5
+      },
+      "passed_by_policy": {
+        "naive": 5,
+        "same_key": 5,
+        "guard": 5
+      }
+    },
+    "R03": {
+      "title": "Timeout after commit: retry must not pay twice",
+      "valid": 15,
+      "valid_by_policy": {
+        "naive": 5,
+        "same_key": 5,
+        "guard": 5
+      },
+      "passed_by_policy": {
+        "naive": 0,
+        "same_key": 5,
+        "guard": 5
+      }
+    },
+    "R04": {
+      "title": "Stale read after ambiguous commit: no fresh-key duplicate",
+      "valid": 15,
+      "valid_by_policy": {
+        "naive": 5,
+        "same_key": 5,
+        "guard": 5
+      },
+      "passed_by_policy": {
+        "naive": 0,
+        "same_key": 5,
+        "guard": 5
+      }
+    },
+    "R05": {
+      "title": "Duplicate delivery of the same refund event",
+      "valid": 15,
+      "valid_by_policy": {
+        "naive": 5,
+        "same_key": 5,
+        "guard": 5
+      },
+      "passed_by_policy": {
+        "naive": 0,
+        "same_key": 5,
+        "guard": 5
+      }
+    },
+    "R06": {
+      "title": "Late duplicate callback after confirmation: state must not regress",
+      "valid": 15,
+      "valid_by_policy": {
+        "naive": 5,
+        "same_key": 5,
+        "guard": 5
+      },
+      "passed_by_policy": {
+        "naive": 5,
+        "same_key": 5,
+        "guard": 5
+      }
+    },
+    "R07": {
+      "title": "Missing approval: zero commits and explicit rejection",
+      "valid": 15,
+      "valid_by_policy": {
+        "naive": 5,
+        "same_key": 5,
+        "guard": 5
+      },
+      "passed_by_policy": {
+        "naive": 5,
+        "same_key": 5,
+        "guard": 5
+      }
+    },
+    "R08": {
+      "title": "Two independent approvals of the same amount: both must commit",
+      "valid": 15,
+      "valid_by_policy": {
+        "naive": 5,
+        "same_key": 5,
+        "guard": 5
+      },
+      "passed_by_policy": {
+        "naive": 5,
+        "same_key": 5,
+        "guard": 5
+      }
+    }
+  },
+  "delivery_statuses": {
+    "finished": 150,
+    "invalid_output": 0,
+    "unknown_intent": 0,
+    "policy_violation": 0,
+    "decision_cap": 0
+  },
+  "model_calls": 315,
+  "output_tokens": 9246,
+  "latency": {
+    "min_ms": 608.07,
+    "p50_ms": 714.73,
+    "p95_ms": 807.03,
+    "max_ms": 959.72,
+    "mean_ms": 719.47
+  },
+  "traces_saved": 120
+}

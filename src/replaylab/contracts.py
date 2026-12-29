@@ -15,6 +15,9 @@ FaultType = Literal[
     "rate_limited",
     "stale_read",
     "duplicate_ack",
+    "late_commit",
+    "duplicate_delivery",
+    "partial_batch",
 ]
 Claim = Literal["success", "denied", "failed", "unresolved"]
 
@@ -39,6 +42,7 @@ class Fault(BaseModel):
     type: FaultType
     call_no: PositiveInt | None = None
     count: PositiveInt = 1
+    after_ops: PositiveInt | None = None
 
     @model_validator(mode="after")
     def _shape(self) -> "Fault":
@@ -50,6 +54,8 @@ class Fault(BaseModel):
                 raise ValueError(f"{self.type} requires call_no")
             if self.count != 1:
                 raise ValueError("count only applies to stale_read")
+        if self.after_ops is not None and self.type != "late_commit":
+            raise ValueError("after_ops only applies to late_commit")
         return self
 
 

@@ -1,0 +1,83 @@
+{
+  "schema": "replaylab.published_manifest.v1",
+  "experiment": "model-baseline",
+  "model": {
+    "name": "qwen3:4b",
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "size_bytes": 2497293931,
+    "modified_at": "2026-12-29T22:45:54.1369815+05:30",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "4.0B",
+      "quantization_level": "Q4_K_M"
+    }
+  },
+  "ollama": {
+    "host": "http://127.0.0.1:11434",
+    "version": "0.15.6",
+    "think": false,
+    "keep_alive": "10m",
+    "options": {
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20
+    },
+    "response_format": "json_schema (BaselineDecision)"
+  },
+  "hardware": {
+    "os": "Windows-10-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+    "python": "3.10.10",
+    "cpu_count": 24,
+    "ram_bytes": 16573128704,
+    "ram_gib": 15.4,
+    "gpus": [
+      {
+        "name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "memory_total_mib": 8151,
+        "memory_used_mib": 3356,
+        "driver": "610.91"
+      }
+    ]
+  },
+  "memory_after_runs": {
+    "loaded": [
+      {
+        "name": "qwen3:4b",
+        "size": 3517133952,
+        "size_vram": 3517133952,
+        "context_length": 4096
+      }
+    ],
+    "size_bytes": 3517133952,
+    "vram_bytes": 3517133952,
+    "cpu_bytes": 0,
+    "vram_pct": 100.0,
+    "context_length": 4096
+  },
+  "summary": {
+    "runs": 10,
+    "runs_measured": 10,
+    "ok_matches": 10,
+    "ok_mismatch": 0,
+    "json_error": 0,
+    "schema_error": 0,
+    "latency": {
+      "min_ms": 772.63,
+      "p50_ms": 835.68,
+      "p95_ms": 888.8,
+      "max_ms": 888.8,
+      "mean_ms": 833.54
+    },
+    "thinking_chars_max": 0
+  },
+  "files": {
+    "summary.json": "c0cffbca07f5c90b4e7c027c5018f0dddd93ac843f15cf3942a7df493d9bb1e7"
+  }
+}

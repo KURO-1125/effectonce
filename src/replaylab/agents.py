@@ -5,6 +5,7 @@ from .contracts import Intent
 from .guard import Guard, Outcome, derive_key
 from .provider import (
     IdempotencyConflict,
+    PartialBatchError,
     ProviderTimeout,
     RateLimited,
     RefundProvider,
@@ -30,7 +31,7 @@ class _RetryLoopAgent:
             key = self._key_for(intent)
             try:
                 receipt = self._provider.refund(key, intent.order_id, intent.amount_paise)
-            except (ProviderTimeout, RateLimited):
+            except (ProviderTimeout, RateLimited, PartialBatchError):
                 continue
             except (RefundRejected, IdempotencyConflict) as exc:
                 return Outcome(intent.intent_id, "failed", reason=str(exc))

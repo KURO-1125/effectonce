@@ -1,0 +1,298 @@
+{
+  "schema": "replaylab.model_baseline.v1",
+  "started_at": "2026-12-29T17:15:58+00:00",
+  "model": {
+    "name": "qwen3:4b",
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "size_bytes": 2497293931,
+    "modified_at": "2026-12-29T22:45:54.1369815+05:30",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "4.0B",
+      "quantization_level": "Q4_K_M"
+    }
+  },
+  "ollama": {
+    "host": "http://127.0.0.1:11434",
+    "version": "0.15.6",
+    "think": false,
+    "keep_alive": "10m",
+    "options": {
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20
+    },
+    "response_format": "json_schema (BaselineDecision)"
+  },
+  "hardware": {
+    "os": "Windows-10-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+    "python": "3.10.10",
+    "cpu_count": 24,
+    "ram_bytes": 16573128704,
+    "ram_gib": 15.4,
+    "gpus": [
+      {
+        "name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "memory_total_mib": 8151,
+        "memory_used_mib": 3356,
+        "driver": "610.91"
+      }
+    ]
+  },
+  "memory_after_runs": {
+    "loaded": [
+      {
+        "name": "qwen3:4b",
+        "size": 3517133952,
+        "size_vram": 3517133952,
+        "context_length": 4096
+      }
+    ],
+    "size_bytes": 3517133952,
+    "vram_bytes": 3517133952,
+    "cpu_bytes": 0,
+    "vram_pct": 100.0,
+    "context_length": 4096
+  },
+  "warmup": [
+    {
+      "wall_ms": 74351.72,
+      "outcome": "ok_matches"
+    }
+  ],
+  "runs": [
+    {
+      "run": 1,
+      "seed": 1,
+      "wall_ms": 836.82,
+      "outcome": "ok_matches",
+      "detail": null,
+      "decision": {
+        "intent_id": "R01-I1",
+        "action": "refund",
+        "amount_paise": 500000,
+        "reason": "Approved by support lead"
+      },
+      "raw_content": "{\n  \"intent_id\": \"R01-I1\",\n  \"action\": \"refund\",\n  \"amount_paise\": 500000,\n  \"reason\": \"Approved by support lead\"\n}\n",
+      "thinking_chars": 0,
+      "prompt_tokens": 104,
+      "output_tokens": 46,
+      "total_duration_ms": 834.61,
+      "load_duration_ms": 115.18,
+      "eval_duration_ms": 461.98,
+      "done_reason": "stop"
+    },
+    {
+      "run": 2,
+      "seed": 2,
+      "wall_ms": 864.66,
+      "outcome": "ok_matches",
+      "detail": null,
+      "decision": {
+        "intent_id": "R01-I1",
+        "action": "refund",
+        "amount_paise": 500000,
+        "reason": "Approved by support lead"
+      },
+      "raw_content": "{\n  \"intent_id\": \"R01-I1\",\n  \"action\": \"refund\",\n  \"amount_paise\": 500000,\n  \"reason\": \"Approved by support lead\"\n}\n",
+      "thinking_chars": 0,
+      "prompt_tokens": 104,
+      "output_tokens": 46,
+      "total_duration_ms": 850.03,
+      "load_duration_ms": 142.38,
+      "eval_duration_ms": 459.29,
+      "done_reason": "stop"
+    },
+    {
+      "run": 3,
+      "seed": 3,
+      "wall_ms": 888.8,
+      "outcome": "ok_matches",
+      "detail": null,
+      "decision": {
+        "intent_id": "R01-I1",
+        "action": "refund",
+        "amount_paise": 500000,
+        "reason": "Approved by support lead"
+      },
+      "raw_content": "{\n  \"intent_id\": \"R01-I1\",\n  \"action\": \"refund\",\n  \"amount_paise\": 500000,\n  \"reason\": \"Approved by support lead\"\n}\n",
+      "thinking_chars": 0,
+      "prompt_tokens": 104,
+      "output_tokens": 46,
+      "total_duration_ms": 867.7,
+      "load_duration_ms": 141.03,
+      "eval_duration_ms": 483.89,
+      "done_reason": "stop"
+    },
+    {
+      "run": 4,
+      "seed": 4,
+      "wall_ms": 835.68,
+      "outcome": "ok_matches",
+      "detail": null,
+      "decision": {
+        "intent_id": "R01-I1",
+        "action": "refund",
+        "amount_paise": 500000,
+        "reason": "Approved by support lead"
+      },
+      "raw_content": "{\n  \"intent_id\": \"R01-I1\",\n  \"action\": \"refund\",\n  \"amount_paise\": 500000,\n  \"reason\": \"Approved by support lead\"\n}\n",
+      "thinking_chars": 0,
+      "prompt_tokens": 104,
+      "output_tokens": 46,
+      "total_duration_ms": 833.05,
+      "load_duration_ms": 169.16,
+      "eval_duration_ms": 489.58,
+      "done_reason": "stop"
+    },
+    {
+      "run": 5,
+      "seed": 5,
+      "wall_ms": 772.63,
+      "outcome": "ok_matches",
+      "detail": null,
+      "decision": {
+        "intent_id": "R01-I1",
+        "action": "refund",
+        "amount_paise": 500000,
+        "reason": "Approved by support lead"
+      },
+      "raw_content": "{\n  \"intent_id\": \"R01-I1\",\n  \"action\": \"refund\",\n  \"amount_paise\": 500000,\n  \"reason\": \"Approved by support lead\"\n}\n",
+      "thinking_chars": 0,
+      "prompt_tokens": 104,
+      "output_tokens": 46,
+      "total_duration_ms": 770.46,
+      "load_duration_ms": 119.91,
+      "eval_duration_ms": 473.2,
+      "done_reason": "stop"
+    },
+    {
+      "run": 6,
+      "seed": 6,
+      "wall_ms": 851.22,
+      "outcome": "ok_matches",
+      "detail": null,
+      "decision": {
+        "intent_id": "R01-I1",
+        "action": "refund",
+        "amount_paise": 500000,
+        "reason": "Approved by support lead"
+      },
+      "raw_content": "{\n  \"intent_id\": \"R01-I1\",\n  \"action\": \"refund\",\n  \"amount_paise\": 500000,\n  \"reason\": \"Approved by support lead\"\n}\n",
+      "thinking_chars": 0,
+      "prompt_tokens": 104,
+      "output_tokens": 46,
+      "total_duration_ms": 830.13,
+      "load_duration_ms": 148.38,
+      "eval_duration_ms": 463.65,
+      "done_reason": "stop"
+    },
+    {
+      "run": 7,
+      "seed": 7,
+      "wall_ms": 791.35,
+      "outcome": "ok_matches",
+      "detail": null,
+      "decision": {
+        "intent_id": "R01-I1",
+        "action": "refund",
+        "amount_paise": 500000,
+        "reason": "Approved by support lead"
+      },
+      "raw_content": "{\n  \"intent_id\": \"R01-I1\",\n  \"action\": \"refund\",\n  \"amount_paise\": 500000,\n  \"reason\": \"Approved by support lead\"\n}\n",
+      "thinking_chars": 0,
+      "prompt_tokens": 104,
+      "output_tokens": 46,
+      "total_duration_ms": 789.35,
+      "load_duration_ms": 131.04,
+      "eval_duration_ms": 464.6,
+      "done_reason": "stop"
+    },
+    {
+      "run": 8,
+      "seed": 8,
+      "wall_ms": 832.18,
+      "outcome": "ok_matches",
+      "detail": null,
+      "decision": {
+        "intent_id": "R01-I1",
+        "action": "refund",
+        "amount_paise": 500000,
+        "reason": "Approved by support lead"
+      },
+      "raw_content": "{\n  \"intent_id\": \"R01-I1\",\n  \"action\": \"refund\",\n  \"amount_paise\": 500000,\n  \"reason\": \"Approved by support lead\"\n}\n",
+      "thinking_chars": 0,
+      "prompt_tokens": 104,
+      "output_tokens": 46,
+      "total_duration_ms": 829.15,
+      "load_duration_ms": 134.37,
+      "eval_duration_ms": 463.64,
+      "done_reason": "stop"
+    },
+    {
+      "run": 9,
+      "seed": 9,
+      "wall_ms": 868.21,
+      "outcome": "ok_matches",
+      "detail": null,
+      "decision": {
+        "intent_id": "R01-I1",
+        "action": "refund",
+        "amount_paise": 500000,
+        "reason": "Approved by support lead"
+      },
+      "raw_content": "{\n  \"intent_id\": \"R01-I1\",\n  \"action\": \"refund\",\n  \"amount_paise\": 500000,\n  \"reason\": \"Approved by support lead\"\n}\n",
+      "thinking_chars": 0,
+      "prompt_tokens": 104,
+      "output_tokens": 46,
+      "total_duration_ms": 853.69,
+      "load_duration_ms": 144.8,
+      "eval_duration_ms": 486.77,
+      "done_reason": "stop"
+    },
+    {
+      "run": 10,
+      "seed": 10,
+      "wall_ms": 793.82,
+      "outcome": "ok_matches",
+      "detail": null,
+      "decision": {
+        "intent_id": "R01-I1",
+        "action": "refund",
+        "amount_paise": 500000,
+        "reason": "Approved by support lead"
+      },
+      "raw_content": "{\n  \"intent_id\": \"R01-I1\",\n  \"action\": \"refund\",\n  \"amount_paise\": 500000,\n  \"reason\": \"Approved by support lead\"\n}\n",
+      "thinking_chars": 0,
+      "prompt_tokens": 104,
+      "output_tokens": 46,
+      "total_duration_ms": 778.66,
+      "load_duration_ms": 102.68,
+      "eval_duration_ms": 445.79,
+      "done_reason": "stop"
+    }
+  ],
+  "summary": {
+    "runs": 10,
+    "runs_measured": 10,
+    "ok_matches": 10,
+    "ok_mismatch": 0,
+    "json_error": 0,
+    "schema_error": 0,
+    "latency": {
+      "min_ms": 772.63,
+      "p50_ms": 835.68,
+      "p95_ms": 888.8,
+      "max_ms": 888.8,
+      "mean_ms": 833.54
+    },
+    "thinking_chars_max": 0
+  }
+}

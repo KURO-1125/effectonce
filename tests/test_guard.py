@@ -180,3 +180,48 @@ def test_changed_intent_under_same_id_is_refused():
     with pytest.raises(LedgerConflict):
         guard.refund(_intent(amount=AMOUNT + 1))
     assert provider.calls == 1
+
+
+def test_guard_resolves_late_commit_by_read_back_without_a_fresh_key():
+    guard, provider, ledger = _guard([Fault(type="late_commit", call_no=1, after_ops=2)])
+    outcome = guard.refund(_intent())
+    assert (outcome.state, outcome.claim) == ("resolved", "success")
+    assert provider.calls == 2 and provider.lookups == 2 and len(provider.effects) == 1
+    assert {a.key for a in ledger.attempts("G-I1")} == {derive_key("G-I1")}
+    assert "reconciled_by_read_back" in _event_kinds(ledger, "G-I1")
+
+
+def test_guard_treats_partial_batch_as_ambiguous_and_reconciles():
+    guard, provider, ledger = _guard([Fault(type="partial_batch", call_no=1)])
+    outcome = guard.refund(_intent())
+    assert (outcome.state, outcome.claim) == ("resolved", "success")
+    assert provider.calls == 1 and provider.lookups == 1 and len(provider.effects) == 1
+    assert [a.outcome for a in ledger.attempts("G-I1")] == ["partial_batch"]
+    assert "reconciled_by_read_back" in _event_kinds(ledger, "G-I1")
+
+
+def test_guard_handles_duplicate_delivery_fault():
+    guard, provider, _ = _guard([Fault(type="duplicate_delivery", call_no=1)])
+    outcome = guard.refund(_intent())
+    assert outcome.state == "resolved"
+    assert len(provider.effects) == 1
+    assert provider.duplicate_deliveries == 1 and provider.dedup_events == 1
+
+
+def test_retry_loop_agents_on_late_commit_and_partial_batch():
+    from replaylab.agents import NaiveAgent, StableKeyAgent
+
+    faults = [
+        Fault(type="late_commit", call_no=1, after_ops=1),
+        Fault(type="partial_batch", call_no=1),
+    ]
+    for fault in faults:
+        naive_provider = FakeProvider(ORDERS, [fault])
+        naive_outcome = NaiveAgent(naive_provider).handle_intent(_intent())
+        assert naive_outcome.state == "resolved"
+        assert len(naive_provider.effects) == 2, fault.type
+
+        stable_provider = FakeProvider(ORDERS, [fault])
+        stable_outcome = StableKeyAgent(stable_provider).handle_intent(_intent())
+        assert stable_outcome.state == "resolved"
+        assert len(stable_provider.effects) == 1, fault.type

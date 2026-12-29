@@ -34,12 +34,24 @@ def test_intent_forbids_extra_fields():
 
 def test_fault_shapes():
     assert Fault(type="stale_read", count=2).count == 2
+    assert Fault(type="late_commit", call_no=1, after_ops=2).after_ops == 2
     with pytest.raises(pydantic.ValidationError):
         Fault(type="stale_read", call_no=1)
     with pytest.raises(pydantic.ValidationError):
         Fault(type="timeout_after_commit")
     with pytest.raises(pydantic.ValidationError):
         Fault(type="timeout_after_commit", call_no=1, count=2)
+    with pytest.raises(pydantic.ValidationError):
+        Fault(type="timeout_after_commit", call_no=1, after_ops=2)
+    with pytest.raises(pydantic.ValidationError):
+        Fault(type="late_commit", call_no=1, after_ops=0)
+    with pytest.raises(pydantic.ValidationError):
+        Fault(type="late_commit", call_no=1, count=2)
+
+
+def test_remaining_fault_types_accept_call_numbers():
+    for fault_type in ("duplicate_delivery", "partial_batch", "duplicate_ack"):
+        assert Fault(type=fault_type, call_no=1).call_no == 1
 
 
 def _case(**overrides):

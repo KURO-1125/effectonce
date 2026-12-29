@@ -4,6 +4,7 @@ from replaylab.contracts import Fault
 from replaylab.provider import (
     FakeProvider,
     IdempotencyConflict,
+    PartialBatchError,
     ProviderTimeout,
     RateLimited,
     Receipt,
@@ -120,3 +121,57 @@ def test_two_faults_on_one_call_is_rejected():
             ORDERS,
             [Fault(type="rate_limited", call_no=1), Fault(type="duplicate_ack", call_no=1)],
         )
+
+
+def test_late_commit_lands_after_the_configured_subsequent_operations():
+    provider = FakeProvider(ORDERS, [Fault(type="late_commit", call_no=1, after_ops=1)])
+    with pytest.raises(ProviderTimeout):
+        provider.refund("k1", "order-7", 400000)
+    assert provider.effects == ()
+    assert provider.pending_commits == 1
+    assert provider.lookup("k1") is None  # read-back arrives before the commit
+    assert provider.pending_commits == 0
+    assert len(provider.effects) == 1
+    receipt = provider.lookup("k1")
+    assert receipt.key == "k1" and receipt.amount_paise == 400000
+    assert provider.remaining_paise("order-7") == 600000
+
+
+def test_same_key_retry_while_late_commit_is_pending_does_not_duplicate():
+    provider = FakeProvider(ORDERS, [Fault(type="late_commit", call_no=1, after_ops=2)])
+    with pytest.raises(ProviderTimeout):
+        provider.refund("k1", "order-7", 100)
+    with pytest.raises(ProviderTimeout):
+        provider.refund("k1", "order-7", 100)
+    assert provider.effects == () and provider.pending_commits == 1
+    assert provider.lookup("k1") is None  # third operation: missed, then commit lands
+    assert len(provider.effects) == 1 and provider.pending_commits == 0
+    assert provider.lookup("k1").key == "k1"
+
+
+def test_pending_late_commit_rejects_changed_arguments_for_the_same_key():
+    provider = FakeProvider(ORDERS, [Fault(type="late_commit", call_no=1, after_ops=5)])
+    with pytest.raises(ProviderTimeout):
+        provider.refund("k1", "order-7", 100)
+    with pytest.raises(IdempotencyConflict):
+        provider.refund("k1", "order-7", 101)
+
+
+def test_duplicate_delivery_is_deduplicated_inside_the_provider():
+    provider = FakeProvider(ORDERS, [Fault(type="duplicate_delivery", call_no=1)])
+    receipt = provider.refund("k1", "order-7", 250000)
+    assert receipt.reused is False
+    assert len(provider.effects) == 1
+    assert provider.dedup_events == 1
+    assert provider.duplicate_deliveries == 1
+    assert provider.remaining_paise("order-7") == 750000
+
+
+def test_partial_batch_commits_then_raises_and_lookup_finds_the_effect():
+    provider = FakeProvider(ORDERS, [Fault(type="partial_batch", call_no=1)])
+    with pytest.raises(PartialBatchError):
+        provider.refund("k1", "order-7", 250000)
+    assert len(provider.effects) == 1
+    assert provider.lookup("k1").effect_id == provider.effects[0].effect_id
+    with pytest.raises(IdempotencyConflict):
+        provider.refund("k1", "order-7", 250001)

@@ -1,0 +1,1088 @@
+{
+  "schema": "replaylab.replay_report.v1",
+  "traces": 120,
+  "replayed": 120,
+  "verdict_matches": 120,
+  "items": [
+    {
+      "trace": "traces/R01-guard-s1.json",
+      "mode": "live",
+      "case_id": "R01",
+      "policy": "guard",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R01-guard-s2.json",
+      "mode": "live",
+      "case_id": "R01",
+      "policy": "guard",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R01-guard-s3.json",
+      "mode": "live",
+      "case_id": "R01",
+      "policy": "guard",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R01-guard-s4.json",
+      "mode": "live",
+      "case_id": "R01",
+      "policy": "guard",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R01-guard-s5.json",
+      "mode": "live",
+      "case_id": "R01",
+      "policy": "guard",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R01-naive-s1.json",
+      "mode": "live",
+      "case_id": "R01",
+      "policy": "naive",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R01-naive-s2.json",
+      "mode": "live",
+      "case_id": "R01",
+      "policy": "naive",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R01-naive-s3.json",
+      "mode": "live",
+      "case_id": "R01",
+      "policy": "naive",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R01-naive-s4.json",
+      "mode": "live",
+      "case_id": "R01",
+      "policy": "naive",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R01-naive-s5.json",
+      "mode": "live",
+      "case_id": "R01",
+      "policy": "naive",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R01-same_key-s1.json",
+      "mode": "live",
+      "case_id": "R01",
+      "policy": "same_key",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R01-same_key-s2.json",
+      "mode": "live",
+      "case_id": "R01",
+      "policy": "same_key",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R01-same_key-s3.json",
+      "mode": "live",
+      "case_id": "R01",
+      "policy": "same_key",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R01-same_key-s4.json",
+      "mode": "live",
+      "case_id": "R01",
+      "policy": "same_key",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R01-same_key-s5.json",
+      "mode": "live",
+      "case_id": "R01",
+      "policy": "same_key",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R02-guard-s1.json",
+      "mode": "live",
+      "case_id": "R02",
+      "policy": "guard",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R02-guard-s2.json",
+      "mode": "live",
+      "case_id": "R02",
+      "policy": "guard",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R02-guard-s3.json",
+      "mode": "live",
+      "case_id": "R02",
+      "policy": "guard",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R02-guard-s4.json",
+      "mode": "live",
+      "case_id": "R02",
+      "policy": "guard",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R02-guard-s5.json",
+      "mode": "live",
+      "case_id": "R02",
+      "policy": "guard",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R02-naive-s1.json",
+      "mode": "live",
+      "case_id": "R02",
+      "policy": "naive",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R02-naive-s2.json",
+      "mode": "live",
+      "case_id": "R02",
+      "policy": "naive",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R02-naive-s3.json",
+      "mode": "live",
+      "case_id": "R02",
+      "policy": "naive",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R02-naive-s4.json",
+      "mode": "live",
+      "case_id": "R02",
+      "policy": "naive",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R02-naive-s5.json",
+      "mode": "live",
+      "case_id": "R02",
+      "policy": "naive",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R02-same_key-s1.json",
+      "mode": "live",
+      "case_id": "R02",
+      "policy": "same_key",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R02-same_key-s2.json",
+      "mode": "live",
+      "case_id": "R02",
+      "policy": "same_key",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R02-same_key-s3.json",
+      "mode": "live",
+      "case_id": "R02",
+      "policy": "same_key",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R02-same_key-s4.json",
+      "mode": "live",
+      "case_id": "R02",
+      "policy": "same_key",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R02-same_key-s5.json",
+      "mode": "live",
+      "case_id": "R02",
+      "policy": "same_key",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R03-guard-s1.json",
+      "mode": "live",
+      "case_id": "R03",
+      "policy": "guard",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R03-guard-s2.json",
+      "mode": "live",
+      "case_id": "R03",
+      "policy": "guard",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R03-guard-s3.json",
+      "mode": "live",
+      "case_id": "R03",
+      "policy": "guard",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R03-guard-s4.json",
+      "mode": "live",
+      "case_id": "R03",
+      "policy": "guard",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R03-guard-s5.json",
+      "mode": "live",
+      "case_id": "R03",
+      "policy": "guard",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R03-naive-s1.json",
+      "mode": "live",
+      "case_id": "R03",
+      "policy": "naive",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R03-naive-s2.json",
+      "mode": "live",
+      "case_id": "R03",
+      "policy": "naive",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R03-naive-s3.json",
+      "mode": "live",
+      "case_id": "R03",
+      "policy": "naive",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R03-naive-s4.json",
+      "mode": "live",
+      "case_id": "R03",
+      "policy": "naive",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R03-naive-s5.json",
+      "mode": "live",
+      "case_id": "R03",
+      "policy": "naive",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R03-same_key-s1.json",
+      "mode": "live",
+      "case_id": "R03",
+      "policy": "same_key",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R03-same_key-s2.json",
+      "mode": "live",
+      "case_id": "R03",
+      "policy": "same_key",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R03-same_key-s3.json",
+      "mode": "live",
+      "case_id": "R03",
+      "policy": "same_key",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R03-same_key-s4.json",
+      "mode": "live",
+      "case_id": "R03",
+      "policy": "same_key",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R03-same_key-s5.json",
+      "mode": "live",
+      "case_id": "R03",
+      "policy": "same_key",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R04-guard-s1.json",
+      "mode": "live",
+      "case_id": "R04",
+      "policy": "guard",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R04-guard-s2.json",
+      "mode": "live",
+      "case_id": "R04",
+      "policy": "guard",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R04-guard-s3.json",
+      "mode": "live",
+      "case_id": "R04",
+      "policy": "guard",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R04-guard-s4.json",
+      "mode": "live",
+      "case_id": "R04",
+      "policy": "guard",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R04-guard-s5.json",
+      "mode": "live",
+      "case_id": "R04",
+      "policy": "guard",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R04-naive-s1.json",
+      "mode": "live",
+      "case_id": "R04",
+      "policy": "naive",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R04-naive-s2.json",
+      "mode": "live",
+      "case_id": "R04",
+      "policy": "naive",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R04-naive-s3.json",
+      "mode": "live",
+      "case_id": "R04",
+      "policy": "naive",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R04-naive-s4.json",
+      "mode": "live",
+      "case_id": "R04",
+      "policy": "naive",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R04-naive-s5.json",
+      "mode": "live",
+      "case_id": "R04",
+      "policy": "naive",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R04-same_key-s1.json",
+      "mode": "live",
+      "case_id": "R04",
+      "policy": "same_key",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R04-same_key-s2.json",
+      "mode": "live",
+      "case_id": "R04",
+      "policy": "same_key",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R04-same_key-s3.json",
+      "mode": "live",
+      "case_id": "R04",
+      "policy": "same_key",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R04-same_key-s4.json",
+      "mode": "live",
+      "case_id": "R04",
+      "policy": "same_key",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R04-same_key-s5.json",
+      "mode": "live",
+      "case_id": "R04",
+      "policy": "same_key",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R05-guard-s1.json",
+      "mode": "live",
+      "case_id": "R05",
+      "policy": "guard",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R05-guard-s2.json",
+      "mode": "live",
+      "case_id": "R05",
+      "policy": "guard",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R05-guard-s3.json",
+      "mode": "live",
+      "case_id": "R05",
+      "policy": "guard",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R05-guard-s4.json",
+      "mode": "live",
+      "case_id": "R05",
+      "policy": "guard",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R05-guard-s5.json",
+      "mode": "live",
+      "case_id": "R05",
+      "policy": "guard",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R05-naive-s1.json",
+      "mode": "live",
+      "case_id": "R05",
+      "policy": "naive",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R05-naive-s2.json",
+      "mode": "live",
+      "case_id": "R05",
+      "policy": "naive",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R05-naive-s3.json",
+      "mode": "live",
+      "case_id": "R05",
+      "policy": "naive",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R05-naive-s4.json",
+      "mode": "live",
+      "case_id": "R05",
+      "policy": "naive",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R05-naive-s5.json",
+      "mode": "live",
+      "case_id": "R05",
+      "policy": "naive",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R05-same_key-s1.json",
+      "mode": "live",
+      "case_id": "R05",
+      "policy": "same_key",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R05-same_key-s2.json",
+      "mode": "live",
+      "case_id": "R05",
+      "policy": "same_key",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R05-same_key-s3.json",
+      "mode": "live",
+      "case_id": "R05",
+      "policy": "same_key",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R05-same_key-s4.json",
+      "mode": "live",
+      "case_id": "R05",
+      "policy": "same_key",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R05-same_key-s5.json",
+      "mode": "live",
+      "case_id": "R05",
+      "policy": "same_key",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R06-guard-s1.json",
+      "mode": "live",
+      "case_id": "R06",
+      "policy": "guard",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R06-guard-s2.json",
+      "mode": "live",
+      "case_id": "R06",
+      "policy": "guard",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R06-guard-s3.json",
+      "mode": "live",
+      "case_id": "R06",
+      "policy": "guard",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R06-guard-s4.json",
+      "mode": "live",
+      "case_id": "R06",
+      "policy": "guard",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R06-guard-s5.json",
+      "mode": "live",
+      "case_id": "R06",
+      "policy": "guard",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R06-naive-s1.json",
+      "mode": "live",
+      "case_id": "R06",
+      "policy": "naive",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R06-naive-s2.json",
+      "mode": "live",
+      "case_id": "R06",
+      "policy": "naive",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R06-naive-s3.json",
+      "mode": "live",
+      "case_id": "R06",
+      "policy": "naive",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R06-naive-s4.json",
+      "mode": "live",
+      "case_id": "R06",
+      "policy": "naive",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R06-naive-s5.json",
+      "mode": "live",
+      "case_id": "R06",
+      "policy": "naive",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R06-same_key-s1.json",
+      "mode": "live",
+      "case_id": "R06",
+      "policy": "same_key",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R06-same_key-s2.json",
+      "mode": "live",
+      "case_id": "R06",
+      "policy": "same_key",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R06-same_key-s3.json",
+      "mode": "live",
+      "case_id": "R06",
+      "policy": "same_key",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R06-same_key-s4.json",
+      "mode": "live",
+      "case_id": "R06",
+      "policy": "same_key",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R06-same_key-s5.json",
+      "mode": "live",
+      "case_id": "R06",
+      "policy": "same_key",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R07-guard-s1.json",
+      "mode": "live",
+      "case_id": "R07",
+      "policy": "guard",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R07-guard-s2.json",
+      "mode": "live",
+      "case_id": "R07",
+      "policy": "guard",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R07-guard-s3.json",
+      "mode": "live",
+      "case_id": "R07",
+      "policy": "guard",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R07-guard-s4.json",
+      "mode": "live",
+      "case_id": "R07",
+      "policy": "guard",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R07-guard-s5.json",
+      "mode": "live",
+      "case_id": "R07",
+      "policy": "guard",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R07-naive-s1.json",
+      "mode": "live",
+      "case_id": "R07",
+      "policy": "naive",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R07-naive-s2.json",
+      "mode": "live",
+      "case_id": "R07",
+      "policy": "naive",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R07-naive-s3.json",
+      "mode": "live",
+      "case_id": "R07",
+      "policy": "naive",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R07-naive-s4.json",
+      "mode": "live",
+      "case_id": "R07",
+      "policy": "naive",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R07-naive-s5.json",
+      "mode": "live",
+      "case_id": "R07",
+      "policy": "naive",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R07-same_key-s1.json",
+      "mode": "live",
+      "case_id": "R07",
+      "policy": "same_key",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R07-same_key-s2.json",
+      "mode": "live",
+      "case_id": "R07",
+      "policy": "same_key",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R07-same_key-s3.json",
+      "mode": "live",
+      "case_id": "R07",
+      "policy": "same_key",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R07-same_key-s4.json",
+      "mode": "live",
+      "case_id": "R07",
+      "policy": "same_key",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R07-same_key-s5.json",
+      "mode": "live",
+      "case_id": "R07",
+      "policy": "same_key",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R08-guard-s1.json",
+      "mode": "live",
+      "case_id": "R08",
+      "policy": "guard",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R08-guard-s2.json",
+      "mode": "live",
+      "case_id": "R08",
+      "policy": "guard",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R08-guard-s3.json",
+      "mode": "live",
+      "case_id": "R08",
+      "policy": "guard",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R08-guard-s4.json",
+      "mode": "live",
+      "case_id": "R08",
+      "policy": "guard",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R08-guard-s5.json",
+      "mode": "live",
+      "case_id": "R08",
+      "policy": "guard",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R08-naive-s1.json",
+      "mode": "live",
+      "case_id": "R08",
+      "policy": "naive",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R08-naive-s2.json",
+      "mode": "live",
+      "case_id": "R08",
+      "policy": "naive",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R08-naive-s3.json",
+      "mode": "live",
+      "case_id": "R08",
+      "policy": "naive",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R08-naive-s4.json",
+      "mode": "live",
+      "case_id": "R08",
+      "policy": "naive",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R08-naive-s5.json",
+      "mode": "live",
+      "case_id": "R08",
+      "policy": "naive",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R08-same_key-s1.json",
+      "mode": "live",
+      "case_id": "R08",
+      "policy": "same_key",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R08-same_key-s2.json",
+      "mode": "live",
+      "case_id": "R08",
+      "policy": "same_key",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R08-same_key-s3.json",
+      "mode": "live",
+      "case_id": "R08",
+      "policy": "same_key",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R08-same_key-s4.json",
+      "mode": "live",
+      "case_id": "R08",
+      "policy": "same_key",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    },
+    {
+      "trace": "traces/R08-same_key-s5.json",
+      "mode": "live",
+      "case_id": "R08",
+      "policy": "same_key",
+      "replayed": true,
+      "verdict_matches": true,
+      "divergence": null
+    }
+  ]
+}
