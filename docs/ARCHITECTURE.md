@@ -59,8 +59,8 @@ benchmarks/run.py ──► benchmarks/results/scripted/{runs.jsonl, summary.jso
 |---|---|
 | `contracts.py` | Frozen pydantic models: `Intent`, `Fault` (nine types), `RefundCase`, `AcceptanceSuite`, `Expectation`, `Verdict`; intent fingerprint (SHA-256 of canonical JSON). |
 | `provider.py` | `FakeProvider`: keyed effect store, idempotency by key, balance checks, deterministic `Fault` schedule, exception classes (`ProviderTimeout`, `RateLimited`, `ServiceUnavailable`, `PartialBatchError`, `IdempotencyConflict`, `RefundRejected`). |
-| `ledger.py` | SQLite intent ledger: `intents`, `attempts`, `effects`, `events`; UNIQUE/CHECK constraints enforce one effect per intent and per key; write-ahead `begin_attempt`; WAL for file ledgers. |
-| `guard.py` | `Guard` + `derive_key`: authorization, write-ahead attempts, read-back before retries, same-key retries, definite non-commit handling, callback reconciliation, attempt budget, `unresolved`. |
+| `ledger.py` | SQLite intent ledger: `intents`, `attempts`, `effects`, `events`; UNIQUE/CHECK constraints enforce one effect per intent and per key; write-ahead `begin_attempt`; receipt key/order/amount validation (`ReceiptTargetMismatch`); WAL for file ledgers. |
+| `guard.py` | `Guard` + `derive_key`: authorization, write-ahead attempts, read-back before retries, same-key retries, definite non-commit handling, callback reconciliation, attempt budget, receipt target validation (`receipt_matches`), named reason constants, `unresolved`. |
 | `agents.py` | Policy wrappers: `NaiveAgent` (fresh key per attempt), `StableKeyAgent` (derived key), `GuardedAgent` (`Guard`). |
 | `runner.py` | Loads the suite, builds agents per policy, grades `build_case_result` (effects multiset + expected claims). |
 | `live.py` | `LiveAgent`, `SYSTEM_PROMPT`, `Decision` schema, `parse_decision`/`check_decision`, `ReplayDivergence`, `OllamaDecisionSource`; runtime owns keys, model only chooses actions. |
@@ -89,6 +89,13 @@ benchmarks/run.py ──► benchmarks/results/scripted/{runs.jsonl, summary.jso
                            │ late receipt callback → resolved (reconciled_by_callback)
 ```
 
+A direct, read-back or callback receipt must carry a non-empty `effect_id` and match the
+stored intent's key, target order and amount (`receipt_matches`). A mismatched direct or
+read-back receipt ends as `unresolved` with reason `receipt_target_mismatch`; a mismatched
+callback returns `"mismatch"` and changes no state; the ledger refuses the write with
+`ReceiptTargetMismatch`. Provider rejection and same-key conflict map to `failed` with
+reasons `refund_rejected: ...` and `idempotency_conflict: ...`.
+
 `derive_key(intent_id) = "rl_" + blake2b(intent_id, digest_size=12).hexdigest()`.
 The key belongs to the intent, not to an attempt; the guard never issues a second key.
 The ledger enforces one effect per intent and per key at the database level.
@@ -109,15 +116,17 @@ the guard and the grader:
 | `stale_read` | visibility lag on lookup | lookup returns `None` for a committed key | still never use a fresh key; same-key retry returns stored receipt | retry same key → `reused` receipt, one effect |
 | `duplicate_delivery` | duplicate provider event | normal receipt (provider dedupes internally) | idempotent handling | one effect; provider counters `dedup_events` |
 | `duplicate_ack` | duplicate receipt callback after confirmation | extra receipt | no state change | logged `duplicate_ack` |
-| definite rejection (`RefundRejected`) | definite non-commit | rejection error | mark failed, do not retry | `failed`, 0 effects |
-| idempotency conflict (`IdempotencyConflict`) | contract violation | conflict error | mark failed, surface | `failed` |
+| definite rejection (`RefundRejected`) | definite non-commit | rejection error | mark failed, do not retry | `failed` (`refund_rejected: ...`), 0 effects |
+| idempotency conflict (`IdempotencyConflict`) | contract violation | conflict error | mark failed, surface | `failed` (`idempotency_conflict: ...`) |
+| mutated intent args or authorization under the same `intent_id` | contract violation | `LedgerConflict` from upsert | reject before calling provider | state unchanged, 0 new calls |
 | duplicate delivery of the same intent to the guard | replay of a completed request | second `refund(intent)` call | return stored receipt, no call | `duplicate_delivery_skipped` |
-| callback while `pending`/`in_flight`/`ambiguous`/`unresolved` | late fact | out-of-band receipt | reconcile from receipt | `resolved`, `reconciled_by_callback` |
+| callback while `pending`/`in_flight`/`ambiguous`/`unresolved` | late fact | matching out-of-band receipt | reconcile from receipt | `resolved`, `reconciled_by_callback` |
+| receipt key/order/amount mismatch (direct, read-back or callback) | wrong-target or forged receipt | invalid receipt | do not record the effect | `unresolved` (`receipt_target_mismatch`); callback `mismatch`; ledger `ReceiptTargetMismatch` |
 | callback for `denied`/`failed` intent | anomaly | unexpected receipt | log, do not apply | `unexpected_receipt`, state unchanged |
 | unknown key callback | ignored | receipt with unknown key | log only | `unknown_receipt_ignored` |
-| unauthorized intent | policy stop | approval absent | zero calls | `denied`, 0 effects |
+| unauthorized intent | policy stop | approval absent | zero calls | `denied` (`intent_not_authorized`), 0 effects |
 | process crash after commit, before ledger update | ambiguous | state left `in_flight` | read-back on next run | reconciled by key |
-| attempt budget exhausted | unknown outcome | timeouts/429/503 until cap | escalate; never claim success | `unresolved`, claim `unresolved` |
+| attempt budget exhausted | unknown outcome | timeouts/429/503 until cap | escalate; never claim success | `unresolved` (`attempt_budget_exhausted`), claim `unresolved` |
 
 Grading (`runner.build_case_result`) compares the provider's committed-effect multiset and
 the claimed outcome with the case expectation. Report rule names are derived from the
@@ -174,3 +183,7 @@ use these labels verbatim (`PASSED`, `FAILED CHECKS`, `UNRESOLVED — NOT A PASS
 - The live adapter runs against a local Ollama model (`qwen3:4b`) and the same in-process
   provider stub; no real payment integration exists.
 - Nothing here claims production readiness, customer usage or real-money safety.
+- Adversarial hardening validates receipt fields, immutable intent fingerprints and attempt
+  budgets, but `Intent.authorized` is trusted input, receipts are not cryptographically
+  verified and the local SQLite ledger is not tamper-proof. Full threat model and named
+  paths: [ADVERSARIAL.md](ADVERSARIAL.md).

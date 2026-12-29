@@ -66,6 +66,10 @@ class LedgerInvariantError(LedgerError):
     """A write would break the one-effect-per-intent / one-effect-per-key invariant."""
 
 
+class ReceiptTargetMismatch(LedgerInvariantError):
+    """A receipt's key, target order or amount does not match the stored intent."""
+
+
 @dataclass(frozen=True)
 class IntentRow:
     intent_id: str
@@ -257,6 +261,20 @@ class Ledger:
 
     @staticmethod
     def _insert_effect(conn: sqlite3.Connection, intent_id: str, receipt: Receipt) -> bool:
+        intent = conn.execute(
+            "SELECT key, order_id, amount_paise FROM intents WHERE intent_id = ?", (intent_id,)
+        ).fetchone()
+        if intent is None:
+            raise LedgerError(f"unknown intent {intent_id}")
+        if (
+            not receipt.effect_id
+            or receipt.key != intent["key"]
+            or receipt.order_id != intent["order_id"]
+            or receipt.amount_paise != intent["amount_paise"]
+        ):
+            raise ReceiptTargetMismatch(
+                f"receipt for intent {intent_id} does not match its key, target order or amount"
+            )
         existing = conn.execute(
             "SELECT effect_id, intent_id, key FROM effects WHERE effect_id = ? OR key = ? OR intent_id = ?",
             (receipt.effect_id, receipt.key, intent_id),

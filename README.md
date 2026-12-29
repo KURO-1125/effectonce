@@ -49,6 +49,7 @@ Python/pip overhead and needed no change.
 | Architecture, module map, failure taxonomy, report statuses | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
 | Five ADRs (intent vs key, effects separate from ledger, read-back, unresolved, SQLite) | [docs/adr/](docs/adr/) |
 | Guard design (one page) | [docs/GUARD.md](docs/GUARD.md) |
+| Adversarial cases: changed args, wrong target, lost receipt, budget, forged intent | [docs/ADVERSARIAL.md](docs/ADVERSARIAL.md) and [tests/test_adversarial.py](tests/test_adversarial.py) |
 | Offline provider-shaped HTTP stub, SDK adapter and secret redaction | [examples/provider_shape.py](examples/provider_shape.py) and [docs/PROVIDER_EXAMPLE.md](docs/PROVIDER_EXAMPLE.md) |
 | Session log and measured evidence | [docs/evidence.md](docs/evidence.md) |
 | Published results: 10,000-run scripted matrix, live batch, baseline | [benchmarks/published/results.md](benchmarks/published/results.md) and [benchmarks/published/README.md](benchmarks/published/README.md) |
@@ -64,9 +65,10 @@ Ollama adapter for `qwen3:4b` with a six-decision cap; offline trace replay with
 disabled; single-file HTML reports with honest non-pass states (`UNRESOLVED — NOT A PASS`,
 `INCOMPLETE — NOT A PASS`, `REPLAY DIVERGENCE — NOT A PASS`); and the CLI
 `python -m effectonce` with `run`, `replay`, `report`, `matrix`, `overhead`, `baseline`
-and `live-batch`; and an offline provider-shaped HTTP example showing an idempotency
-header, replay, JSON error bodies and redacted logs (`examples/provider_shape.py`). 135
-tests pass.
+and `live-batch`; an offline provider-shaped HTTP example showing an idempotency
+header, replay, JSON error bodies and redacted logs (`examples/provider_shape.py`); and
+adversarial hardening with named error paths for same-key changed args, wrong-target
+receipts, lost receipts, over-budget retries and forged intents. 149 tests pass.
 
 **Measured results (2026-12-29)**
 
@@ -85,8 +87,8 @@ tests pass.
   [benchmarks/published/README.md](benchmarks/published/README.md).
 
 **Not yet** • Nothing public: no remote, no push; no PyPI release. The package and CLI were
-renamed to EffectOnce in Week 5.1, and the wheel and provider-shaped example are done
-(5.2–5.3). Adversarial cases and an external tester come next (5.4–5.5); the public push is
+renamed to EffectOnce in Week 5.1, and the wheel, provider-shaped example and adversarial
+hardening are done (5.2–5.4). An external tester comes next (5.5); the public push is
 Week 6. No customer, payment or production readiness is claimed.
 
 **Trade-offs** • Runs on the existing 8 GB GPU with one local Qwen3 4B request at a time.
