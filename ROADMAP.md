@@ -51,13 +51,13 @@ Real LLM decisions, an offline replay, and the failure modes the paper says matt
 
 From scripts to a tool with a verdict, plus the public name. **Milestone at week end: personal phase done.**
 
-- [ ] **4.1 · 2 h · CLI** `run`, `replay`, `report` with `--policy`, `--seed`, `--out`; exit 0 pass, 1 failed check, 2 infrastructure error. **Proof** · One command per exit code from a fresh terminal.
-- [ ] **4.2 · 2 h · Single-file HTML report** One page: authorized intents, attempt keys, committed effects, fault markers, the first failing check. No server. **Proof** · A reviewer finds the second write and the changed key without narration.
-- [ ] **4.3 · 2 h · Honest report states** Failed checks name their rule; unresolved outcomes appear as unresolved, never as pass. **Proof** · An incomplete suite cannot render a green result.
-- [ ] **4.4 · 2 h · Benchmark runner** `benchmarks/run.py` runs the scripted matrix (≥10,000 workflows) and optional `--live`; `summarize.py` writes `results.md` with commit, date, hardware, digest, seeds and limitations. **Proof** · Delete results and regenerate identical numbers.
-- [ ] **4.5 · 4 h · README and tutorial** Clean clone → venv → first failing-then-passing result. Time it and fix the slowest step. **Proof** · Recorded minutes from install to first interpreted report; target ten or less.
-- [ ] **4.6 · 2 h · Docs and ADRs** Architecture diagram, failure taxonomy, five short ADRs: intent vs key, effects separate from ledger, read-back, unresolved semantics, SQLite default. **Proof** · Each ADR names the alternative you rejected.
-- [ ] **4.7 · 2 h · Review and name gate** Shortlist three names; check PyPI, GitHub, domains and search. Pick one and list every file that must change. **Proof** · A rename checklist; no push yet.
+- [x] **4.1 · 2 h · CLI** `run`, `replay`, `report` with `--policy`, `--seed`, `--out`; exit 0 pass, 1 failed check, 2 infrastructure error. **Proof** · One command per exit code from a fresh terminal.
+- [x] **4.2 · 2 h · Single-file HTML report** One page: authorized intents, attempt keys, committed effects, fault markers, the first failing check. No server. **Proof** · A reviewer finds the second write and the changed key without narration.
+- [x] **4.3 · 2 h · Honest report states** Failed checks name their rule; unresolved outcomes appear as unresolved, never as pass. **Proof** · An incomplete suite cannot render a green result.
+- [x] **4.4 · 2 h · Benchmark runner** `benchmarks/run.py` runs the scripted matrix (≥10,000 workflows) and optional `--live`; `summarize.py` writes `results.md` with commit, date, hardware, digest, seeds and limitations. **Proof** · Delete results and regenerate identical numbers.
+- [x] **4.5 · 4 h · README and tutorial** Clean clone → venv → first failing-then-passing result. Time it and fix the slowest step. **Proof** · Recorded minutes from install to first interpreted report; target ten or less.
+- [x] **4.6 · 2 h · Docs and ADRs** Architecture diagram, failure taxonomy, five short ADRs: intent vs key, effects separate from ledger, read-back, unresolved semantics, SQLite default. **Proof** · Each ADR names the alternative you rejected.
+- [x] **4.7 · 2 h · Review and name gate** Shortlist three names; check PyPI, GitHub, domains and search. Pick one and list every file that must change. **Proof** · A rename checklist; no push yet.
 
 ## Week 5 · Make it installable and useful to one other developer
 

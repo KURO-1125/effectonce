@@ -169,3 +169,119 @@ Guard handling is tested by `test_guard_resolves_late_commit_by_read_back_withou
 - The cross-process concurrency test uses a provider test double; the guarantee depends on provider-side idempotency. Nothing here tests a real payment provider or a real network.
 - Power mode and GPU clocks were not controlled or recorded; latency numbers are one observed run on this laptop, not a tuned benchmark.
 - Both published manifests record `source_commit` `d07e251`, the commit of the code and inputs that produced them. The manifest files gained that field in the follow-up docs commit (`d6e8d30`).
+
+## 2026-12-29 · Sessions 4.1–4.7 · commit `c65495c`
+
+Environment: same laptop as Week 3 (Windows 10.0.26300 AMD64, 24 logical CPUs, 15.4 GiB RAM, Python 3.10.10 `.venv`, pytest 9.2.0). No model or network is used for any number below; the Week 3 live batch appears in `results.md` as previously published. The only code change after the Week 3 commit is the Week 4 CLI/report/benchmark work plus the ninth fault (`service_unavailable`, HTTP-like 503), whose JSON schema string changes nothing in the live prompt.
+
+### Tests
+
+```
+.venv/Scripts/python -m pytest
+124 passed in 12.07s
+```
+
+`tests/test_report.py` alone: 12 passed in 0.65s. Day-one example unchanged.
+
+### CLI exit codes (session 4.1)
+
+```
+.venv/Scripts/python -m replaylab run --case R03 --policy naive --seed 7
+R03 naive: FAILED CHECKS (effects_match)
+  rule effects_match: actual=[('order-7', 500000), ('order-7', 500000)] expected=[('order-7', 500000)]
+  trace: .replaylab\runs\R03-naive-s7.json
+exit 1
+
+.venv/Scripts/python -m replaylab run --case R03 --policy guard --seed 7
+R03 guard: PASS (1/1 effects)
+  trace: .replaylab\runs\R03-guard-s7.json
+exit 0
+
+.venv/Scripts/python -m replaylab run --case R99 --policy guard --seed 7
+infrastructure error: case 'R99' is not in the suite
+exit 2
+
+.venv/Scripts/python -m replaylab report .replaylab/runs/nope.json
+infrastructure error: no such file: .replaylab\runs\nope.json
+exit 2
+```
+
+- Exit 0 = all checks pass; 1 = at least one failed check; 2 = infrastructure error (unknown case, missing file, bad arguments). Replay exit codes 0/1/2 are covered by `test_replay_cli_exit_codes`.
+- `run` writes the trace under `.replaylab/runs/<case>-<policy>-s<seed>.json` unless `--out` is given; `--max-attempts` overrides the provider-call budget.
+
+### Single-file report (session 4.2)
+
+```
+.venv/Scripts/python -m replaylab report .replaylab/runs/R03-naive-s7.json
+report: .replaylab\runs\R03-naive-s7.html (FAILED CHECKS)
+exit 1
+
+.venv/Scripts/python -m replaylab report .replaylab/runs/R03-guard-s7.json
+report: .replaylab\runs\R03-guard-s7.html (PASSED)
+exit 0
+```
+
+- Naive page (9,530 bytes, inline CSS, no JavaScript/server/network): status banner `FAILED CHECKS`, one `Duplicate effect:` callout under `Fault markers` with `timeout_after_commit`, and both attempt keys `R03-I1-k1` and `R03-I1-k2` with their write rows — the second write and the changed key are visible without narration.
+- Guard page (8,688 bytes): `PASSED`, one write, read-back hit, same derived key.
+- `report` also accepts a live-batch `summary.json`: `report benchmarks/published/live-batch/summary.json --out .replaylab/live-summary.html` → `(FAILED CHECKS)`, exit 1, because that batch contains the 15 naive duplicate runs.
+
+### Honest report states (session 4.3)
+
+- Rule naming: failed checks render the rule prefix (`effects_match`, `claims_match`, `deliveries_complete`, `deliveries_finished`, `replay_matches`).
+- Status priority in `evaluate_trace`: `incomplete` > `unresolved` > `replay_divergence` > `failed` > `passed`; labels `UNRESOLVED — NOT A PASS`, `INCOMPLETE — NOT A PASS`, `REPLAY DIVERGENCE — NOT A PASS`.
+- `tests/test_report.py` (12 tests) covers: scripted naive report shows second write, changed key and `rule effects_match`; guard report shows read-back and passes; unresolved outcome never rendered as pass; incomplete trace never rendered as pass; replay divergence not green; live unfinished delivery marked incomplete; summary incomplete cannot render green; summary passed/failed states; HTML escaping; run/report CLI exit codes and default output paths.
+- Limit: the pages display the recorded verdict; they do not independently re-run the agent, and a report is only as honest as the trace passed to it (tampered traces are a replay test concern, not a report concern).
+
+### Scripted Experiment B matrix (session 4.4)
+
+```
+.venv/Scripts/python benchmarks/run.py --commit c65495c
+.venv/Scripts/python benchmarks/summarize.py
+```
+
+Design: 5,000 matched single-refund inputs (1,000 each: clean, timeout before commit, timeout after commit, 429, 503; fault on call 1 only) × 2 policies (`naive`, `same_key`, max 2 provider calls) = 10,000 executions. 20 submissions × 250 seeds × 2 strategies with unique submission keys; order and amount vary by `random.Random(seed)` shared across plans. Generator revision `exp-b-v1`, inputs digest `662d8c66d19086b7…`.
+
+| Policy | Exact success | Duplicate | Missing | Unresolved | Infra errors |
+|---|---|---|---|---|---|
+| naive | 4,000/5,000 (80.00%) | 1,000/5,000 (20.00%) | 0 | 0 | 0 |
+| same_key | 5,000/5,000 (100.00%) | 0 | 0 | 0 | 0 |
+
+- 10,000 submitted, 10,000 completed, 0 infrastructure errors. Paired comparison on (fault plan, seed): 5,000 pairs, 0 missing pairs. Duplicate-rate relative reduction 100.00% (−20.00 pp); exact-success +20.00 pp (relative change −25.00%, i.e. an increase, since `naive` failed 20%).
+- Stretch target (≥ 95% relative duplicate reduction with no increase in omissions): met. Caveat printed in `results.md`: a stable key removes matching duplicates by construction in a provider that honors idempotency keys, so this measures the harness and the policy effect, not an emergent model property; the inputs are templates, not 5,000 distinct business scenarios; refusing writes would show up as missing and `same_key` does not refuse them.
+- Artifacts: `runs.jsonl` SHA-256 `dc200bbe5f8fdac5ce747a828bdef9332c20bc2b2c0bea865e3df75419fb9dea`, 10,000 rows; runner-reported `elapsed_seconds` 0.315; 0 infra. `summary.json` and `manifest.json` record the same row hash and `source_commit` `c65495c`.
+- Delete-and-regenerate proof: deleting `benchmarks/results/scripted`, `benchmarks/published/scripted-matrix` and `benchmarks/published/results.md`, then re-running `run.py --commit c65495c` and `summarize.py`, reproduced byte-identical `runs.jsonl` (same SHA-256) and byte-identical `results.md` (SHA-256 `1bb86c26764cf383b092b296b02b8ace33fd1eda8d6df5c8a7dda911c1f8b89c`).
+- Limitation fixed during the session: on Windows `Path.write_text` wrote CRLF while reads normalized to LF, so the recorded hash initially did not match the file bytes. `run.py` now writes LF and hashes the exact text written; `summarize.py` verifies raw bytes via SHA-256 before publishing. This is why rows hash is `dc200b…` and not the first-run value.
+
+### README and tutorial timing (session 4.5)
+
+Clean local clone of commit `c65495c` into a fresh directory on the same laptop (`docs/TUTORIAL.md` commands run verbatim):
+
+| Step | Time |
+|---|---|
+| clone | 1 s |
+| venv | 17 s |
+| `pip install -e ".[dev]"` | 17 s |
+| naive R03 run | 1 s |
+| guard R03 run | 1 s |
+| report | 1 s |
+| **total clone → first report** | **38 s (0.6 min)** |
+| install start → first report | 20 s |
+
+- Target "recorded minutes from install to first interpreted report, ten or less": met (0.3 min from install start; 0.6 min from clone start).
+- Slowest steps (`venv` and install, 17 s each) are normal Windows Python/pip overhead; no change made. Later `pip install -e ".[dev]"` into an existing venv ran in 21 s; pytest 124 passed in 13.21 s in the clean clone.
+- Optional checks in the clean clone: `run --policy guard` (full R01–R08 suite) → 8/8 cases passed (R07 0/0 effects); report files written beside traces.
+- Limit: timings are one run on this laptop, network time for pip included; not a benchmark of Python tooling.
+
+### Docs and ADRs (session 4.6)
+
+- `docs/ARCHITECTURE.md`: system map, module table, guard state model, failure taxonomy (nine injectable faults plus contract/edge conditions), report status priority, CLI table, determinism notes, limits.
+- `docs/adr/0001-intent-vs-key.md`, `0002-effects-separate-from-ledger.md`, `0003-read-back.md`, `0004-unresolved-semantics.md`, `0005-sqlite-default.md`: each states context, decision, at least three concrete rejected alternatives, and consequences.
+- `docs/GUARD.md` updated for the ninth fault (`service_unavailable`), the 429/503 pending semantics and the live-prompt note: the live prompt still documents timeout/partial_batch/rate_limited retries only; 503 is exercised by the scripted matrix and unit tests, not by live runs.
+
+### Name gate (session 4.7)
+
+- Shortlist: `EffectOnce` (`effectonce`), `IdemGuard` (`idemguard`), `RetryProof` (`retryproof`).
+- Checked on 2026-12-29: PyPI JSON API 404 for all three and hyphen/underscore/`-py` variants; `github.com/<name>` handle pages 404 for all three; GitHub search API returned HTTP 403 rate-limit for this shared IP (no `gh` CLI installed), so web search plus handle-page checks were used instead; registry RDAP + DNS: `effectonce.com/.dev/.io` unregistered, `retryproof.com/.dev/.io` unregistered, `idemguard.com` registered 2025-12-03 (expires 2027-12-03, resolves to 5.135.44.33), `idemguard.dev/.io` unregistered.
+- Decision: **EffectOnce** (`effectonce`), package/import/CLI to change together in session 5.1. `RetryProof` rejected as vague and colliding in search with generic retry libraries; `IdemGuard` rejected because `idemguard.com` is taken and "idem" is jargon for the support-ops audience.
+- Full file-by-file rename checklist is in [NAME.md](NAME.md); it was built from `git grep -i replaylab` and covers packaging, imports, CLI/paths/schemas, published artifacts (regenerate, do not hand-edit), docs and untracked kit files.
+- No push: the repository still has no remote. Availability signals are not reservations or trademark clearance; re-check before the first push. The GitHub search-API check was not completed because of the rate limit — that gap is recorded rather than hidden.

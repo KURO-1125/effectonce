@@ -124,5 +124,7 @@ live-batch/
   replay-report.json offline replay result for every trace
   traces/            120 live traces (visible observations, raw model decisions, faults, case, result)
   failures/          first failing trace per failing case and policy (naive R03, R04, R05)
+scripted-matrix/     Week 4 scripted Experiment B rows, summary and manifest (written by summarize.py)
+results.md           cross-experiment results page; starts with the scripted matrix, then Week 3
 README.md            this file
 ```

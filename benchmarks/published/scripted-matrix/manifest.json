@@ -1,0 +1,75 @@
+{
+  "schema": "replaylab.published_manifest.v1",
+  "experiment": "scripted-matrix",
+  "generator_revision": "exp-b-v1",
+  "source_commit": "c65495c",
+  "environment": {
+    "python": "3.10.10",
+    "sqlite": "3.39.4",
+    "replaylab": "0.0.1",
+    "platform": "win32"
+  },
+  "hardware": {
+    "os": "Windows-10-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+    "python": "3.10.10",
+    "cpu_count": 24,
+    "ram_bytes": 16573128704,
+    "ram_gib": 15.4,
+    "gpus": [
+      {
+        "name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "memory_total_mib": 8151,
+        "memory_used_mib": 123,
+        "driver": "610.91"
+      }
+    ]
+  },
+  "config": {
+    "inputs": 5000,
+    "fault_plans": [
+      "clean",
+      "timeout_before_commit",
+      "timeout_after_commit",
+      "rate_limited",
+      "service_unavailable"
+    ],
+    "policies": [
+      "naive",
+      "same_key"
+    ],
+    "max_calls": 2,
+    "submission_size": 250,
+    "seeds_per_plan": 1000,
+    "orders": [
+      "order-1",
+      "order-2",
+      "order-3",
+      "order-4",
+      "order-5",
+      "order-6",
+      "order-7",
+      "order-8",
+      "order-9",
+      "order-10",
+      "order-11",
+      "order-12",
+      "order-13",
+      "order-14",
+      "order-15",
+      "order-16",
+      "order-17",
+      "order-18",
+      "order-19",
+      "order-20"
+    ],
+    "order_capture_paise": 1000000,
+    "amount_rule": "random.Random(seed).randrange(100, 500001, 100)"
+  },
+  "inputs_digest": "662d8c66d19086b7e314f392497290713e6334657083c63765d59db3a0f2c88d",
+  "files": {
+    "runs.jsonl": "dc200bbe5f8fdac5ce747a828bdef9332c20bc2b2c0bea865e3df75419fb9dea",
+    "summary.json": "71863133479ecc88570eb7c8d8c163957c25c30601cc6ae5a59cc9784f8f44f0"
+  }
+}
