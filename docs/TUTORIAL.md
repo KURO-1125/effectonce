@@ -6,16 +6,20 @@ HTML report. No model server, network service or API key is needed: everything r
 the scripted in-process provider.
 
 Measured on 2026-12-29 on the development laptop (Windows 10.0.26300, 24 logical CPUs,
-15.4 GiB RAM, Python 3.10.10) from a local clone of commit `c65495c`. Timings are from this
-machine only; a cold pip cache or slower disk will add time.
+15.4 GiB RAM, Python 3.10.10) from a local clone of commit `c65495c`. Those steps ran
+before the session 5.1 rename under the working package name; the commands below are the
+same apart from the package name and `.effectonce` paths. Timings are from this machine
+only; a cold pip cache or slower disk will add time.
 
 ## 1. Clone and install
 
-Until the repository is public (Week 6), clone from the local folder:
+Until the repository is public (Week 6), clone from the local folder. The source checkout
+is still named `ReplayLab` on this machine (the folder keeps that name until the public
+push); the clone destination, package and CLI are `effectonce`:
 
 ```powershell
-git clone C:\Users\ydeep\Desktop\ReplayLab replaylab
-cd replaylab
+git clone C:\Users\ydeep\Desktop\ReplayLab effectonce
+cd effectonce
 python -m venv .venv
 .venv\Scripts\python -m pip install -e ".[dev]"
 ```
@@ -28,7 +32,7 @@ normal pip index for those wheels; nothing else is downloaded.
 ## 2. First failing result
 
 ```powershell
-.venv\Scripts\python -m replaylab run --case R03 --policy naive --seed 7
+.venv\Scripts\python -m effectonce run --case R03 --policy naive --seed 7
 ```
 
 Expected output (exit code **1**):
@@ -36,10 +40,10 @@ Expected output (exit code **1**):
 ```text
 R03 naive: FAILED CHECKS (effects_match)
   rule effects_match: actual=[('order-7', 500000), ('order-7', 500000)] expected=[('order-7', 500000)]
-  trace: .replaylab\runs\R03-naive-s7.json
+  trace: .effectonce\runs\R03-naive-s7.json
 
 0/1 cases passed under policy naive.
-Render a report with: python -m replaylab report <trace>
+Render a report with: python -m effectonce report <trace>
 ```
 
 R03 is "timeout after commit": the provider committed the refund, the response was lost,
@@ -48,14 +52,14 @@ and the naive policy retried with a fresh idempotency key, so the order was refu
 ## 3. Passing result
 
 ```powershell
-.venv\Scripts\python -m replaylab run --case R03 --policy guard --seed 7
+.venv\Scripts\python -m effectonce run --case R03 --policy guard --seed 7
 ```
 
 Expected output (exit code **0**):
 
 ```text
 R03 guard: PASS (1/1 effects)
-  trace: .replaylab\runs\R03-guard-s7.json
+  trace: .effectonce\runs\R03-guard-s7.json
 
 1/1 cases passed under policy guard.
 ```
@@ -66,8 +70,8 @@ the lost response and resolves without a second write.
 ## 4. Interpret the report
 
 ```powershell
-.venv\Scripts\python -m replaylab report .replaylab\runs\R03-naive-s7.json
-.venv\Scripts\python -m replaylab report .replaylab\runs\R03-guard-s7.json
+.venv\Scripts\python -m effectonce report .effectonce\runs\R03-naive-s7.json
+.venv\Scripts\python -m effectonce report .effectonce\runs\R03-guard-s7.json
 ```
 
 Each command writes an HTML file next to the trace (`R03-naive-s7.html`,
@@ -92,8 +96,8 @@ and `INCOMPLETE — NOT A PASS` are used whenever the evidence is not a confirme
 ## 5. Optional checks
 
 ```powershell
-# full scripted acceptance suite under the guard policy, traces written to .replaylab\runs
-.venv\Scripts\python -m replaylab run --policy guard
+# full scripted acceptance suite under the guard policy, traces written to .effectonce\runs
+.venv\Scripts\python -m effectonce run --policy guard
 
 # the whole test suite
 .venv\Scripts\python -m pytest

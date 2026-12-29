@@ -39,4 +39,4 @@ driver dependency or configuration is needed.
 - SQLite is not a distributed ledger; multi-host write coordination is out of scope and
   would require a different design if the project ever leaves the local phase.
 - WAL creates `-wal`/`-shm` files beside the database; local run artifacts live under
-  `.replaylab/` (gitignored).
+  `.effectonce/` (gitignored).

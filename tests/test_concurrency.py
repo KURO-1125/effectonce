@@ -6,10 +6,10 @@ import threading
 import time
 from pathlib import Path
 
-from replaylab.contracts import Intent
-from replaylab.guard import Guard, derive_key
-from replaylab.ledger import Ledger
-from replaylab.provider import FakeProvider
+from effectonce.contracts import Intent
+from effectonce.guard import Guard, derive_key
+from effectonce.ledger import Ledger
+from effectonce.provider import FakeProvider
 
 ORDERS = {"order-7": 5_000_000}
 AMOUNT = 500_000

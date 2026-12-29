@@ -21,7 +21,7 @@ from .provider import (
 )
 from .runner import CaseResult, build_agent, build_case_result
 
-TRACE_SCHEMA = "replaylab.trace.v1"
+TRACE_SCHEMA = "effectonce.trace.v1"
 
 
 class TraceFormatError(ValueError):

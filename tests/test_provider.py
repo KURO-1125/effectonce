@@ -1,7 +1,7 @@
 import pytest
 
-from replaylab.contracts import Fault
-from replaylab.provider import (
+from effectonce.contracts import Fault
+from effectonce.provider import (
     FakeProvider,
     IdempotencyConflict,
     PartialBatchError,

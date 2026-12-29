@@ -2,8 +2,8 @@ import json
 
 import pytest
 
-from replaylab.contracts import Fault, Intent
-from replaylab.live import (
+from effectonce.contracts import Fault, Intent
+from effectonce.live import (
     Decision,
     LiveAgent,
     ModelOutage,
@@ -11,8 +11,8 @@ from replaylab.live import (
     check_decision,
     parse_decision,
 )
-from replaylab.ollama import OllamaTimeout
-from replaylab.provider import FakeProvider
+from effectonce.ollama import OllamaTimeout
+from effectonce.provider import FakeProvider
 
 ORDERS = {"order-7": 5_000_000}
 AMOUNT = 500_000

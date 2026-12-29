@@ -1,6 +1,6 @@
-# ReplayLab (working name; public name EffectOnce chosen for the 5.1 rename)
+# EffectOnce
 
-**Can a support agent retry a refund without paying twice?** ReplayLab is a local-first
+**Can a support agent retry a refund without paying twice?** EffectOnce is a local-first
 Python guard and fault harness for side-effecting refund tool calls. It runs refund agents
 under three key policies (`naive`, `same_key`, `guard`) against a keyed payment-provider
 double, injects deterministic failures (lost responses, late commits, stale reads, 429/503,
@@ -11,29 +11,34 @@ or model.
 ## Quick start (clean clone, about 1 minute)
 
 ```powershell
-git clone C:\Users\ydeep\Desktop\ReplayLab replaylab
-cd replaylab
+git clone C:\Users\ydeep\Desktop\ReplayLab effectonce
+cd effectonce
 python -m venv .venv
 .venv\Scripts\python -m pip install -e ".[dev]"
 
 # first failing result: R03 naive pays the refund twice after a lost response (exit 1)
-.venv\Scripts\python -m replaylab run --case R03 --policy naive --seed 7
+.venv\Scripts\python -m effectonce run --case R03 --policy naive --seed 7
 
 # passing result: the guard reads back by key and commits once (exit 0)
-.venv\Scripts\python -m replaylab run --case R03 --policy guard --seed 7
+.venv\Scripts\python -m effectonce run --case R03 --policy guard --seed 7
 
 # single-file HTML report (no server); write it beside the trace
-.venv\Scripts\python -m replaylab report .replaylab\runs\R03-naive-s7.json
+.venv\Scripts\python -m effectonce report .effectonce\runs\R03-naive-s7.json
 ```
 
-On Git Bash or Linux/macOS use `.venv/bin/python`. Step-by-step expected output, how to
-read the report, exit codes and troubleshooting are in [docs/TUTORIAL.md](docs/TUTORIAL.md).
+Until the repository is public (Week 6), the source checkout on this machine is still the
+folder `C:\Users\ydeep\Desktop\ReplayLab`; the clone destination, package, console script
+and CLI are `effectonce`. On Git Bash or Linux/macOS use `.venv/bin/python`. Step-by-step
+expected output, how to read the report, exit codes and troubleshooting are in
+[docs/TUTORIAL.md](docs/TUTORIAL.md).
 
 Measured on 2026-12-29 from a clean local clone of commit `c65495c` on the development
 laptop (Windows 10.0.26300, 24 logical CPUs, 15.4 GiB RAM, Python 3.10.10): clone 1 s,
 venv 17 s, editable install 17 s, each run 1 s, report 1 s — **38 s (0.6 min) from clone to
-first interpreted report**, against a ten-minute target. Test suite: 124 tests, about 14 s.
-The slowest steps (`venv` and install, 17 s each) are normal Windows Python/pip overhead and
+first interpreted report**, against a ten-minute target. Those steps ran before the
+session 5.1 rename; only the package name and `.effectonce` paths changed. Test suite:
+124 tests, about 14 s. The wheel and the renamed flow are re-timed in session 5.2. The
+slowest steps (`venv` and install, 17 s each) are normal Windows Python/pip overhead and
 needed no change.
 
 ## What's here
@@ -47,16 +52,18 @@ needed no change.
 | Session log and measured evidence | [docs/evidence.md](docs/evidence.md) |
 | Published results: 10,000-run scripted matrix, live batch, baseline | [benchmarks/published/results.md](benchmarks/published/results.md) and [benchmarks/published/README.md](benchmarks/published/README.md) |
 | Six-week roadmap (personal, then open source) | [ROADMAP.md](ROADMAP.md) |
-| Name gate: shortlist, checks, decision and rename checklist | [docs/NAME.md](docs/NAME.md) |
+| Name gate checks and rename checklist | [docs/NAME.md](docs/NAME.md) |
+| License (MIT) | [LICENSE](LICENSE) |
 
-**Working today** • Installable `replaylab` package (working name): frozen contracts; a
-keyed `FakeProvider` with nine deterministic faults including 503 `service_unavailable`; a
-SQLite intent ledger with write-ahead attempts; the `Guard`; `naive`, `same_key` and `guard`
-policies; the R01–R08 acceptance suite; a local Ollama adapter for `qwen3:4b` with a
-six-decision cap; offline trace replay with inference disabled; single-file HTML reports
-with honest non-pass states (`UNRESOLVED — NOT A PASS`, `INCOMPLETE — NOT A PASS`,
-`REPLAY DIVERGENCE — NOT A PASS`); and the CLI `python -m replaylab` with `run`, `replay`,
-`report`, `matrix`, `overhead`, `baseline` and `live-batch`. 124 tests pass.
+**Working today** • Installable `effectonce` package (also the console script
+`effectonce`): frozen contracts; a keyed `FakeProvider` with nine deterministic faults
+including 503 `service_unavailable`; a SQLite intent ledger with write-ahead attempts; the
+`Guard`; `naive`, `same_key` and `guard` policies; the R01–R08 acceptance suite; a local
+Ollama adapter for `qwen3:4b` with a six-decision cap; offline trace replay with inference
+disabled; single-file HTML reports with honest non-pass states (`UNRESOLVED — NOT A PASS`,
+`INCOMPLETE — NOT A PASS`, `REPLAY DIVERGENCE — NOT A PASS`); and the CLI
+`python -m effectonce` with `run`, `replay`, `report`, `matrix`, `overhead`, `baseline`
+and `live-batch`. 124 tests pass.
 
 **Measured results (2026-12-29)**
 
@@ -74,9 +81,9 @@ with honest non-pass states (`UNRESOLVED — NOT A PASS`, `INCOMPLETE — NOT A 
   matches. See [docs/evidence.md](docs/evidence.md) and
   [benchmarks/published/README.md](benchmarks/published/README.md).
 
-**Not yet** • Nothing public: no push, no remote, package/CLI still named `replaylab`.
-The rename to EffectOnce (chosen in [docs/NAME.md](docs/NAME.md)) happens in Week 5.1
-together with the packaging/release work of Weeks 5–6. No customer, payment or production
+**Not yet** • Nothing public: no remote, no push; no PyPI release. The package and CLI were
+renamed to EffectOnce in Week 5.1; the wheel, provider-shaped example and external tester
+come next (5.2–5.5), and the public push is Week 6. No customer, payment or production
 readiness is claimed.
 
 **Trade-offs** • Runs on the existing 8 GB GPU with one local Qwen3 4B request at a time.

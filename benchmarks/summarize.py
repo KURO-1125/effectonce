@@ -25,7 +25,7 @@ RAW_FILES = ("runs.jsonl", "summary.json", "manifest.json")
 
 def _load_runner():
     path = Path(__file__).resolve().parent / "run.py"
-    spec = importlib.util.spec_from_file_location("replaylab_benchmark_run", path)
+    spec = importlib.util.spec_from_file_location("effectonce_benchmark_run", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -314,7 +314,7 @@ def render_results_md(summary: dict, manifest: dict, results: dict, published_di
         f"{counts['infrastructure_errors']:,} infrastructure errors.",
         f"- Inputs digest (SHA-256 over `fault_plan|seed:04d|order_id|amount_paise` lines): `{summary['inputs_digest']}`.",
         f"- Rows file `runs.jsonl` SHA-256: `{summary['files']['runs.jsonl']}`.",
-        f"- Environment: Python {environment['python']}, SQLite {environment['sqlite']}, replaylab {environment['replaylab']}, {environment['platform']}.",
+        f"- Environment: Python {environment['python']}, SQLite {environment['sqlite']}, effectonce {environment['effectonce']}, {environment['platform']}.",
         f"- Hardware: {_hardware_text(summary['hardware'])}.",
         "- Execution: in-process scripted provider (`FakeProvider`), no HTTP, no model inference, no network. Wall time is recorded only in `summary.json`.",
         "",

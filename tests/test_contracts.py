@@ -1,8 +1,8 @@
 import pydantic
 import pytest
 
-from replaylab.contracts import AcceptanceSuite, Fault, Intent, RefundCase
-from replaylab.runner import load_suite
+from effectonce.contracts import AcceptanceSuite, Fault, Intent, RefundCase
+from effectonce.runner import load_suite
 
 
 def test_intent_fingerprint_is_stable_and_sensitive():

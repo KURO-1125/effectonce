@@ -13,10 +13,10 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
-from replaylab.contracts import Intent  # noqa: E402
-from replaylab.guard import Guard  # noqa: E402
-from replaylab.ledger import Ledger  # noqa: E402
-from replaylab.provider import IdempotencyConflict, Receipt, RefundRejected  # noqa: E402
+from effectonce.contracts import Intent  # noqa: E402
+from effectonce.guard import Guard  # noqa: E402
+from effectonce.ledger import Ledger  # noqa: E402
+from effectonce.provider import IdempotencyConflict, Receipt, RefundRejected  # noqa: E402
 
 
 class SqliteProvider:

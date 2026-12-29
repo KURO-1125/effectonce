@@ -1,9 +1,9 @@
 import pytest
 
-from replaylab.contracts import Intent
-from replaylab.guard import derive_key
-from replaylab.ledger import Ledger, LedgerConflict, LedgerError, LedgerInvariantError
-from replaylab.provider import Receipt
+from effectonce.contracts import Intent
+from effectonce.guard import derive_key
+from effectonce.ledger import Ledger, LedgerConflict, LedgerError, LedgerInvariantError
+from effectonce.provider import Receipt
 
 
 def _intent(intent_id: str = "L-I1", amount: int = 500000) -> Intent:

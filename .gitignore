@@ -9,7 +9,7 @@ node_modules/
 artifacts/
 *.log
 *.local.json
-.replaylab/
+.effectonce/
 *.egg-info/
 dist/
 build/

@@ -1,11 +1,11 @@
 import copy
 import json
 
-from replaylab.__main__ import main
-from replaylab.live import ModelReply
-from replaylab.report import evaluate_summary, evaluate_trace, render_summary_html, render_trace_html
-from replaylab.runner import load_suite
-from replaylab.trace import make_live_trace, make_scripted_trace, replay_trace, save_trace
+from effectonce.__main__ import main
+from effectonce.live import ModelReply
+from effectonce.report import evaluate_summary, evaluate_trace, render_summary_html, render_trace_html
+from effectonce.runner import load_suite
+from effectonce.trace import make_live_trace, make_scripted_trace, replay_trace, save_trace
 
 
 def _case(case_id: str):
@@ -39,7 +39,7 @@ def _summary(**counts_overrides):
     }
     counts.update(counts_overrides)
     return {
-        "schema": "replaylab.live_batch.v1",
+        "schema": "effectonce.live_batch.v1",
         "started_at": "2026-12-29T00:00:00Z",
         "finished_at": "2026-12-29T00:01:00Z",
         "model": {"name": "test-model", "digest": "abc123"},

@@ -1,6 +1,6 @@
 # Architecture
 
-ReplayLab is a local-first Python guard and fault harness for side-effecting agent tool
+EffectOnce is a local-first Python guard and fault harness for side-effecting agent tool
 calls (refund is the implemented operation). It answers one question from recorded
 transactions: did an authorized intent commit at most one provider effect, and if not,
 which check failed? No server, network or model is required for the scripted path.
@@ -39,7 +39,7 @@ FakeProvider + agent
    └─ trace.make_live_trace / live.LiveAgent + OllamaDecisionSource (qwen3:4b)
              │
              ▼
-  trace JSON (schema replaylab.trace.v1): case, orders, deliveries/steps, result
+  trace JSON (schema effectonce.trace.v1): case, orders, deliveries/steps, result
    ├─ trace.replay_trace  ── re-executes recorded decisions with inference disabled,
    │                         checks visible history before each decision, stops at first divergence
    └─ report.render_trace_html ── single-file HTML page (inline CSS, no JavaScript/server/network)
@@ -64,7 +64,7 @@ benchmarks/run.py ──► benchmarks/results/scripted/{runs.jsonl, summary.jso
 | `agents.py` | Policy wrappers: `NaiveAgent` (fresh key per attempt), `StableKeyAgent` (derived key), `GuardedAgent` (`Guard`). |
 | `runner.py` | Loads the suite, builds agents per policy, grades `build_case_result` (effects multiset + expected claims). |
 | `live.py` | `LiveAgent`, `SYSTEM_PROMPT`, `Decision` schema, `parse_decision`/`check_decision`, `ReplayDivergence`, `OllamaDecisionSource`; runtime owns keys, model only chooses actions. |
-| `trace.py` | `replaylab.trace.v1` scripted/live traces, `RecordingProvider`, `validate_trace`, `save_trace`/`load_trace`, `replay_trace` (no inference), `replay_file`. |
+| `trace.py` | `effectonce.trace.v1` scripted/live traces, `RecordingProvider`, `validate_trace`, `save_trace`/`load_trace`, `replay_trace` (no inference), `replay_file`. |
 | `report.py` | `evaluate_trace`, `evaluate_summary`, `failed_check_rule`, `render_trace_html`, `render_summary_html`; escaping of all dynamic text; honest non-pass status labels. |
 | `batch.py` / `baseline.py` / `ollama.py` / `hardware.py` | Live batch runner and markdown, structured-output baseline, local Ollama HTTP client, hardware/env capture. |
 | `__main__.py` | CLI: `run`, `replay`, `report`, `matrix`, `overhead`, `baseline`, `live-batch`. |
@@ -144,11 +144,11 @@ use these labels verbatim (`PASSED`, `FAILED CHECKS`, `UNRESOLVED — NOT A PASS
 
 | Command | Purpose | Exit codes |
 |---|---|---|
-| `python -m replaylab run` | Run acceptance suite or `--case` under `--policy`, `--seed`, `--max-attempts`, write trace(s) to `--out` | 0 pass, 1 failed check, 2 infrastructure error |
-| `python -m replaylab replay <path>` | Offline replay of a trace file or directory (inference disabled) | 0 identical, 1 divergence, 2 infrastructure error |
-| `python -m replaylab report <path>` | Render single-file HTML for a trace file or a batch `summary.json`; exit reflects status | 0 passed, 1 any non-pass status, 2 infrastructure error |
-| `python -m replaylab matrix` / `overhead` | Scripted acceptance matrix and latency overhead tables | 0 / 1 |
-| `python -m replaylab baseline` / `live-batch` | Local Ollama structured-output baseline and live batch | 0 / 1 / 2 |
+| `python -m effectonce run` | Run acceptance suite or `--case` under `--policy`, `--seed`, `--max-attempts`, write trace(s) to `--out` | 0 pass, 1 failed check, 2 infrastructure error |
+| `python -m effectonce replay <path>` | Offline replay of a trace file or directory (inference disabled) | 0 identical, 1 divergence, 2 infrastructure error |
+| `python -m effectonce report <path>` | Render single-file HTML for a trace file or a batch `summary.json`; exit reflects status | 0 passed, 1 any non-pass status, 2 infrastructure error |
+| `python -m effectonce matrix` / `overhead` | Scripted acceptance matrix and latency overhead tables | 0 / 1 |
+| `python -m effectonce baseline` / `live-batch` | Local Ollama structured-output baseline and live batch | 0 / 1 / 2 |
 | `python benchmarks/run.py` | Scripted Experiment B matrix (10,000 executions by default) | 0 / 2 (unknown policy, bad arguments) |
 | `python benchmarks/summarize.py` | Publish frozen rows and render `results.md` deterministically | 0 / 2 (missing/tampered inputs) |
 

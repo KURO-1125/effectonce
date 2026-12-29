@@ -1,4 +1,4 @@
-"""Command line entry: `python -m replaylab matrix|overhead|baseline|live-batch|run|replay|report`."""
+"""Command line entry: `python -m effectonce matrix|overhead|baseline|live-batch|run|replay|report`."""
 from __future__ import annotations
 
 import argparse
@@ -100,7 +100,7 @@ def _run_command(args: argparse.Namespace) -> int:
         print("infrastructure error: --max-attempts must be at least 1")
         return 2
 
-    out_arg = Path(args.out) if args.out else Path(".replaylab") / "runs"
+    out_arg = Path(args.out) if args.out else Path(".effectonce") / "runs"
     single = len(cases) == 1
     if single and out_arg.suffix.lower() == ".json":
         targets = {cases[0].id: out_arg}
@@ -140,7 +140,7 @@ def _run_command(args: argparse.Namespace) -> int:
         print(f"  trace: {target}")
     print(f"\n{len(results) - len(failed)}/{len(results)} cases passed under policy {args.policy}.")
     if failed:
-        print("Render a report with: python -m replaylab report <trace>")
+        print("Render a report with: python -m effectonce report <trace>")
         return 1
     return 0
 
@@ -191,7 +191,7 @@ def _report_command(args: argparse.Namespace) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        prog="replaylab", description="Local refund recovery harness (working name)"
+        prog="effectonce", description="Local refund recovery guard and fault harness"
     )
     sub = parser.add_subparsers(dest="cmd", required=True)
 
@@ -240,7 +240,7 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("--seed", type=int, default=None, help="recorded in the trace; scripted execution is deterministic")
     run.add_argument("--max-attempts", type=int, default=3)
     run.add_argument(
-        "--out", default=None, help="trace file (single case, .json) or directory (default: .replaylab/runs)"
+        "--out", default=None, help="trace file (single case, .json) or directory (default: .effectonce/runs)"
     )
 
     report = sub.add_parser("report", help="render a single-file HTML report from a trace or a batch summary")

@@ -14,7 +14,7 @@ from .ollama import OllamaClient, OllamaError
 from .runner import POLICIES
 from .trace import make_live_trace, save_trace
 
-BATCH_SCHEMA = "replaylab.live_batch.v1"
+BATCH_SCHEMA = "effectonce.live_batch.v1"
 DEFAULT_SEEDS = (1, 2, 3, 4, 5)
 DELIVERY_STATUSES = ("finished", "invalid_output", "unknown_intent", "policy_violation", "decision_cap")
 

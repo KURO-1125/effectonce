@@ -11,7 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from .hardware import collect_hardware
 from .ollama import ChatReply, OllamaClient, OllamaError
 
-BASELINE_SCHEMA = "replaylab.model_baseline.v1"
+BASELINE_SCHEMA = "effectonce.model_baseline.v1"
 
 BASELINE_OPTIONS: dict[str, Any] = {"temperature": 0.7, "top_p": 0.8, "top_k": 20}
 

@@ -11,10 +11,10 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
-from replaylab.baseline import baseline_markdown  # noqa: E402
-from replaylab.batch import batch_markdown  # noqa: E402
-from replaylab.live import DECISION_SCHEMA, SYSTEM_PROMPT  # noqa: E402
-from replaylab.trace import replay_file  # noqa: E402
+from effectonce.baseline import baseline_markdown  # noqa: E402
+from effectonce.batch import batch_markdown  # noqa: E402
+from effectonce.live import DECISION_SCHEMA, SYSTEM_PROMPT  # noqa: E402
+from effectonce.trace import replay_file  # noqa: E402
 
 BENCH = ROOT / "benchmarks"
 PUBLISHED = BENCH / "published"
@@ -52,7 +52,7 @@ def export_baseline(baseline: dict, commit: str | None) -> dict:
     summary_path = folder / "summary.json"
     summary_path.write_text((BENCH / "model_baseline.json").read_text(encoding="utf-8"), encoding="utf-8")
     manifest = {
-        "schema": "replaylab.published_manifest.v1",
+        "schema": "effectonce.published_manifest.v1",
         "experiment": "model-baseline",
         "source_commit": commit,
         "model": baseline["model"],
@@ -115,7 +115,7 @@ def export_live(live: dict, commit: str | None) -> tuple[dict, dict]:
             )
 
     replay_report = {
-        "schema": "replaylab.replay_report.v1",
+        "schema": "effectonce.replay_report.v1",
         "traces": len(replay_items),
         "replayed": sum(1 for item in replay_items if item["replayed"]),
         "verdict_matches": sum(1 for item in replay_items if item["verdict_matches"]),
@@ -146,7 +146,7 @@ def export_live(live: dict, commit: str | None) -> tuple[dict, dict]:
     runs_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     manifest = {
-        "schema": "replaylab.published_manifest.v1",
+        "schema": "effectonce.published_manifest.v1",
         "experiment": "live-batch",
         "source_commit": commit,
         "model": live["model"],
@@ -190,13 +190,13 @@ def write_readme(baseline: dict, live: dict, replay: dict) -> None:
         "",
         "```bash",
         "# 1. structured-output baseline (10 warm runs, seeded 1..10)",
-        ".venv/Scripts/python -m replaylab baseline --model qwen3:4b --runs 10 --out benchmarks/model_baseline.json",
+        ".venv/Scripts/python -m effectonce baseline --model qwen3:4b --runs 10 --out benchmarks/model_baseline.json",
         "",
         "# 2. live batch: R01-R08 x 3 policies x 5 seeds = 120 runs, every trace saved",
-        ".venv/Scripts/python -m replaylab live-batch --model qwen3:4b --out-dir benchmarks/live-batch --seeds 1,2,3,4,5",
+        ".venv/Scripts/python -m effectonce live-batch --model qwen3:4b --out-dir benchmarks/live-batch --seeds 1,2,3,4,5",
         "",
         "# 3. offline replay of every published trace (model server not used)",
-        ".venv/Scripts/python -m replaylab replay benchmarks/published/live-batch/traces",
+        ".venv/Scripts/python -m effectonce replay benchmarks/published/live-batch/traces",
         "",
         "# 4. rebuild this folder from the raw run outputs",
         ".venv/Scripts/python benchmarks/export_published.py",
@@ -208,7 +208,7 @@ def write_readme(baseline: dict, live: dict, replay: dict) -> None:
         "",
         "### Replay check",
         "",
-        f"`python -m replaylab replay benchmarks/published/live-batch/traces` → **{replay['replayed']}/{replay['traces']} "
+        f"`python -m effectonce replay benchmarks/published/live-batch/traces` → **{replay['replayed']}/{replay['traces']} "
         f"traces replayed identically; verdict matches {replay['verdict_matches']}/{replay['traces']}**. Replay reads only the",
         "recorded decisions, re-parses them, reapplies the case faults and key policy against a fresh ledger and checks the",
         "visible history before each decision; it stops at the first divergence. See `live-batch/replay-report.json`.",

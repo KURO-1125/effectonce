@@ -7,7 +7,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import pytest
 
-from replaylab.ollama import (
+from effectonce.ollama import (
     OllamaClient,
     OllamaResponseError,
     OllamaTimeout,

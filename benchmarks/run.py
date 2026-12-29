@@ -26,11 +26,11 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
-import replaylab  # noqa: E402
-from replaylab.contracts import Fault, Intent  # noqa: E402
-from replaylab.hardware import collect_hardware  # noqa: E402
-from replaylab.provider import FakeProvider  # noqa: E402
-from replaylab.runner import POLICIES, build_agent  # noqa: E402
+import effectonce  # noqa: E402
+from effectonce.contracts import Fault, Intent  # noqa: E402
+from effectonce.hardware import collect_hardware  # noqa: E402
+from effectonce.provider import FakeProvider  # noqa: E402
+from effectonce.runner import POLICIES, build_agent  # noqa: E402
 
 GENERATOR_REVISION = "exp-b-v1"
 SUBMISSION_SIZE = 250
@@ -232,7 +232,7 @@ def _environment() -> dict:
     return {
         "python": sys.version.split()[0],
         "sqlite": sqlite3.sqlite_version,
-        "replaylab": replaylab.__version__,
+        "effectonce": effectonce.__version__,
         "platform": sys.platform,
     }
 
@@ -253,7 +253,7 @@ def write_outputs(
     rows_text = "\n".join(canonical_json(row) for row in rows) + "\n"
     rows_path.write_text(rows_text, encoding="utf-8", newline="\n")
     summary = {
-        "schema": "replaylab.scripted_benchmark.v1",
+        "schema": "effectonce.scripted_benchmark.v1",
         "generator_revision": GENERATOR_REVISION,
         "inputs_digest": inputs_digest(inputs),
         "counts": {
@@ -282,7 +282,7 @@ def write_outputs(
     summary_path = out_dir / "summary.json"
     summary_path.write_text(json.dumps(summary, indent=2), encoding="utf-8", newline="\n")
     manifest = {
-        "schema": "replaylab.published_manifest.v1",
+        "schema": "effectonce.published_manifest.v1",
         "experiment": "scripted-matrix",
         "generator_revision": GENERATOR_REVISION,
         "source_commit": commit,
@@ -310,10 +310,10 @@ def write_outputs(
 
 
 def _run_live(args: argparse.Namespace) -> int:
-    from replaylab.batch import run_live_batch
-    from replaylab.live import LIVE_OPTIONS
-    from replaylab.ollama import OllamaClient, OllamaError
-    from replaylab.runner import load_suite
+    from effectonce.batch import run_live_batch
+    from effectonce.live import LIVE_OPTIONS
+    from effectonce.ollama import OllamaClient, OllamaError
+    from effectonce.runner import load_suite
 
     try:
         suite = load_suite(args.suite)

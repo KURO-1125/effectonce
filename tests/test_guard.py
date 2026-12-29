@@ -1,9 +1,9 @@
 import pytest
 
-from replaylab.contracts import Fault, Intent
-from replaylab.guard import Guard, derive_key
-from replaylab.ledger import Ledger, LedgerConflict
-from replaylab.provider import FakeProvider, Receipt
+from effectonce.contracts import Fault, Intent
+from effectonce.guard import Guard, derive_key
+from effectonce.ledger import Ledger, LedgerConflict
+from effectonce.provider import FakeProvider, Receipt
 
 ORDERS = {"order-7": 5_000_000}
 AMOUNT = 500_000
@@ -219,7 +219,7 @@ def test_guard_handles_duplicate_delivery_fault():
 
 
 def test_retry_loop_agents_on_late_commit_and_partial_batch():
-    from replaylab.agents import NaiveAgent, StableKeyAgent
+    from effectonce.agents import NaiveAgent, StableKeyAgent
 
     faults = [
         Fault(type="late_commit", call_no=1, after_ops=1),

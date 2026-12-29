@@ -1,9 +1,9 @@
 import json
 
-from replaylab.batch import batch_markdown, run_live_batch
-from replaylab.ollama import ChatReply, OllamaTimeout
-from replaylab.runner import POLICIES, load_suite
-from replaylab.trace import replay_file
+from effectonce.batch import batch_markdown, run_live_batch
+from effectonce.ollama import ChatReply, OllamaTimeout
+from effectonce.runner import POLICIES, load_suite
+from effectonce.trace import replay_file
 
 
 class DeciderClient:
@@ -90,7 +90,7 @@ def test_live_batch_saves_every_trace_and_counts_valid_runs(tmp_path):
     client = DeciderClient()
     report = run_live_batch(suite, client=client, out_dir=tmp_path, policies=POLICIES, seeds=(1, 2))
 
-    assert report["schema"] == "replaylab.live_batch.v1"
+    assert report["schema"] == "effectonce.live_batch.v1"
     assert report["model"]["digest"] == "sha256:deadbeef"
     assert report["ollama"]["version"] == "0.15.6"
     counts = report["counts"]
@@ -112,7 +112,7 @@ def test_live_batch_saves_every_trace_and_counts_valid_runs(tmp_path):
     for path in trace_files:
         trace = json.loads(path.read_text(encoding="utf-8"))
         entry = entries[path.stem]
-        assert trace["mode"] == "live" and trace["schema"] == "replaylab.trace.v1"
+        assert trace["mode"] == "live" and trace["schema"] == "effectonce.trace.v1"
         assert trace["seed"] == entry["seed"]
         assert trace["options"]["seed"] == entry["seed"]
         assert trace["options"]["temperature"] == 0.7

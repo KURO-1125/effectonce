@@ -1,7 +1,7 @@
 import json
 
-from replaylab.baseline import BaselineDecision, baseline_markdown, parse_baseline_reply, run_baseline
-from replaylab.ollama import ChatReply
+from effectonce.baseline import BaselineDecision, baseline_markdown, parse_baseline_reply, run_baseline
+from effectonce.ollama import ChatReply
 
 GOOD = json.dumps(
     {

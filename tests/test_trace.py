@@ -3,9 +3,9 @@ import json
 
 import pytest
 
-from replaylab.live import ModelReply
-from replaylab.runner import POLICIES, load_suite
-from replaylab.trace import (
+from effectonce.live import ModelReply
+from effectonce.runner import POLICIES, load_suite
+from effectonce.trace import (
     TRACE_SCHEMA,
     TraceFormatError,
     load_trace,
@@ -168,7 +168,7 @@ def test_replay_rejects_unknown_schema_and_invalid_cases():
     suite = load_suite()
     trace = make_scripted_trace(_case("R01"), "guard", suite.orders)
     for mutated in (
-        {**trace, "schema": "replaylab.trace.v0"},
+        {**trace, "schema": "effectonce.trace.v0"},
         {key: value for key, value in trace.items() if key != "schema"},
         {**trace, "mode": "guess"},
         {**trace, "case": {"id": "R01"}},
@@ -183,7 +183,7 @@ def test_replay_rejects_unknown_schema_and_invalid_cases():
 
 
 def test_replay_cli_exit_codes(tmp_path, capsys):
-    from replaylab.__main__ import main
+    from effectonce.__main__ import main
 
     suite = load_suite()
     good = save_trace(make_scripted_trace(_case("R01"), "guard", suite.orders), tmp_path / "good.json")

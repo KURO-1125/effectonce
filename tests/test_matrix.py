@@ -1,4 +1,4 @@
-from replaylab.runner import POLICIES, load_suite, matrix_markdown, run_matrix
+from effectonce.runner import POLICIES, load_suite, matrix_markdown, run_matrix
 
 
 def _index(results):
