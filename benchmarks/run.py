@@ -250,10 +250,8 @@ def write_outputs(
 ) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
     rows_path = out_dir / "runs.jsonl"
-    rows_path.write_text(
-        "\n".join(canonical_json(row) for row in rows) + "\n",
-        encoding="utf-8",
-    )
+    rows_text = "\n".join(canonical_json(row) for row in rows) + "\n"
+    rows_path.write_text(rows_text, encoding="utf-8", newline="\n")
     summary = {
         "schema": "replaylab.scripted_benchmark.v1",
         "generator_revision": GENERATOR_REVISION,
@@ -277,12 +275,12 @@ def write_outputs(
         "started_at": started_at,
         "finished_at": finished_at,
         "elapsed_seconds": elapsed_seconds,
-        "files": {"runs.jsonl": sha256_text(rows_path.read_text(encoding="utf-8"))},
+        "files": {"runs.jsonl": sha256_text(rows_text)},
         "results": summarize_rows(rows, policies),
         "source_commit": commit,
     }
     summary_path = out_dir / "summary.json"
-    summary_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    summary_path.write_text(json.dumps(summary, indent=2), encoding="utf-8", newline="\n")
     manifest = {
         "schema": "replaylab.published_manifest.v1",
         "experiment": "scripted-matrix",
@@ -307,7 +305,7 @@ def write_outputs(
             "summary.json": hashlib.sha256(summary_path.read_bytes()).hexdigest(),
         },
     }
-    (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8", newline="\n")
     return summary
 
 

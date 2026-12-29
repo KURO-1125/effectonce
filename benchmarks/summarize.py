@@ -57,7 +57,7 @@ def load_frozen(results_dir: Path) -> tuple[list[dict], dict, dict]:
         raise ValueError(
             f"runs.jsonl has {len(rows)} rows but summary.json counts {summary['counts']['submitted']} submitted"
         )
-    actual_sha = hashlib.sha256(rows_text.encode("utf-8")).hexdigest()
+    actual_sha = _sha256_file(results_dir / "runs.jsonl")
     recorded_sha = summary["files"]["runs.jsonl"]
     if actual_sha != recorded_sha:
         raise ValueError(f"runs.jsonl sha256 {actual_sha} does not match summary.json {recorded_sha}")
@@ -428,7 +428,7 @@ def main(argv: list[str] | None = None) -> int:
     published_dir.mkdir(parents=True, exist_ok=True)
     out_path = Path(args.out) if args.out else published_dir / "results.md"
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(render_results_md(summary, manifest, results, published_dir), encoding="utf-8")
+    out_path.write_text(render_results_md(summary, manifest, results, published_dir), encoding="utf-8", newline="\n")
 
     print(
         f"results.md: {out_path} ({summary['counts']['submitted']:,} rows, "
