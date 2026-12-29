@@ -387,3 +387,51 @@ Exit codes 1, 0, 1. Scratch directories were removed after the checks; the wheel
 - The wheel does not bundle `scenarios/acceptance.json`; `run`/`matrix` find it from the current directory (`scenarios/acceptance.json`) or `--suite <path>`. The tutorial clones the repository, which supplies the suite. A future PyPI-only user would pass `--suite` or use the library API.
 - The clean wheel venv did not run the pytest suite (`pytest` is the `dev` extra, and the repository's pytest config sets `pythonpath = ["src"]`, which would test source instead of the wheel); the 124-test suite was run in the editable environment.
 - Install time assumes a warm pip cache and working index access for `pydantic`; a cold cache or slow network adds time.
+
+## 2026-12-29 · Session 5.3 · commit `31090d7`
+
+Environment: same laptop and editable `.venv` (Python 3.10.10). Nothing was downloaded or installed in this session; no external network was used.
+
+### What was added
+
+- `examples/provider_shape.py`: stdlib-only local HTTP stub (`PaymentStub`, `ThreadingHTTPServer` on `127.0.0.1:0`) plus `HttpRefundProvider` implementing the `RefundProvider` protocol (`refund` and `lookup`) with `urllib` and `ProxyHandler({})` so localhost requests cannot go through a system proxy.
+- The stub mimics common payment-API behavior: `POST /v1/refunds` requires `Idempotency-Key`; same key + same body returns the stored receipt with `Idempotent-Replayed: true`; same key + different body returns `409` JSON error `{"error": {"type": "idempotency_error", "code": "idempotency_key_in_use", "message": ...}}`; `GET /v1/refunds?idempotency_key=...` returns the receipt or `404 refund_not_found`; `400`/`402`/`429`/`503` use the same error envelope; extra request fields (for example `card_number`) are rejected with `unsupported_parameters`; injected faults are `lost_after_commit`, `rate_limited`, `service_unavailable` and `rejected`.
+- `HttpRefundProvider` maps provider results to EffectOnce: `409 idempotency_error` → `IdempotencyConflict`, `429 rate_limit_error` → `RateLimited`, `503 service_unavailable` → `ServiceUnavailable`, `408`/other `5xx`/connection errors/malformed success body → `ProviderTimeout`, other write `4xx` → `RefundRejected`, lookup `404` → `None`. Error exceptions carry only `type/code`, not raw provider messages.
+- `SafeLog` and `redact_text`: request logs record method, path, status and error code only (never headers or bodies); query keys are masked; free text masks explicit secrets, `Bearer` tokens, `sk_`/`pk_`/`rk_` live/test tokens, `rl_` derived keys and 13–19 digit PAN-like runs (optional spaces/hyphens).
+- `docs/PROVIDER_EXAMPLE.md`: wire contract, adapter mapping, steps for adapting a real SDK, trace/secrets guidance and limits. README, TUTORIAL and ROADMAP updated; session 5.3 marked `[x]`.
+- `tests/test_provider_example.py`: 11 tests covering the example run, raw wire header/replay/conflict/error envelopes, error-body mapping, Guard recovery from a lost response, Guard same-key retry after 429, lookup misses/hits, card-field rejection with PAN log scan, connection-failure ambiguity, and redaction helpers.
+
+### Example output (offline, exit 0)
+
+```
+.venv/Scripts/python examples/provider_shape.py
+intent R03-I1: resolved
+receipt: re_0001 order=order-7 paise=500000 reused=True
+stub: calls=1 lookups=1 effects=1
+logs (no idempotency keys or PAN-like digits):
+  provider POST /v1/refunds -> no-response lost_after_commit
+  provider GET /v1/refunds -> 200 found
+  client POST /v1/refunds -> no-response RemoteDisconnected
+  client GET /v1/refunds?idempotency_key=[REDACTED_KEY] -> 200 found
+redaction check: passed
+```
+
+- The run binds `127.0.0.1` only; the process used no API key, model or external request. `Guard` made one write (`stub.calls=1`), saw `ProviderTimeout` from the dropped response, read back once (`lookups=1`) and resolved with the stored receipt (`re_0001`) and exactly one provider effect.
+- Log redaction proof is both the printed `redaction check: passed` (the example asserts the derived key string is absent and `PAN_RE` matches nothing) and the test suite scanning stub/client logs for a raw derived key, `rl_...` pattern, and PAN-like digit runs. Neither log contains request headers or request bodies.
+
+### Tests
+
+```
+.venv/Scripts/python -m pytest
+135 passed in 13.38s
+```
+
+- 124 prior tests + 11 new tests; no package module changed in this session. An earlier run before lowering `serve_forever` poll interval took 17.95 s; shutdown latency, not code under test, accounted for the difference.
+
+### Limits
+
+- The stub has two endpoints and in-memory state only: no auth, TLS, webhooks, retry headers beyond `Retry-After`, batch/partial-batch endpoints or persistence. It is a teaching double, not a payment provider.
+- Lookup by idempotency key is a simplified stand-in; real APIs differ and an adapter may need to persist the provider refund ID. The example tests run offline only; no real payment SDK or network endpoint was exercised.
+- `Guard.refund` calls `provider.lookup` without catching transport exceptions; the docs state this and require a real adapter to handle/retry lookup or catch around `Guard.refund` without converting lookup failures into `None`.
+- Redaction is pattern-based defense in depth, not a guarantee for arbitrary secret formats; the primary rule is not to log or trace secrets, headers, bodies or PANs.
+- The wheel from session 5.2 was not rebuilt because no package source changed; 5.7 will rebuild/check from a clean clone. No push was made; repository still has no remote.
