@@ -24,6 +24,10 @@ class RateLimited(ProviderError):
     """429-style rejection: nothing committed."""
 
 
+class ServiceUnavailable(ProviderError):
+    """503-style rejection: the service is unavailable and nothing committed."""
+
+
 class PartialBatchError(ProviderError):
     """A batch response reports partial failure after at least one item committed."""
 
@@ -174,6 +178,8 @@ class FakeProvider:
             raise ProviderTimeout(f"call {call_no}: timed out before commit (nothing committed)")
         if fault_type == "rate_limited":
             raise RateLimited(f"call {call_no}: rate limited (nothing committed)")
+        if fault_type == "service_unavailable":
+            raise ServiceUnavailable(f"call {call_no}: service unavailable (503; nothing committed)")
 
         pending = self._pending_by_key.get(key)
         if pending is not None:

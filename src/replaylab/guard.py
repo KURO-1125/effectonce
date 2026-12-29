@@ -14,6 +14,7 @@ from .provider import (
     Receipt,
     RefundProvider,
     RefundRejected,
+    ServiceUnavailable,
 )
 
 RECONCILABLE_STATES = ("pending", "in_flight", "ambiguous", "unresolved")
@@ -92,6 +93,12 @@ class Guard:
             except RateLimited:
                 # Definite non-commit: same-key retry is safe; attempt budget bounds the loop.
                 self._ledger.mark_outcome(intent.intent_id, attempt_no, "rate_limited", "pending", "rate_limited")
+                continue
+            except ServiceUnavailable:
+                # 503-style definite non-commit: same-key retry is safe; attempt budget bounds the loop.
+                self._ledger.mark_outcome(
+                    intent.intent_id, attempt_no, "service_unavailable", "pending", "service_unavailable"
+                )
                 continue
             except (RefundRejected, IdempotencyConflict) as exc:
                 self._ledger.mark_outcome(intent.intent_id, attempt_no, "rejected", "failed", str(exc))

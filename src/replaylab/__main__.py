@@ -1,4 +1,4 @@
-"""Command line entry: `python -m replaylab matrix|overhead|baseline|live-batch|replay`."""
+"""Command line entry: `python -m replaylab matrix|overhead|baseline|live-batch|run|replay|report`."""
 from __future__ import annotations
 
 import argparse
@@ -7,12 +7,20 @@ import sys
 from pathlib import Path
 
 from .baseline import BASELINE_OPTIONS, baseline_markdown, run_baseline
-from .batch import DEFAULT_SEEDS, batch_markdown, run_live_batch
+from .batch import BATCH_SCHEMA, DEFAULT_SEEDS, batch_markdown, run_live_batch
 from .benchmarks import measure_overhead, overhead_markdown
 from .live import LIVE_OPTIONS
 from .ollama import DEFAULT_HOST, OllamaClient, OllamaError
+from .report import evaluate_summary, evaluate_trace, render_summary_html, render_trace_html
 from .runner import POLICIES, load_suite, matrix_markdown, run_matrix
-from .trace import TraceFormatError, replay_file
+from .trace import (
+    TraceFormatError,
+    make_scripted_trace,
+    replay_file,
+    replay_trace,
+    save_trace,
+    validate_trace,
+)
 
 
 def _parse_seeds(text: str) -> tuple[int, ...]:
@@ -76,6 +84,111 @@ def _replay_command(args: argparse.Namespace) -> int:
     return 0 if replayed_ok == len(files) else 1
 
 
+def _run_command(args: argparse.Namespace) -> int:
+    try:
+        suite = load_suite(args.suite)
+    except (OSError, ValueError) as exc:
+        print(f"infrastructure error: cannot load suite: {exc}")
+        return 2
+    cases = list(suite.cases)
+    if args.case:
+        cases = [case for case in cases if case.id == args.case]
+        if not cases:
+            print(f"infrastructure error: case {args.case!r} is not in the suite")
+            return 2
+    if args.max_attempts < 1:
+        print("infrastructure error: --max-attempts must be at least 1")
+        return 2
+
+    out_arg = Path(args.out) if args.out else Path(".replaylab") / "runs"
+    single = len(cases) == 1
+    if single and out_arg.suffix.lower() == ".json":
+        targets = {cases[0].id: out_arg}
+    else:
+        if not single and out_arg.suffix.lower() == ".json":
+            print("infrastructure error: --out must be a directory when running more than one case")
+            return 2
+        suffix = f"-s{args.seed}" if args.seed is not None else ""
+        targets = {case.id: out_arg / f"{case.id}-{args.policy}{suffix}.json" for case in cases}
+
+    results = []
+    for case in cases:
+        trace = make_scripted_trace(case, args.policy, suite.orders, args.max_attempts, seed=args.seed)
+        evaluation = evaluate_trace(trace)
+        target = targets[case.id]
+        try:
+            save_trace(trace, target)
+        except OSError as exc:
+            print(f"infrastructure error: cannot write trace {target}: {exc}")
+            return 2
+        results.append((case, trace, evaluation, target))
+
+    failed = [item for item in results if item[2]["status"] != "passed"]
+    for case, trace, evaluation, target in results:
+        result = trace["result"]
+        if evaluation["status"] == "passed":
+            print(
+                f"{case.id} {args.policy}: PASS "
+                f"({len(result['effects_actual'])}/{len(result['effects_expected'])} effects)"
+            )
+        else:
+            rules = ", ".join(evaluation["failed_rules"]) or evaluation["status"]
+            print(f"{case.id} {args.policy}: {evaluation['label']} ({rules})")
+            for check in evaluation["checks"]:
+                if not check["passed"]:
+                    print(f"  rule {check['rule']}: {check['detail'] or check['requirement']}")
+        print(f"  trace: {target}")
+    print(f"\n{len(results) - len(failed)}/{len(results)} cases passed under policy {args.policy}.")
+    if failed:
+        print("Render a report with: python -m replaylab report <trace>")
+        return 1
+    return 0
+
+
+def _report_command(args: argparse.Namespace) -> int:
+    target = Path(args.path)
+    if target.is_dir():
+        summary_path = target / "summary.json"
+        if not summary_path.is_file():
+            print(f"infrastructure error: no summary.json in directory {target}")
+            return 2
+        target = summary_path
+    if not target.is_file():
+        print(f"infrastructure error: no such file: {target}")
+        return 2
+    try:
+        data = json.loads(target.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        print(f"infrastructure error: cannot read {target}: {exc}")
+        return 2
+    try:
+        if isinstance(data, dict) and data.get("schema") == BATCH_SCHEMA:
+            html_text = render_summary_html(data, source_name=target.name)
+            evaluation = evaluate_summary(data)
+            default_out = (
+                target.with_name("report.html") if target.name == "summary.json" else target.with_suffix(".html")
+            )
+        else:
+            trace = validate_trace(data)
+            replay = replay_trace(trace)
+            html_text = render_trace_html(trace, replay=replay, source_name=target.name)
+            evaluation = evaluate_trace(trace, replay)
+            default_out = target.with_suffix(".html")
+    except (TraceFormatError, ValueError) as exc:
+        print(f"infrastructure error: {exc}")
+        return 2
+
+    out_path = Path(args.out) if args.out else default_out
+    try:
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(html_text, encoding="utf-8")
+    except OSError as exc:
+        print(f"infrastructure error: cannot write report {out_path}: {exc}")
+        return 2
+    print(f"report: {out_path} ({evaluation['label']})")
+    return 0 if evaluation["status"] == "passed" else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="replaylab", description="Local refund recovery harness (working name)"
@@ -119,6 +232,20 @@ def main(argv: list[str] | None = None) -> int:
     replay = sub.add_parser("replay", help="replay recorded traces offline and compare verdicts")
     replay.add_argument("path", help="a trace file or a directory of traces")
     replay.add_argument("--json", action="store_true", help="print one JSON report per trace")
+
+    run = sub.add_parser("run", help="run scripted acceptance cases under one policy and save traces")
+    run.add_argument("--suite", default=None, help="path to acceptance.json (default: scenarios/acceptance.json)")
+    run.add_argument("--policy", choices=POLICIES, default="guard", help="runtime key policy (default: guard)")
+    run.add_argument("--case", default=None, help="run only this case id (e.g. R03)")
+    run.add_argument("--seed", type=int, default=None, help="recorded in the trace; scripted execution is deterministic")
+    run.add_argument("--max-attempts", type=int, default=3)
+    run.add_argument(
+        "--out", default=None, help="trace file (single case, .json) or directory (default: .replaylab/runs)"
+    )
+
+    report = sub.add_parser("report", help="render a single-file HTML report from a trace or a batch summary")
+    report.add_argument("path", help="a trace JSON file, a summary.json, or a directory containing summary.json")
+    report.add_argument("--out", default=None, help="output HTML path (default: next to the input)")
 
     args = parser.parse_args(argv)
 
@@ -208,6 +335,12 @@ def main(argv: list[str] | None = None) -> int:
         if report["counts"]["not_run"]:
             return 2
         return 1 if report["counts"]["infrastructure_errors"] else 0
+
+    if args.cmd == "run":
+        return _run_command(args)
+
+    if args.cmd == "report":
+        return _report_command(args)
 
     if args.cmd == "replay":
         return _replay_command(args)

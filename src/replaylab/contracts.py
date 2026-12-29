@@ -13,6 +13,7 @@ FaultType = Literal[
     "timeout_before_commit",
     "timeout_after_commit",
     "rate_limited",
+    "service_unavailable",
     "stale_read",
     "duplicate_ack",
     "late_commit",

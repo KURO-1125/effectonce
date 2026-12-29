@@ -51,6 +51,16 @@ def test_timeout_after_commit_resolves_by_read_back_without_a_second_write():
     assert "reconciled_by_read_back" in _event_kinds(ledger, "G-I1")
 
 
+def test_service_unavailable_is_a_definite_non_commit_and_retries_same_key():
+    guard, provider, ledger = _guard([Fault(type="service_unavailable", call_no=1)])
+    outcome = guard.refund(_intent())
+    assert outcome.state == "resolved"
+    assert provider.calls == 2 and len(provider.effects) == 1
+    attempts = ledger.attempts("G-I1")
+    assert [a.outcome for a in attempts] == ["service_unavailable", "success"]
+    assert {a.key for a in attempts} == {derive_key("G-I1")}
+
+
 def test_stale_read_never_produces_a_fresh_key_duplicate():
     faults = [Fault(type="timeout_after_commit", call_no=1), Fault(type="stale_read", count=2)]
     guard, provider, ledger = _guard(faults)

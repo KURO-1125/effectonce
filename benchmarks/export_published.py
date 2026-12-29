@@ -261,6 +261,8 @@ def write_readme(baseline: dict, live: dict, replay: dict) -> None:
         "  replay-report.json offline replay result for every trace",
         "  traces/            120 live traces (visible observations, raw model decisions, faults, case, result)",
         "  failures/          first failing trace per failing case and policy (naive R03, R04, R05)",
+        "scripted-matrix/     Week 4 scripted Experiment B rows, summary and manifest (written by summarize.py)",
+        "results.md           cross-experiment results page; starts with the scripted matrix, then Week 3",
         "README.md            this file",
         "```",
     ]
@@ -282,9 +284,12 @@ def main(argv: list[str] | None = None) -> int:
     baseline = json.loads(baseline_path.read_text(encoding="utf-8"))
     live = json.loads(live_path.read_text(encoding="utf-8"))
 
-    if PUBLISHED.exists():
-        shutil.rmtree(PUBLISHED)
-    PUBLISHED.mkdir(parents=True)
+    # scripted-matrix/ and results.md are produced by summarize.py; only rebuild the Week 3 folders here.
+    PUBLISHED.mkdir(parents=True, exist_ok=True)
+    for name in ("model-baseline", "live-batch"):
+        folder = PUBLISHED / name
+        if folder.exists():
+            shutil.rmtree(folder)
 
     export_baseline(baseline, commit)
     _, replay = export_live(live, commit)

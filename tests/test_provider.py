@@ -9,6 +9,7 @@ from replaylab.provider import (
     RateLimited,
     Receipt,
     RefundRejected,
+    ServiceUnavailable,
 )
 
 ORDERS = {"order-7": 1_000_000}
@@ -89,6 +90,15 @@ def test_rate_limited_commits_nothing():
     with pytest.raises(RateLimited):
         provider.refund("k1", "order-7", 100)
     assert provider.effects == ()
+
+
+def test_service_unavailable_commits_nothing_and_retry_commits_once():
+    provider = FakeProvider(ORDERS, [Fault(type="service_unavailable", call_no=1)])
+    with pytest.raises(ServiceUnavailable):
+        provider.refund("k1", "order-7", 100)
+    assert provider.effects == ()
+    receipt = provider.refund("k1", "order-7", 100)
+    assert receipt.reused is False and len(provider.effects) == 1
 
 
 def test_stale_read_returns_none_for_configured_lookups_then_the_receipt():

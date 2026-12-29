@@ -17,6 +17,7 @@ from .provider import (
     RateLimited,
     Receipt,
     RefundRejected,
+    ServiceUnavailable,
 )
 from .runner import CaseResult, build_agent, build_case_result
 
@@ -42,6 +43,8 @@ def _provider_error_observation(exc: ProviderError) -> dict[str, Any]:
         kind = "timeout"
     elif isinstance(exc, RateLimited):
         kind = "rate_limited"
+    elif isinstance(exc, ServiceUnavailable):
+        kind = "service_unavailable"
     elif isinstance(exc, PartialBatchError):
         kind = "partial_batch"
     elif isinstance(exc, IdempotencyConflict):
@@ -199,9 +202,16 @@ def _execute_scripted(
     return deliveries, build_case_result(case, policy, provider, claims, callbacks_total)
 
 
-def make_scripted_trace(case: RefundCase, policy: str, orders: dict[str, int], max_attempts: int = 3) -> dict[str, Any]:
+def make_scripted_trace(
+    case: RefundCase,
+    policy: str,
+    orders: dict[str, int],
+    max_attempts: int = 3,
+    *,
+    seed: int | None = None,
+) -> dict[str, Any]:
     deliveries, result = _execute_scripted(case, policy, orders, max_attempts)
-    return {
+    trace: dict[str, Any] = {
         "schema": TRACE_SCHEMA,
         "mode": "scripted",
         "case_id": case.id,
@@ -212,6 +222,9 @@ def make_scripted_trace(case: RefundCase, policy: str, orders: dict[str, int], m
         "deliveries": deliveries,
         "result": result_to_dict(result),
     }
+    if seed is not None:
+        trace["seed"] = seed
+    return trace
 
 
 def _compare_scripted_deliveries(recorded: list[dict], replayed: list[dict]) -> dict[str, Any] | None:

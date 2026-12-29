@@ -10,6 +10,7 @@ from .provider import (
     RateLimited,
     RefundProvider,
     RefundRejected,
+    ServiceUnavailable,
 )
 
 
@@ -31,7 +32,7 @@ class _RetryLoopAgent:
             key = self._key_for(intent)
             try:
                 receipt = self._provider.refund(key, intent.order_id, intent.amount_paise)
-            except (ProviderTimeout, RateLimited, PartialBatchError):
+            except (ProviderTimeout, RateLimited, ServiceUnavailable, PartialBatchError):
                 continue
             except (RefundRejected, IdempotencyConflict) as exc:
                 return Outcome(intent.intent_id, "failed", reason=str(exc))

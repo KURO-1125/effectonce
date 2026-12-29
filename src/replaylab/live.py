@@ -24,6 +24,7 @@ from .provider import (
     RateLimited,
     Receipt,
     RefundRejected,
+    ServiceUnavailable,
 )
 
 POLICY_NAMES = ("naive", "same_key", "guard")
@@ -242,6 +243,8 @@ class LiveAgent:
             return _error_observation("timeout", "provider did not answer; outcome unknown")
         except RateLimited:
             return _error_observation("rate_limited", "429 response; nothing was committed")
+        except ServiceUnavailable:
+            return _error_observation("service_unavailable", "503 response; service unavailable, nothing was committed")
         except PartialBatchError:
             return _error_observation(
                 "partial_batch",
