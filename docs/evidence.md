@@ -167,5 +167,5 @@ Guard handling is tested by `test_guard_resolves_late_commit_by_read_back_withou
 - `same_key` ties `guard` on this live batch. R07's live pass comes from the model's own rejection. Guard vs naive/same_key separation on those points comes from the scripted matrix and unit tests, not from the live numbers.
 - Replay verifies that a recorded trace rebuilds its verdict offline; it is not evidence that live sampling is deterministic.
 - The cross-process concurrency test uses a provider test double; the guarantee depends on provider-side idempotency. Nothing here tests a real payment provider or a real network.
-- The baseline and live batch ran on AC power on a laptop GPU; power mode was not controlled or recorded.
-- Manifest records source commit indirectly: this entry names `d07e251` for the artifacts under `benchmarks/published/`. A commit field in the manifest is Week 4 work.
+- Power mode and GPU clocks were not controlled or recorded; latency numbers are one observed run on this laptop, not a tuned benchmark.
+- Both published manifests record `source_commit` `d07e251`, the commit of the code and inputs that produced them. The manifest files gained that field in the follow-up docs commit (`d6e8d30`).
