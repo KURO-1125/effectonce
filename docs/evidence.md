@@ -479,3 +479,41 @@ Environment: same laptop and editable `.venv` (Python 3.10.10). Nothing was down
 - The SQLite ledger is local and not tamper-proof against filesystem write access; UNIQUE/CHECK constraints protect against code paths, not local edit.
 - Tests use in-process doubles and an in-memory ledger; no real payment SDK, webhook endpoint or network race was exercised.
 - The wheel from session 5.2 predates this package-source change and was not rebuilt here; 5.7 rebuilds and checks from a clean clone. No push was made; the repository still has no remote.
+
+## 2026-12-29 · Session 5.6 (prep only) · commit `abd20a4`
+
+Environment: same laptop and editable `.venv` (Python 3.10.10; local Python 3.14 is outside the 3.10–3.12 matrix). Public web pages were fetched on 2026-12-29. No external tool was installed or run. Repository still has no remote and no push.
+
+### What was added
+
+- `docs/DIFFERENTIATION.md`: comparison of EffectOnce with existing ReplayLab (`replaylab.symblee.io`), LIMBO (arXiv 2609.29095), RecoveryBench (PyPI 0.1.0) and a plain pytest fixture: setup minutes, dependencies, what each catches, honest position and sources. External tools are explicitly marked **untested**; no head-to-head claim is made.
+- `examples/plain_pytest_fixture.py`: ~50-line runnable baseline fake gateway and two assertions (naive retry leaves two effects, stable key leaves one); no extra dependencies beyond pytest.
+- `.github/workflows/ci.yml`: GitHub Actions matrix for Python 3.10, 3.11 and 3.12 on `ubuntu-latest` and `windows-latest`, running pytest, the plain-pytest example, guard acceptance suite, offline replay of published live traces and the provider-shaped example.
+- `README.md` links the comparison, CI workflow and example.
+
+### Local equivalents of CI (Windows, Python 3.10.10)
+
+```
+.venv/Scripts/python -m pytest
+149 passed in 13.51s
+
+.venv/Scripts/python -m pytest examples/plain_pytest_fixture.py
+2 passed in 0.03s
+
+.venv/Scripts/python -m effectonce run --policy guard
+8/8 cases passed under policy guard.
+
+.venv/Scripts/python -m effectonce replay benchmarks/published/live-batch/traces
+120/120 traces replayed identically; verdict matches 120/120.
+
+.venv/Scripts/python examples/provider_shape.py
+... redaction check: passed  (exit 0)
+```
+
+### Not proven yet / limits
+
+- The GitHub Actions matrix is **not green** and was not executed: the repository has no remote and nothing was pushed. Matrix green remains pending until Week 6; `ROADMAP.md` 5.6 stays unchecked (`[ ]`).
+- Existing ReplayLab, LIMBO and RecoveryBench were not installed or timed; their rows come only from fetched public pages (ReplayLab homepage, RecoveryBench PyPI page, LIMBO arXiv abstract), and dependencies/setup minutes are marked untested. LIMBO's abstract page did not list an installable artifact.
+- Local validation covers Python 3.10 only; Python 3.11/3.12 behavior is unverified until CI runs.
+- Plain pytest fixture timing reflects running the ~50-line demo after pytest is installed; authoring/adapting it to a real provider was not timed.
+- The wheel from 5.2 was not rebuilt; 5.7 rebuilds/checks from a clean clone. No push was made.
