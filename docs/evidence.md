@@ -517,3 +517,92 @@ Environment: same laptop and editable `.venv` (Python 3.10.10; local Python 3.14
 - Local validation covers Python 3.10 only; Python 3.11/3.12 behavior is unverified until CI runs.
 - Plain pytest fixture timing reflects running the ~50-line demo after pytest is installed; authoring/adapting it to a real provider was not timed.
 - The wheel from 5.2 was not rebuilt; 5.7 rebuilds/checks from a clean clone. No push was made.
+
+## 2026-12-29 · Session 5.7 · clean-clone verification at commit `41c5364` · tag `v0.1.0-rc`
+
+Environment: same laptop, Windows 10.0.26300, Python 3.10.10, local clone into a fresh
+temporary directory. No remote, no push, no package publish, no external network except
+`curl` HTTP checks of the four cited public URLs.
+
+### What was added
+
+- Package version set to `0.1.0` in `pyproject.toml` and `src/effectonce/__init__.py`;
+  `docs/TUTORIAL.md` wheel command updated to `effectonce-0.1.0-py3-none-any.whl` (historical
+  5.2 wheel remains noted as `0.0.1`). No package logic changed; published artifacts under
+  `benchmarks/published/` are unchanged (`git diff --name-only 26cbdc2..41c5364 --
+  benchmarks/published` = 0 files) and still record source commit `b1909fd` and environment
+  `effectonce 0.0.1`.
+- `CHANGELOG.md`; `docs/RELEASE_CHECKLIST.md` (signed local RC checklist);
+  `CONTRIBUTING.md`; `SECURITY.md`; `.github/ISSUE_TEMPLATE/{bug_report,feature_request,config}.yml`;
+  `.github/PULL_REQUEST_TEMPLATE.md`; `docs/PUBLISHING.md` (not executed); `docs/DEMO.md`
+  (not recorded); `docs/ARTICLE.md` (draft); `docs/CLAIMS.md` (claim-to-evidence table);
+  `docs/RETROSPECTIVE.md` (draft).
+- `ROADMAP.md`: replaced links to untracked local planning-kit files with plain references
+  (clean-clone link check), pointed the demo step to `docs/DEMO.md`, marked 5.7, 6.4 and 6.6
+  done locally, left 5.5, 5.6 and Week 6 external items unchecked. `README.md` updated to
+  link release docs and state accurate remaining work.
+
+### Clean-clone verification (tracked files only, commit `41c5364`)
+
+```
+git clone local repo -> exit 0, 1 s; untracked_kit_present=0
+python -m venv .venv -> exit 0, 13 s
+pip install -e ".[dev]" -> exit 0, 24 s
+effectonce run --case R03 --policy naive --seed 7 -> exit 1, 1 s, FAILED CHECKS (effects_match)
+effectonce run --case R03 --policy guard --seed 7 -> exit 0, 1 s, PASS (1/1 effects)
+effectonce report .effectonce/runs/R03-naive-s7.json -> exit 1, 0 s, 9,531-byte HTML
+python -m pytest -> exit 0, 15 s, 149 passed in 14.27s
+python -m pytest examples/plain_pytest_fixture.py -> exit 0, 1 s, 2 passed in 0.03s
+effectonce run --policy guard -> exit 0, 1 s, 8/8 cases passed under policy guard.
+effectonce replay benchmarks/published/live-batch/traces -> exit 0, 1 s, 120/120 traces replayed identically; verdict matches 120/120.
+python examples/provider_shape.py -> exit 0, 1 s, redaction check: passed
+git status --short after checks -> empty
+```
+
+### Wheel verification (fresh isolated env)
+
+```
+pip wheel . --no-deps -w dist -> exit 0, 9 s, effectonce-0.1.0-py3-none-any.whl, 51,915 bytes
+fresh venv -> exit 0, 14 s
+pip install wheel -> exit 0, 6 s
+python -I import: module from ...\wheelrun\.venv\lib\site-packages\effectonce\__init__.py; version 0.1.0
+python -I -m effectonce run R03 naive -> exit 1; guard -> exit 0; report -> exit 1; console script --help -> exit 0
+```
+
+The wheel environment ran from a separate directory containing only
+`scenarios/acceptance.json`, with `-I` (no repository checkout on `sys.path`).
+
+### Hygiene and links
+
+- Credential-pattern scan of 208 tracked files: 2 hits, both the documented synthetic
+  `sk_live_abc123` literal in `tests/test_provider_example.py` lines 209 and 215 (redaction
+  test); no real secret found.
+- PAN-like digit scan: 6 hits — 2 synthetic test PANs in `tests/test_provider_example.py`
+  and 4 digit-only substrings inside SHA-256 digests in
+  `benchmarks/published/live-batch/manifest.json`; 120 live traces + 3 failure traces had
+  0 credential and 0 PAN-like hits.
+- Local absolute path/username: 5 lines in 4 files, all documented local-clone instructions
+  for the pre-push folder name (`README.md` x2, `docs/RELEASE_CHECKLIST.md`, `docs/TESTERS.md`,
+  `docs/TUTORIAL.md`); no private machine paths in code/data.
+- Relative Markdown links: 30 tracked `.md` files, 94 links checked, 0 broken. External
+  links (4 unique): HTTP 200 on 2026-12-29 for arxiv 2609.29095, RecoveryBench PyPI and
+  GitHub, and replaylab.symblee.io; external tools remain untested.
+- Clean clone contained none of `BENCHMARKS.md`, `DESIGN.md`, `ReplayLab-Guide.html`,
+  `business/`, `cloud/`, `compose.yaml`, `db/`, `engineering/`, `internship/`,
+  `market-research/`, `product/`, `scenarios/refund.json`, `examples/day01.py`,
+  `examples/test_day01.py`.
+
+### Limits and open gates
+
+- Repository still has **no remote and no push**; tag `v0.1.0-rc` is local only. TestPyPI/
+  PyPI publishing (6.2), public repo metadata/issues (6.1), recorded demo/GIF (6.3), launch
+  (6.5) and real-user feedback / GitHub `v0.2` milestone (6.7) are not done.
+- Roadmap 5.5 remains unchecked: 0 external tester sessions recorded (protocol is prepared).
+- Roadmap 5.6 remains unchecked: the GitHub Actions matrix has not run; only local Python
+  3.10.10 equivalents were tested (3.11/3.12 unverified). `docs/PUBLISHING.md` steps were
+  not executed; `dist/` is gitignored.
+- External comparison tools remain untested; HTTP 200 only confirms the cited URL resolves.
+- Local clone path mentions and the pre-push folder name `ReplayLab` remain intentionally
+  until the public push; update the quickstart clone URL after Week 6 push.
+- `docs/RELEASE_CHECKLIST.md` records the full local RC evidence; tag `v0.1.0-rc` points to
+  the commit that records this log and the checklist (verify with `git show v0.1.0-rc`).

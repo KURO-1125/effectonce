@@ -71,7 +71,7 @@ A wheel, an integration example, and one stranger who gets a correct result alon
 - [x] **5.4 · 2 h · Adversarial cases** Same key with changed args, wrong target, lost receipt, over-budget retries, forged intent. **Proof** · Each case has a named error path and a test.
 - [ ] **5.5 · 2 h · Observed testers** Two or three developers (peers, OSS Discords) run the quickstart sharing screen. Do not narrate. Log every stumble, fix the top three. **Proof** · Written findings; one tester reaches a correct result unaided.
 - [ ] **5.6 · 4 h · Differentiation and CI** A short comparison with the existing ReplayLab, LIMBO, RecoveryBench and a plain pytest fixture: setup minutes, dependencies, what each catches. GitHub Actions matrix on Python 3.10–3.12. **Proof** · Matrix green; comparison marks untested tools as untested.
-- [ ] **5.7 · 2 h · Release candidate** Clean clone, secrets scan, no private traces, working links, changelog. **Proof** · Checklist signed; tag `v0.1.0-rc`.
+- [x] **5.7 · 2 h · Release candidate** Clean clone, secrets scan, no private traces, working links, changelog. **Proof** · Checklist signed ([docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md)); tag `v0.1.0-rc`.
 
 ## Week 6 · Open-source release
 
@@ -80,10 +80,10 @@ The repo is public, installable, explained, and every claim is traceable.
 - [ ] **6.1 · 2 h · Repo public** Push, description, topics, issue templates, `CONTRIBUTING.md`, `SECURITY.md`. **Proof** · A stranger can open a useful issue in under a minute.
 - [ ] **6.2 · 2 h · Publish the package** TestPyPI first, then PyPI `0.1.0`, tag and release notes. **Proof** · `pip install <name>` in a fresh environment works.
 - [ ] **6.3 · 2 h · Demo** 60–90 second capture following the beats in [docs/DEMO.md](docs/DEMO.md): approval, lost receipt, duplicate, guard, control. GIF in README. **Proof** · Video plays offline; no prompt or secret shown.
-- [ ] **6.4 · 2 h · Technical article** "Agents report success in 90% of episodes where they duplicate" — cite LIMBO as prior art, show your guard numbers and where the guard does not apply. **Proof** · Draft links to the repo and benchmark file.
+- [x] **6.4 · 2 h · Technical article** "Agents report success in 90% of episodes where they duplicate" — cite LIMBO as prior art, show your guard numbers and where the guard does not apply. **Proof** · Draft ([docs/ARTICLE.md](docs/ARTICLE.md)) links to the repo and benchmark file; public URL pending push.
 - [ ] **6.5 · 4 h · Launch** Show HN, r/Python, two or three agent-framework communities. Log responses as issues; answer questions; no arguing. **Proof** · Posted, issues filed, feedback logged with dates.
-- [ ] **6.6 · 2 h · Claims audit** Every number in README, article and resume matches `benchmarks/published/results.md` and names its commit; live and scripted separated; limits stated (Python only, needs provider idempotency or read-back). **Proof** · A claim-to-evidence table with no empty row.
-- [ ] **6.7 · 2 h · Retrospective** What real users asked for, what broke, what you would cut. Open a `v0.2` milestone. **Milestone** · Public, installable, demonstrated, audited.
+- [x] **6.6 · 2 h · Claims audit** Every number in README, article and resume matches `benchmarks/published/results.md` and names its commit; live and scripted separated; limits stated (Python only, needs provider idempotency or read-back). **Proof** · [Claim-to-evidence table](docs/CLAIMS.md) with no empty row.
+- [ ] **6.7 · 2 h · Retrospective** What real users asked for, what broke, what you would cut. Open a `v0.2` milestone. **Milestone** · Public, installable, demonstrated, audited. (Draft: [docs/RETROSPECTIVE.md](docs/RETROSPECTIVE.md); real-user feedback and GitHub `v0.2` milestone pending launch.)
 
 ## Definition of done
 
