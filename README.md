@@ -55,6 +55,10 @@ Python/pip overhead and needed no change.
 | Offline provider-shaped HTTP stub, SDK adapter and secret redaction | [examples/provider_shape.py](examples/provider_shape.py) and [docs/PROVIDER_EXAMPLE.md](docs/PROVIDER_EXAMPLE.md) |
 | Session log and measured evidence | [docs/evidence.md](docs/evidence.md) |
 | Published results: 10,000-run scripted matrix, live batch, baseline | [benchmarks/published/results.md](benchmarks/published/results.md) and [benchmarks/published/README.md](benchmarks/published/README.md) |
+| Release candidate checklist, changelog and publishing steps | [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md), [CHANGELOG.md](CHANGELOG.md), [docs/PUBLISHING.md](docs/PUBLISHING.md) |
+| Contributing, security policy, issue and PR templates | [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), [.github/ISSUE_TEMPLATE/](.github/ISSUE_TEMPLATE/) |
+| Technical article draft, claims audit and retrospective draft | [docs/ARTICLE.md](docs/ARTICLE.md), [docs/CLAIMS.md](docs/CLAIMS.md), [docs/RETROSPECTIVE.md](docs/RETROSPECTIVE.md) |
+| Demo beat sheet (video and GIF not recorded yet) | [docs/DEMO.md](docs/DEMO.md) |
 | Six-week roadmap (personal, then open source) | [ROADMAP.md](ROADMAP.md) |
 | Name gate checks and rename checklist | [docs/NAME.md](docs/NAME.md) |
 | License (MIT) | [LICENSE](LICENSE) |
@@ -88,12 +92,15 @@ receipts, lost receipts, over-budget retries and forged intents. 149 tests pass.
   matches. See [docs/evidence.md](docs/evidence.md) and
   [benchmarks/published/README.md](benchmarks/published/README.md).
 
-**Not yet** • Nothing public: no remote, no push; no PyPI release. The package and CLI were
-renamed to EffectOnce in Week 5.1, and the wheel, provider-shaped example and adversarial
-hardening are done (5.2–5.4). Observed external tester sessions are next (5.5; protocol in
-[docs/TESTERS.md](docs/TESTERS.md), none recorded yet). The 5.6 comparison and CI workflow
-are drafted, but the GitHub Actions matrix cannot run until the public push in Week 6. No
-customer, payment or production readiness is claimed.
+**Not yet** • The local release candidate is tagged `v0.1.0-rc` (package version `0.1.0`),
+but nothing is public: no remote, no push, no PyPI release, no recorded demo video or GIF.
+Observed external tester sessions are pending (5.5; protocol in
+[docs/TESTERS.md](docs/TESTERS.md), 0 recorded). The 5.6 comparison and CI workflow are
+drafted, but the GitHub Actions matrix cannot run until the public push in Week 6.
+Public-repository files (`CONTRIBUTING.md`, `SECURITY.md`, issue templates), article draft,
+claims audit, publishing procedure, demo beat sheet and retrospective draft are prepared
+locally; package publishing, the recorded demo, launch and real-user feedback (6.1–6.3,
+6.5, 6.7) remain pending. No customer, payment or production readiness is claimed.
 
 **Trade-offs** • Runs on the existing 8 GB GPU with one local Qwen3 4B request at a time.
 Scripted tests cover scale and live runs cover agent behavior. No cloud account, paid GPU

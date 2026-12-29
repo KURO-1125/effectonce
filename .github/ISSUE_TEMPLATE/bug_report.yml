@@ -1,0 +1,57 @@
+name: Bug report
+description: Report a reproducible problem with EffectOnce
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a problem. Use synthetic orders and amounts only.
+        Do not paste API keys, tokens, real customer data, payment card numbers or
+        private traces. For security issues, follow SECURITY.md instead of opening
+        a public issue.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What did you run, and what went wrong?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproduction
+      description: Exact commands, inputs or code using synthetic data.
+      placeholder: |
+        python -m effectonce run --case R03 --policy naive --seed 7
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+      description: What did you expect, and why?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: Include the output and exit code. Remove secrets first.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: EffectOnce version or commit
+      placeholder: "0.1.0 or commit hash"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python version and whether you used editable or wheel install.
+      placeholder: "Windows 11, Python 3.10.10, editable install"
+    validations:
+      required: true

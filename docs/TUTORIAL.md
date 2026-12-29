@@ -39,7 +39,7 @@ session 5.2):
 
 # in a fresh clone/venv
 python -m venv .venv
-.venv\Scripts\python -m pip install dist\effectonce-0.0.1-py3-none-any.whl
+.venv\Scripts\python -m pip install dist\effectonce-0.1.0-py3-none-any.whl
 ```
 
 The wheel install pulls `pydantic` from the normal pip index and installs the `effectonce`
@@ -163,8 +163,8 @@ Windows Python/pip overhead. They are far below the ten-minute target, so no pac
 change was made; the pip "new release" notice is cosmetic and was not acted on.
 
 Wheel flow re-timed on 2026-12-29 from a fresh clone of commit `0464412` on the same laptop
-(wheel `effectonce-0.0.1-py3-none-any.whl`, 51,007 bytes; `pip install <wheel>` including
-`pydantic`):
+(historical wheel `effectonce-0.0.1-py3-none-any.whl`, 51,007 bytes; the `v0.1.0-rc`
+candidate sets the package version to `0.1.0`; `pip install <wheel>` including `pydantic`):
 
 | Step | Time |
 |---|---|
