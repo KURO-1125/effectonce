@@ -1,5 +1,5 @@
 {
-  "schema": "replaylab.replay_report.v1",
+  "schema": "effectonce.replay_report.v1",
   "traces": 120,
   "replayed": 120,
   "verdict_matches": 120,

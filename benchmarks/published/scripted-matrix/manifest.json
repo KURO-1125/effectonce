@@ -1,12 +1,12 @@
 {
-  "schema": "replaylab.published_manifest.v1",
+  "schema": "effectonce.published_manifest.v1",
   "experiment": "scripted-matrix",
   "generator_revision": "exp-b-v1",
-  "source_commit": "c65495c",
+  "source_commit": "b1909fd",
   "environment": {
     "python": "3.10.10",
     "sqlite": "3.39.4",
-    "replaylab": "0.0.1",
+    "effectonce": "0.0.1",
     "platform": "win32"
   },
   "hardware": {
@@ -21,7 +21,7 @@
       {
         "name": "NVIDIA GeForce RTX 5060 Laptop GPU",
         "memory_total_mib": 8151,
-        "memory_used_mib": 123,
+        "memory_used_mib": 209,
         "driver": "610.91"
       }
     ]
@@ -70,6 +70,6 @@
   "inputs_digest": "662d8c66d19086b7e314f392497290713e6334657083c63765d59db3a0f2c88d",
   "files": {
     "runs.jsonl": "dc200bbe5f8fdac5ce747a828bdef9332c20bc2b2c0bea865e3df75419fb9dea",
-    "summary.json": "71863133479ecc88570eb7c8d8c163957c25c30601cc6ae5a59cc9784f8f44f0"
+    "summary.json": "3b03ce669194631b8ce34afd95687960cff245e861f7963926fc0c2bc275f46a"
   }
 }

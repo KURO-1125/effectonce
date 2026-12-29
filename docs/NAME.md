@@ -1,8 +1,10 @@
 # Name gate (session 4.7)
 
-Decision date: 2026-12-29. Status: chosen for the 5.1 rename; **no push has been made**
-(the repository has no remote). Nothing in this file is legal or trademark clearance —
-it records availability signals checked on the date above. Re-check before pushing.
+Decision date: 2026-12-29. Status: applied in session 5.1 (commit `b1909fd`); **no push
+has been made** (the repository has no remote). The published artifacts were regenerated
+from `b1909fd`; the local checkout folder keeps its old name until the public push.
+Nothing in this file is legal or trademark clearance — it records availability signals
+checked on the date above. Re-check before pushing.
 
 ## Why rename
 
@@ -61,58 +63,58 @@ Every tracked file/string that changes, with the exact spots found by
 
 ### Packaging and package directory
 
-- [ ] `pyproject.toml`: `name = "replaylab"` → `"effectonce"`; rewrite `description` without
+- [x] `pyproject.toml`: `name = "replaylab"` → `"effectonce"`; rewrite `description` without
       "(working name)"; add `[project.scripts] effectonce = "effectonce.__main__:main"` if a
       console entry point is wanted alongside `python -m effectonce`.
-- [ ] Rename `src/replaylab/` → `src/effectonce/`.
-- [ ] `src/replaylab/__init__.py`: docstring "ReplayLab (working name): ..." → EffectOnce.
-- [ ] Every import: `import replaylab` / `from replaylab.X import ...` in all
+- [x] Rename `src/replaylab/` → `src/effectonce/`.
+- [x] `src/replaylab/__init__.py`: docstring "ReplayLab (working name): ..." → EffectOnce.
+- [x] Every import: `import replaylab` / `from replaylab.X import ...` in all
       `src/replaylab/*.py`, `benchmarks/run.py`, `benchmarks/export_published.py`,
       and tests (`tests/concurrency_support.py`, `tests/test_baseline.py`,
       `tests/test_batch.py`, `tests/test_concurrency.py`, `tests/test_contracts.py`,
       `tests/test_guard.py`, `tests/test_ledger.py`, `tests/test_live.py`,
       `tests/test_matrix.py`, `tests/test_ollama.py`, `tests/test_provider.py`,
       `tests/test_report.py`, `tests/test_trace.py`, `tests/test_benchmarks.py`).
-- [ ] `benchmarks/run.py`: `import replaylab` → `import effectonce`; environment key
+- [x] `benchmarks/run.py`: `import replaylab` → `import effectonce`; environment key
       `"replaylab": replaylab.__version__` → `"effectonce": effectonce.__version__`;
       function-local imports from `replaylab.*`.
-- [ ] `benchmarks/summarize.py`: module load name `replaylab_benchmark_run` (cosmetic) and
+- [x] `benchmarks/summarize.py`: module load name `replaylab_benchmark_run` (cosmetic) and
       the environment line `replaylab {environment['replaylab']}` in `results.md`.
-- [ ] Reinstall the editable package in `.venv` (`pip uninstall replaylab` or recreate the
+- [x] Reinstall the editable package in `.venv` (`pip uninstall replaylab` or recreate the
       venv, then `pip install -e ".[dev]"`) so no stale `replaylab` finder remains.
 
 ### CLI, paths and schemas
 
-- [ ] `src/replaylab/__main__.py`: module docstring `python -m replaylab ...`;
+- [x] `src/replaylab/__main__.py`: module docstring `python -m replaylab ...`;
       `prog="replaylab"`; description "Local refund recovery harness (working name)";
       hint `python -m replaylab report <trace>`; default output directory
       `Path(".replaylab") / "runs"` → `.effectonce/runs`; `--out` help string.
-- [ ] `.gitignore`: `.replaylab/` → `.effectonce/` (delete any local `.replaylab/` state first).
-- [ ] `src/replaylab/trace.py`: `TRACE_SCHEMA = "replaylab.trace.v1"` →
+- [x] `.gitignore`: `.replaylab/` → `.effectonce/` (delete any local `.replaylab/` state first).
+- [x] `src/replaylab/trace.py`: `TRACE_SCHEMA = "replaylab.trace.v1"` →
       `"effectonce.trace.v1"`.
-- [ ] `src/replaylab/batch.py`: `BATCH_SCHEMA = "replaylab.live_batch.v1"` →
+- [x] `src/replaylab/batch.py`: `BATCH_SCHEMA = "replaylab.live_batch.v1"` →
       `"effectonce.live_batch.v1"`.
-- [ ] `src/replaylab/baseline.py`: `BASELINE_SCHEMA = "replaylab.model_baseline.v1"` →
+- [x] `src/replaylab/baseline.py`: `BASELINE_SCHEMA = "replaylab.model_baseline.v1"` →
       `"effectonce.model_baseline.v1"`.
-- [ ] `benchmarks/run.py`: `"schema": "replaylab.scripted_benchmark.v1"`,
+- [x] `benchmarks/run.py`: `"schema": "replaylab.scripted_benchmark.v1"`,
       `"schema": "replaylab.published_manifest.v1"`.
-- [ ] `benchmarks/export_published.py`: `"schema": "replaylab.published_manifest.v1"` (two
+- [x] `benchmarks/export_published.py`: `"schema": "replaylab.published_manifest.v1"` (two
       places), `"schema": "replaylab.replay_report.v1"`, and the `python -m replaylab ...`
       commands and replay line in the generated `README.md`.
-- [ ] Tests that assert schema literals: `tests/test_trace.py` (`replaylab.trace.v0` and the
+- [x] Tests that assert schema literals: `tests/test_trace.py` (`replaylab.trace.v0` and the
       valid-schema cases), `tests/test_report.py` (`replaylab.live_batch.v1`), plus any
       benchmark test referencing schema strings.
 
 ### Published artifacts (regenerate, do not hand-edit)
 
-- [ ] Checked-in Week 3 artifacts under `benchmarks/published/` contain `replaylab.*` schema
+- [x] Checked-in Week 3 artifacts under `benchmarks/published/` contain `replaylab.*` schema
       strings: 120 × `live-batch/traces/*.json` + 3 × `live-batch/failures/*.json`
       (`replaylab.trace.v1`), `live-batch/summary.json` (`replaylab.live_batch.v1`),
       `live-batch/manifest.json` and `model-baseline/manifest.json`
       (`replaylab.published_manifest.v1`), `live-batch/replay-report.json`
       (`replaylab.replay_report.v1`), `model-baseline/summary.json`
       (`replaylab.model_baseline.v1`).
-- [ ] Plan for 5.1 (recommended, nothing is public yet): rewrite the schema string in the
+- [x] Plan for 5.1 (recommended, nothing is public yet): rewrite the schema string in the
       raw files (`benchmarks/live-batch/summary.json`, `benchmarks/live-batch/traces/*.json`,
       `benchmarks/model_baseline.json` — all gitignored, present locally), then rebuild with
       `benchmarks/export_published.py --commit <hash>` and
@@ -121,43 +123,47 @@ Every tracked file/string that changes, with the exact spots found by
       120/120 identical and 120/120 verdict matches. Alternative if raw files are unavailable:
       accept `replaylab.trace.v1` as a legacy alias in `validate_trace` and document it;
       that is less clean than republishing.
-- [ ] Regenerated by the step above (never edited by hand): `benchmarks/published/README.md`,
+- [x] Regenerated by the step above (never edited by hand): `benchmarks/published/README.md`,
       `benchmarks/published/results.md`, `benchmarks/published/scripted-matrix/{summary,manifest}.json`.
 
 ### Documentation
 
-- [ ] `README.md`: title, no "(working name)", quick-start commands, package/package path
+- [x] `README.md`: title, no "(working name)", quick-start commands, package/package path
       mentions, "local working name" note, parked kit reference.
-- [ ] `ROADMAP.md`: lines naming the existing ReplayLab tool (keep — that is the other
+- [x] `ROADMAP.md`: lines naming the existing ReplayLab tool (keep — that is the other
       product), the local folder name rule, `.replaylab/ledger.db`, "ReplayLab-Guide.html"
       legacy tracker (keep file name if the file is kept).
-- [ ] `docs/TUTORIAL.md`: clone folder, every `.venv\Scripts\python -m replaylab ...`
+- [x] `docs/TUTORIAL.md`: clone folder, every `.venv\Scripts\python -m replaylab ...`
       command, `.replaylab\runs\...` paths, clone URL placeholder.
-- [ ] `docs/ARCHITECTURE.md`: title sentence, module names, schemas, `.replaylab/` path,
+- [x] `docs/ARCHITECTURE.md`: title sentence, module names, schemas, `.replaylab/` path,
       CLI table (`python -m replaylab`), benchmark snippets.
-- [ ] `docs/adr/0001`–`0005`: only if they mention the package name (they refer to modules
+- [x] `docs/adr/0001`–`0005`: only if they mention the package name (they refer to modules
       like `guard.py`, not the distribution name; check after rename).
-- [ ] `docs/GUARD.md` and `docs/evidence.md`: any `python -m replaylab` commands, schema
+- [x] `docs/GUARD.md` and `docs/evidence.md`: any `python -m replaylab` commands, schema
       names or folder paths recorded for Week 4.
-- [ ] `docs/NAME.md` (this file): change status line to "applied in 5.1 (commit <hash>)".
+- [x] `docs/NAME.md` (this file): change status line to "applied in 5.1 (commit <hash>)".
 - [ ] Untracked local kit files that mention the name (not in the package, decide at
       publication): `BENCHMARKS.md`, `DESIGN.md`, `ReplayLab-Guide.html`, `product/`,
       `engineering/`, `business/`, `internship/`, `market-research/`, `examples/`,
-      `scenarios/refund.json`, `compose.yaml`, `cloud/`, `db/`.
+      `scenarios/refund.json`, `compose.yaml`, `cloud/`, `db/`. (Session 5.1: left
+      untouched; they are local notes and are not shipped or linked from the package.)
 - [ ] Local folder rename `ReplayLab` → `effectonce` and new git remote/GitHub repo
-      `effectonce` at push time (5.1/6.x); not before.
+      `effectonce` at push time (Week 6); not before.
 
 ### Verification after rename (5.1)
 
-- [ ] `python -m pytest` — all tests pass under the new package name.
-- [ ] `python -m effectonce run --case R03 --policy naive --seed 7` → exit 1 with
+- [x] `python -m pytest` — all tests pass under the new package name.
+- [x] `python -m effectonce run --case R03 --policy naive --seed 7` → exit 1 with
       `effects_match`; `--policy guard` → exit 0.
-- [ ] `python -m effectonce report .effectonce/runs/R03-naive-s7.json` → HTML + exit 1;
+- [x] `python -m effectonce report .effectonce/runs/R03-naive-s7.json` → HTML + exit 1;
       guard report → exit 0.
-- [ ] `python -m effectonce replay benchmarks/published/live-batch/traces` → 120/120
+- [x] `python -m effectonce replay benchmarks/published/live-batch/traces` → 120/120
       replayed identically, 120/120 verdict matches.
-- [ ] `python benchmarks/run.py --commit <hash>` then `python benchmarks/summarize.py` →
+- [x] `python benchmarks/run.py --commit <hash>` then `python benchmarks/summarize.py` →
       same duplicate/missing/exact numbers as the published Week 4 matrix
       (`dc200b…`-equivalent new row hash; results.md tables unchanged).
-- [ ] `git grep -i replaylab -- ':!ROADMAP.md' ':!docs/NAME.md' ':!README.md'` returns only
-      intentional references to the other product (ROADMAP lines) or legacy notes.
+- [x] `git grep -i replaylab -- ':!benchmarks/published'` was swept on 2026-12-29. Remaining
+      hits are only: the ROADMAP references to the other product, the local folder path and
+      `ReplayLab-Guide.html` in `README.md`/`docs/TUTORIAL.md`/`ROADMAP.md`, the historical
+      entries in `docs/evidence.md`, and this rename record. No package, test, benchmark,
+      schema, CLI string or published artifact uses the old name.

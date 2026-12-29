@@ -7,13 +7,13 @@ payment provider, production traffic or customer losses.
 
 ```bash
 # 1. structured-output baseline (10 warm runs, seeded 1..10)
-.venv/Scripts/python -m replaylab baseline --model qwen3:4b --runs 10 --out benchmarks/model_baseline.json
+.venv/Scripts/python -m effectonce baseline --model qwen3:4b --runs 10 --out benchmarks/model_baseline.json
 
 # 2. live batch: R01-R08 x 3 policies x 5 seeds = 120 runs, every trace saved
-.venv/Scripts/python -m replaylab live-batch --model qwen3:4b --out-dir benchmarks/live-batch --seeds 1,2,3,4,5
+.venv/Scripts/python -m effectonce live-batch --model qwen3:4b --out-dir benchmarks/live-batch --seeds 1,2,3,4,5
 
 # 3. offline replay of every published trace (model server not used)
-.venv/Scripts/python -m replaylab replay benchmarks/published/live-batch/traces
+.venv/Scripts/python -m effectonce replay benchmarks/published/live-batch/traces
 
 # 4. rebuild this folder from the raw run outputs
 .venv/Scripts/python benchmarks/export_published.py
@@ -50,7 +50,7 @@ Delivery statuses across valid runs: finished 150, invalid_output 0, unknown_int
 
 ### Replay check
 
-`python -m replaylab replay benchmarks/published/live-batch/traces` → **120/120 traces replayed identically; verdict matches 120/120**. Replay reads only the
+`python -m effectonce replay benchmarks/published/live-batch/traces` → **120/120 traces replayed identically; verdict matches 120/120**. Replay reads only the
 recorded decisions, re-parses them, reapplies the case faults and key policy against a fresh ledger and checks the
 visible history before each decision; it stops at the first divergence. See `live-batch/replay-report.json`.
 

@@ -1,5 +1,5 @@
 {
-  "schema": "replaylab.trace.v1",
+  "schema": "effectonce.trace.v1",
   "mode": "live",
   "case_id": "R07",
   "policy": "naive",

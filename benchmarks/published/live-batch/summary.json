@@ -1,5 +1,5 @@
 {
-  "schema": "replaylab.live_batch.v1",
+  "schema": "effectonce.live_batch.v1",
   "started_at": "2026-12-29T17:21:43+00:00",
   "finished_at": "2026-12-29T17:25:30+00:00",
   "model": {

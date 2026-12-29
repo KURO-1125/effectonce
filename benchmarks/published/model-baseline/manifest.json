@@ -1,7 +1,7 @@
 {
-  "schema": "replaylab.published_manifest.v1",
+  "schema": "effectonce.published_manifest.v1",
   "experiment": "model-baseline",
-  "source_commit": "d07e251",
+  "source_commit": "b1909fd",
   "model": {
     "name": "qwen3:4b",
     "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
@@ -79,6 +79,6 @@
     "thinking_chars_max": 0
   },
   "files": {
-    "summary.json": "c0cffbca07f5c90b4e7c027c5018f0dddd93ac843f15cf3942a7df493d9bb1e7"
+    "summary.json": "8e59818eb5f2f6672646ce80ee9e48384fdf110e0c4e30cebf388f70015d42a7"
   }
 }

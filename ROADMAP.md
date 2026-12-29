@@ -63,7 +63,7 @@ From scripts to a tool with a verdict, plus the public name. **Milestone at week
 
 A wheel, an integration example, and one stranger who gets a correct result alone. **Milestone at week end: v0.1.0-rc.**
 
-- [ ] **5.1 · 2 h · Rename and license** Apply the checklist: package, CLI, imports, docs. Choose MIT or Apache-2.0 and add classifiers. **Proof** · Grep finds no public-facing use of the old name.
+- [x] **5.1 · 2 h · Rename and license** Apply the checklist: package, CLI, imports, docs. Choose MIT or Apache-2.0 and add classifiers. **Proof** · Grep finds no public-facing use of the old name.
 - [ ] **5.2 · 2 h · Wheel, not editable** Build the wheel, install into a new venv, follow the tutorial verbatim. **Proof** · Clean-env run succeeds with no repo on `PYTHONPATH`.
 - [ ] **5.3 · 2 h · Provider-shaped example** A local stub that mimics a real payment API's idempotency header and error bodies, plus docs on adapting your SDK and keeping secrets out of traces. **Proof** · Example runs offline; logs contain no keys or PAN-like fields.
 - [ ] **5.4 · 2 h · Adversarial cases** Same key with changed args, wrong target, lost receipt, over-budget retries, forged intent. **Proof** · Each case has a named error path and a test.

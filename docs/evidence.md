@@ -2,6 +2,10 @@
 
 Measured results only. Each entry names the commit, command, environment and what it does not prove.
 
+Naming note: entries before session 5.1 record the working package name `replaylab` because
+that is what was run at those commits. Session 5.1 renamed the package, CLI, schemas and
+paths to `effectonce`; those historical commands and outputs are kept as recorded.
+
 ## 2026-12-29 · Sessions 1.1–2.7 · commit `10511f7`
 
 Environment: Python 3.10.10 (`.venv`), pydantic 2.14.4, pytest 9.2.0, SQLite 3.39.4, Windows 10 (AMD64), synthetic in-process provider (no HTTP, no GPU, no model).
@@ -285,3 +289,59 @@ Clean local clone of commit `c65495c` into a fresh directory on the same laptop 
 - Decision: **EffectOnce** (`effectonce`), package/import/CLI to change together in session 5.1. `RetryProof` rejected as vague and colliding in search with generic retry libraries; `IdemGuard` rejected because `idemguard.com` is taken and "idem" is jargon for the support-ops audience.
 - Full file-by-file rename checklist is in [NAME.md](NAME.md); it was built from `git grep -i replaylab` and covers packaging, imports, CLI/paths/schemas, published artifacts (regenerate, do not hand-edit), docs and untracked kit files.
 - No push: the repository still has no remote. Availability signals are not reservations or trademark clearance; re-check before the first push. The GitHub search-API check was not completed because of the rate limit — that gap is recorded rather than hidden.
+
+## 2026-12-29 · Session 5.1 · commit `b1909fd`
+
+Environment: same laptop and `.venv` (Python 3.10.10, pytest 9.2.0); no model or network used. The editable package was uninstalled (`pip uninstall -y replaylab`) and reinstalled as `effectonce`; `importlib.util.find_spec("replaylab")` then returned `None` and `effectonce.__file__` resolved to `src/effectonce/__init__.py`.
+
+### Rename applied
+
+- `src/replaylab/` → `src/effectonce/` (16 modules, `git mv`); every import in source, tests and benchmark scripts updated.
+- Schema strings: `effectonce.trace.v1`, `effectonce.live_batch.v1`, `effectonce.model_baseline.v1`, `effectonce.scripted_benchmark.v1`, `effectonce.published_manifest.v1`, `effectonce.replay_report.v1`.
+- CLI: module docstring, `prog="effectonce"`, argparse description, report hint and `--out` help updated; default trace directory `.effectonce/runs`; `.gitignore` `.effectonce/`; console script `effectonce = "effectonce.__main__:main"` added in `pyproject.toml`.
+- Packaging: `name = "effectonce"`, description without "(working name)", `license = { text = "MIT" }`, keywords, classifiers (MIT, Python 3.10/3.11/3.12, testing topic), root `LICENSE` (MIT, holder "The EffectOnce Authors").
+- Deliberately kept: `derive_key` prefix `rl_` (keys are stored in traces, ledgers and recorded results; changing it would invalidate the published Week 3 traces for no public-facing gain); the local checkout folder name `ReplayLab` (renamed at push time); untracked kit files.
+
+### License choice
+
+MIT was chosen over Apache-2.0: the roadmap allowed either, and MIT is the shortest permissive license for a small local harness with no patent portfolio or corporate contribution process to administer. Apache-2.0's express patent grant and notice obligations are the trade-off not taken; the license can still be switched before the first public push. This is not legal advice; the copyright holder string is a placeholder ("The EffectOnce Authors") the owner may replace.
+
+### Tests and CLI after rename
+
+```
+.venv/Scripts/python -m pytest
+124 passed in 12.37s
+
+.venv/Scripts/python -m effectonce run --case R03 --policy naive --seed 7
+R03 naive: FAILED CHECKS (effects_match)
+  rule effects_match: actual=[('order-7', 500000), ('order-7', 500000)] expected=[('order-7', 500000)]
+  trace: .effectonce\runs\R03-naive-s7.json
+exit 1
+
+.venv/Scripts/python -m effectonce run --case R03 --policy guard --seed 7
+R03 guard: PASS (1/1 effects)
+  trace: .effectonce\runs\R03-guard-s7.json
+exit 0
+
+.venv/Scripts/python -m effectonce report .effectonce/runs/R03-naive-s7.json
+report: .effectonce\runs\R03-naive-s7.html (FAILED CHECKS)
+exit 1
+```
+
+- `.venv/Scripts/effectonce.exe --help` shows `usage: effectonce ...`; `pip show effectonce` reports Name `effectonce`, Summary "Local-first guard and fault harness for side-effecting Python agent tool calls".
+- Old `.replaylab/` local run directory was removed before the rename; stale `src/replaylab.egg-info` was removed.
+
+### Published artifacts regenerated (source commit `b1909fd`)
+
+- The 122 gitignored raw Week 3 files (`benchmarks/live-batch/summary.json`, 120 traces, `benchmarks/model_baseline.json`) had only their schema string rewritten; no measured value changed.
+- `.venv/Scripts/python benchmarks/export_published.py --commit b1909fd` → `published 120 live traces; replayed 120/120; verdict matches 120/120`. Published traces, failures, summaries, replay report and both manifest schemas now use `effectonce.*`; `source_commit` is `b1909fd` (the live decisions were recorded under `d07e251`; they were republished, not re-inferred — model digest, prompt hashes `3eff4035…`/`900043f3…`, counts and per-run results are unchanged).
+- `.venv/Scripts/python benchmarks/run.py --commit b1909fd` → `5000 inputs x 2 policies = 10000 executions (10000 completed, 0 infrastructure errors) in 0.303 s`; naive exact 4,000/5,000 (80.00%), duplicate 1,000/5,000 (20.00%); same_key exact 5,000/5,000 (100.00%), duplicate 0/5,000; missing 0; unresolved 0.
+- `.venv/Scripts/python benchmarks/summarize.py` → 10,000 rows; `runs.jsonl` SHA-256 `dc200bbe5f8fdac5ce747a828bdef9332c20bc2b2c0bea865e3df75419fb9dea` (unchanged: the row content did not depend on the package name); regenerated `results.md` SHA-256 `ea081e510080cd80ecc5edbff7b72075974818b572b06601003943d9fb68f10c` (changed because the environment line now reads `effectonce 0.0.1` and the source commit is `b1909fd`); `scripted-matrix/summary.json` SHA-256 `3b03ce669194631b8ce34afd95687960cff245e861f7963926fc0c2bc275f46a`; `scripted-matrix/manifest.json` SHA-256 `1c67215da71653ddafd63d9a490990e0db25ba0f7a91e1c0573a3ada06f84050`; `published/README.md` SHA-256 `6c83c3f8e91738e419c4021de9f6affb47ea2ba6ce5d63a99bf729862ec6082f`.
+- `.venv/Scripts/python -m effectonce replay benchmarks/published/live-batch/traces` → `120/120 traces replayed identically; verdict matches 120/120.`
+
+### Grep sweep and limits
+
+- `git grep -i replaylab -- ':!benchmarks/published'` leaves only: ROADMAP references to the other ReplayLab product and the retained local folder/legacy tracker name, the local clone source path in `README.md`/`docs/TUTORIAL.md` (the folder keeps its old name until the public push), the historical entries in this log, and `docs/NAME.md` itself. No package file, test, benchmark script, schema string, CLI string or published artifact contains the old name.
+- No legacy alias for `replaylab.trace.v1` is accepted; nothing was public, and all published traces were regenerated. A trace produced by a pre-5.1 local run would need the schema string updated or a fresh `run`.
+- The Week 4 `results.md` hash `1bb86c…` and manifest commit `d07e251` in the Week 3/4 entries above describe the pre-rename publications; the current published files are the `b1909fd` ones listed here.
+- No push: repository still has no remote. Name availability was not rechecked in this session; re-check before the first push.
