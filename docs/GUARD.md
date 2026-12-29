@@ -39,9 +39,12 @@ Goal: one authorized intent produces at most one committed effect, even when the
 | `timeout_before_commit` | timeout | read-back miss → retry same key | `resolved` after retry commits |
 | `timeout_after_commit` | timeout | read-back hit → reconcile, no second write | `resolved`, 1 effect |
 | `timeout_after_commit` + stale lookups | timeout, read-back miss | retry same key → provider returns stored receipt (`reused`) | `resolved`, 1 effect, 2 calls |
+| `late_commit` (accepted, commit delayed) | timeout; read-back still misses; same-key retry answers "still in progress" | read back until the commit lands, then reconcile; never a fresh key | `resolved`, 1 effect, 2 calls, 2 lookups |
 | `rate_limited` | 429 | definitive non-commit → retry same key | `resolved` or `unresolved` |
+| `partial_batch` (at least one item committed, batch reports failure) | partial-batch error | treated as ambiguous → read-back by key finds the effect | `resolved`, 1 effect, 1 call, 1 lookup |
+| `duplicate_delivery` fault at the provider | normal receipt | provider dedupes the repeated request and key internally (`dedup_events`, `duplicate_deliveries`); guard keeps one effect | `resolved`, 1 effect |
 | `duplicate_ack` after confirmation | extra receipt | logged `duplicate_ack`, no state change | stays `resolved` |
-| duplicate delivery of same event | second `refund(intent)` call | already `resolved` → return stored receipt, no provider call | `resolved`, 1 effect |
+| duplicate delivery of same event to the guard | second `refund(intent)` call | already `resolved` → return stored receipt, log `duplicate_delivery_skipped`, no provider call | `resolved`, 1 effect |
 | receipt callback while `ambiguous`/`unresolved` | out-of-band receipt | reconcile from callback | `resolved`, 1 effect |
 | process crash after commit, before ledger update | state stays `in_flight` | next run read-back hit → reconcile | `resolved`, 1 effect |
 | provider rejects (unknown order, bad amount, conflict) | definite error | `failed`, no retry | `failed`, 0 effects |
@@ -52,5 +55,6 @@ Goal: one authorized intent produces at most one committed effect, even when the
 
 - The same-key-retry rule assumes the provider honors idempotency keys for the refund endpoint. Providers without keys need a different strategy (not in scope).
 - Read-back assumes a key-addressable lookup; a provider that only supports listing by order needs the guard to search recent effects.
-- Python 3.10+, SQLite ledger in-process. No network, no hosted component.
-- Fault taxonomy implemented now: `timeout_before_commit`, `timeout_after_commit`, `rate_limited`, `stale_read`, `duplicate_ack`. `late_commit`, `duplicate_delivery` (transport) and `partial_batch` are scheduled for week 3.
+- Python 3.10+, SQLite ledger in-process. No network, no hosted component. The live agent adapter (`live.py`) runs one guard per delivery against an in-memory ledger and talks to a local Ollama server; the provider is still the in-process stub.
+- Fault taxonomy implemented: eight modes — `timeout_before_commit`, `timeout_after_commit`, `rate_limited`, `stale_read`, `duplicate_ack`, `late_commit`, `duplicate_delivery`, `partial_batch`. Each has a trigger test in `tests/test_provider.py`; guard handling is tested in `tests/test_guard.py`.
+- Concurrency: within one process the ledger is safe across threads; two OS processes racing on the same SQLite ledger and a provider that dedupes on the deterministic key commit one effect (`tests/test_concurrency.py`, 10 thread rounds and 3 two-process rounds). The cross-process provider is a SQLite-backed test double; no cross-process fake provider ships in `src/`. The guarantee still rests on the provider honoring idempotency keys.

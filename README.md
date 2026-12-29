@@ -23,6 +23,7 @@ The intentional naive failure totals ₹10,000 and stable retry totals ₹5,000.
 |---|---|
 | Primary schedule: personal build then open-source release | [Roadmap](ROADMAP.md) |
 | Guard design and measured evidence so far | [GUARD.md](docs/GUARD.md) and [evidence](docs/evidence.md) |
+| Published results, traces and replay report | [benchmarks/published/README.md](benchmarks/published/README.md) |
 | Product scope, test cases R01–R08, stop signal | [Product brief](product/BRIEF.md) |
 | Alternatives, prior art and sources | [Research](market-research/RESEARCH.md) |
 | Local setup and original engineering tasks | [Windows setup](engineering/README.md) and [six-week reference](engineering/ROADMAP.md) |
@@ -31,7 +32,7 @@ The intentional naive failure totals ₹10,000 and stable retry totals ₹5,000.
 | Parked: customer acquisition, pricing, billing | [Commercial playbook](business/PLAYBOOK.md), [12-week plan](business/ROADMAP-12-week.md), [billing](business/BILLING.md) |
 | Parked: auth, tenants, report sharing | [Cloud design](engineering/CLOUD.md) and [separate SQL prototype](cloud/schema.sql) |
 
-**Working today** • Installable `replaylab` package (working name): frozen contracts, a keyed `FakeProvider` with five deterministic faults, a SQLite intent ledger, the `Guard`, naive and same-key baselines, the R01–R08 suite, and `python -m replaylab matrix` / `overhead`. 58 tests pass; guard passes 8/8 cases (naive 4/8, same-key 7/8) — see [docs/evidence.md](docs/evidence.md). Still planned: live Qwen runs, replay, HTML report, packaging and public release. No customer, payment or production readiness is claimed.
+**Working today** • Installable `replaylab` package (working name): frozen contracts, a keyed `FakeProvider` with eight deterministic faults, a SQLite intent ledger, the `Guard`, naive and same-key policies, the R01–R08 suite, a live Ollama adapter for `qwen3:4b` with a six-decision cap, a batch runner, offline trace replay, and `python -m replaylab matrix` / `overhead` / `baseline` / `live-batch` / `replay`. 102 tests pass. Scripted matrix: guard 8/8 (naive 4/8, same-key 7/8). Live batch (qwen3:4b, 120 runs, 2026-12-29): naive 25/40 (15 extra effects on R03, R04, R05), same-key 40/40, guard 40/40; all 120 traces replay offline with inference disabled — see [docs/evidence.md](docs/evidence.md) and [benchmarks/published/README.md](benchmarks/published/README.md). Still planned: single-file HTML report, one `run`/`replay`/`report` CLI, packaging and public release. No customer, payment or production readiness is claimed.
 
 **Trade-offs** • Run on the existing 8 GB GPU with one local Qwen3 4B request at a time. Use scripted tests for scale and separate live runs for agent behavior. No cloud account, paid GPU or domain is necessary for the local path. The ₹0 target assumes existing hardware, internet and electricity. Hosting or payment processing may cost money and are outside this starter.
 

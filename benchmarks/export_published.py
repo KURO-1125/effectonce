@@ -46,7 +46,7 @@ def _demote(markdown: str) -> str:
     return "\n".join(lines)
 
 
-def export_baseline(baseline: dict) -> dict:
+def export_baseline(baseline: dict, commit: str | None) -> dict:
     folder = PUBLISHED / "model-baseline"
     folder.mkdir(parents=True, exist_ok=True)
     summary_path = folder / "summary.json"
@@ -54,6 +54,7 @@ def export_baseline(baseline: dict) -> dict:
     manifest = {
         "schema": "replaylab.published_manifest.v1",
         "experiment": "model-baseline",
+        "source_commit": commit,
         "model": baseline["model"],
         "ollama": baseline["ollama"],
         "hardware": baseline["hardware"],
@@ -65,7 +66,7 @@ def export_baseline(baseline: dict) -> dict:
     return manifest
 
 
-def export_live(live: dict) -> tuple[dict, dict]:
+def export_live(live: dict, commit: str | None) -> tuple[dict, dict]:
     source = BENCH / "live-batch"
     folder = PUBLISHED / "live-batch"
     traces_out = folder / "traces"
@@ -147,6 +148,7 @@ def export_live(live: dict) -> tuple[dict, dict]:
     manifest = {
         "schema": "replaylab.published_manifest.v1",
         "experiment": "live-batch",
+        "source_commit": commit,
         "model": live["model"],
         "ollama": live["ollama"],
         "hardware": live["hardware"],
@@ -265,7 +267,13 @@ def write_readme(baseline: dict, live: dict, replay: dict) -> None:
     (PUBLISHED / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    args = list(sys.argv[1:] if argv is None else argv)
+    commit = None
+    if args[:1] == ["--commit"] and len(args) == 2:
+        commit = args[1]
+    elif args:
+        raise SystemExit("usage: export_published.py [--commit <hash>]")
     baseline_path = BENCH / "model_baseline.json"
     live_path = BENCH / "live-batch" / "summary.json"
     for required in (baseline_path, live_path):
@@ -278,8 +286,8 @@ def main() -> int:
         shutil.rmtree(PUBLISHED)
     PUBLISHED.mkdir(parents=True)
 
-    export_baseline(baseline)
-    _, replay = export_live(live)
+    export_baseline(baseline, commit)
+    _, replay = export_live(live, commit)
     write_readme(baseline, live, replay)
 
     print(

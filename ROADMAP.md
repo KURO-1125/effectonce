@@ -39,13 +39,13 @@ A library that keeps one intent to one effect, proven on all eight cases. [Refer
 
 Real LLM decisions, an offline replay, and the failure modes the paper says matter.
 
-- [ ] **3.1 · 2 h · Local model baseline** Ollama + Qwen3 4B: record model digest, VRAM and CPU offload, then ten warm structured responses. **Proof** · Baseline logged with hardware; parser outcomes counted.
-- [ ] **3.2 · 2 h · Live agent adapter** A small tool-calling refund agent with a six-decision cap. The prompt sees only visible observations, never the hidden ledger. **Proof** · Invalid JSON, unknown intent and model outage classify differently.
-- [ ] **3.3 · 2 h · Reach eight fault modes** Add late commit, duplicate delivery and partial batch, naming them so they can be compared with the paper's twelve. **Proof** · Eight modes each have a trigger test.
-- [ ] **3.4 · 4 h · First live batch** R01–R08 × three policies × five seeds = 120 runs. Save every trace; keep infrastructure errors separate from failed checks. **Proof** · Executed-vs-valid run counts shown; no claim from incomplete runs.
-- [ ] **3.5 · 2 h · Offline replay** Store visible observations and decisions; replay rebuilds the verdict with inference disabled and stops at the first divergence. **Proof** · Replayed verdict equals original on scripted and live runs.
-- [ ] **3.6 · 2 h · Concurrent retries** Two processes submit the same intent at once; exactly one effect may commit. **Proof** · Locking test passes or the limitation is written into the docs and the README.
-- [ ] **3.7 · 2 h · Review** Export results and traces into `benchmarks/published/`. **Milestone** · 120 live runs recorded with model digest; replay is deterministic offline.
+- [x] **3.1 · 2 h · Local model baseline** Ollama + Qwen3 4B: record model digest, VRAM and CPU offload, then ten warm structured responses. **Proof** · Baseline logged with hardware; parser outcomes counted.
+- [x] **3.2 · 2 h · Live agent adapter** A small tool-calling refund agent with a six-decision cap. The prompt sees only visible observations, never the hidden ledger. **Proof** · Invalid JSON, unknown intent and model outage classify differently.
+- [x] **3.3 · 2 h · Reach eight fault modes** Add late commit, duplicate delivery and partial batch, naming them so they can be compared with the paper's twelve. **Proof** · Eight modes each have a trigger test.
+- [x] **3.4 · 4 h · First live batch** R01–R08 × three policies × five seeds = 120 runs. Save every trace; keep infrastructure errors separate from failed checks. **Proof** · Executed-vs-valid run counts shown; no claim from incomplete runs.
+- [x] **3.5 · 2 h · Offline replay** Store visible observations and decisions; replay rebuilds the verdict with inference disabled and stops at the first divergence. **Proof** · Replayed verdict equals original on scripted and live runs.
+- [x] **3.6 · 2 h · Concurrent retries** Two processes submit the same intent at once; exactly one effect may commit. **Proof** · Locking test passes or the limitation is written into the docs and the README.
+- [x] **3.7 · 2 h · Review** Export results and traces into `benchmarks/published/`. **Milestone** · 120 live runs recorded with model digest; replay is deterministic offline.
 
 ## Week 4 · CLI, one-page report, reproducible benchmarks
 
