@@ -9,11 +9,13 @@
 - **Numbers or placeholders.** No metric goes into the README, the article or a resume bullet until it exists in `benchmarks/published/` with commit, date, hardware, model digest, seeds and limitations.
 - **Nothing public before Week 4's name gate and Week 6's checklist.** The folder name stays `ReplayLab` locally; the package and CLI are renamed before any push.
 
-**Cut from the old 84-day plan (parked, not deleted)** · Auth, organisations, multi-tenancy, billing, hosted dashboard, Next.js app, customer interviews and paid pilots. Read-only reference: [business/ROADMAP-12-week.md](business/ROADMAP-12-week.md), [engineering/CLOUD.md](engineering/CLOUD.md), [business/BILLING.md](business/BILLING.md). Do not open them while building.
+**Historical entries and untracked kit.** Checked items record the build as it happened; early sessions mention the old working name and local planning-kit files (`examples/day01.py`, `scenarios/refund.json`, `product/BRIEF.md`, `BENCHMARKS.md`, `DESIGN.md`, `engineering/`, `business/`, `internship/`, `db/`) that are intentionally untracked and are not present in a clean clone. Local kit paths below are plain references, not links.
+
+**Cut from the old 84-day plan (parked, not deleted)** · Auth, organisations, multi-tenancy, billing, hosted dashboard, Next.js app, customer interviews and paid pilots. Read-only local planning notes (untracked): `business/ROADMAP-12-week.md`, `engineering/CLOUD.md`, `business/BILLING.md`. Do not open them while building.
 
 ## Week 1 · Reproduce the failure and freeze the contract
 
-A failing refund test you can explain, and eight frozen cases with expected effects. [Reference](product/BRIEF.md)
+A failing refund test you can explain, and eight frozen cases with expected effects. Reference (local planning note, untracked): `product/BRIEF.md`
 
 - [x] **1.1 · 2 h · Run the example** Run `python examples/day01.py` and the `unittest` command. Write `docs/notes.md`: five lines on why a lost receipt makes a retry pay twice. **Proof** · Five tests pass and your note names commit, timeout, fresh key.
 - [x] **1.2 · 2 h · Package skeleton** `git init`; `pyproject.toml`; `src/replaylab/` with `contracts.py`, `provider.py`, `guard.py`, `ledger.py`, `runner.py`; keep the day-01 tests where they are and still passing. **Proof** · `pip install -e .` works and existing tests stay green.
@@ -25,7 +27,7 @@ A failing refund test you can explain, and eight frozen cases with expected effe
 
 ## Week 2 · Build the guard you actually want to use
 
-A library that keeps one intent to one effect, proven on all eight cases. [Reference](DESIGN.md)
+A library that keeps one intent to one effect, proven on all eight cases. Reference (local planning note, untracked): `DESIGN.md`
 
 - [x] **2.1 · 2 h · One-page guard design** Write `docs/GUARD.md`: states (pending → attempted → resolved / unresolved / denied), key derivation, and the rule that an ambiguous outcome never gets a fresh key. **Proof** · A failure matrix covering every fault × every observation type.
 - [x] **2.2 · 2 h · In-memory ledger** `intents` (id, kind, args hash, key, state), `attempts`, `effects` with a unique key. Key persisted before the call is made. **Proof** · Inserting a second effect for a key fails at the store.
@@ -77,7 +79,7 @@ The repo is public, installable, explained, and every claim is traceable.
 
 - [ ] **6.1 · 2 h · Repo public** Push, description, topics, issue templates, `CONTRIBUTING.md`, `SECURITY.md`. **Proof** · A stranger can open a useful issue in under a minute.
 - [ ] **6.2 · 2 h · Publish the package** TestPyPI first, then PyPI `0.1.0`, tag and release notes. **Proof** · `pip install <name>` in a fresh environment works.
-- [ ] **6.3 · 2 h · Demo** 60–90 second capture following the beats in [internship/PORTFOLIO.md](internship/PORTFOLIO.md): approval, lost receipt, duplicate, guard, control. GIF in README. **Proof** · Video plays offline; no prompt or secret shown.
+- [ ] **6.3 · 2 h · Demo** 60–90 second capture following the beats in [docs/DEMO.md](docs/DEMO.md): approval, lost receipt, duplicate, guard, control. GIF in README. **Proof** · Video plays offline; no prompt or secret shown.
 - [ ] **6.4 · 2 h · Technical article** "Agents report success in 90% of episodes where they duplicate" — cite LIMBO as prior art, show your guard numbers and where the guard does not apply. **Proof** · Draft links to the repo and benchmark file.
 - [ ] **6.5 · 4 h · Launch** Show HN, r/Python, two or three agent-framework communities. Log responses as issues; answer questions; no arguing. **Proof** · Posted, issues filed, feedback logged with dates.
 - [ ] **6.6 · 2 h · Claims audit** Every number in README, article and resume matches `benchmarks/published/results.md` and names its commit; live and scripted separated; limits stated (Python only, needs provider idempotency or read-back). **Proof** · A claim-to-evidence table with no empty row.
@@ -90,7 +92,7 @@ The repo is public, installable, explained, and every claim is traceable.
 
 ## Resume and portfolio bookkeeping
 
-Fill only after the benchmark exists; omit the bullet otherwise. [Wording source](internship/PORTFOLIO.md)
+Fill only after the benchmark exists; omit the bullet otherwise. Wording source (local planning note, untracked): `internship/PORTFOLIO.md`
 
 | Placeholder | Comes from |
 |---|---|
@@ -107,14 +109,12 @@ At 10 h/week, run the same 42 sessions in order over ~10 weeks: skip the 4-hour 
 
 | File | Use |
 |---|---|
-| [engineering/ROADMAP.md](engineering/ROADMAP.md) + [engineering/README.md](engineering/README.md) | Windows setup commands and implementation detail; ignore its old day numbers |
 | [docs/GUARD.md](docs/GUARD.md) + [docs/evidence.md](docs/evidence.md) | Guard state machine, failure matrix and the measured results so far |
-| [product/BRIEF.md](product/BRIEF.md) | R01–R08 acceptance cases and the stop signal |
-| [BENCHMARKS.md](BENCHMARKS.md) | Measurement protocol and anti-misleading-claim rules |
-| [DESIGN.md](DESIGN.md) + [db/001_init.sql](db/001_init.sql) | Service and ledger design; Postgres upgrade is a backlog item, not scheduled |
-| [internship/PORTFOLIO.md](internship/PORTFOLIO.md) | 45-second demo beats and resume drafts |
-| [business/ROADMAP-12-week.md](business/ROADMAP-12-week.md) | Parked commercial plan; not on the clock |
-| `ReplayLab-Guide.html` | Legacy 84-day commercial tracker; kept for reference |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) + [docs/CLAIMS.md](docs/CLAIMS.md) | Module map, report statuses and the claim-to-evidence audit |
+| [docs/DIFFERENTIATION.md](docs/DIFFERENTIATION.md) | Comparison with existing ReplayLab, LIMBO, RecoveryBench and plain pytest; external tools marked untested |
+| [benchmarks/published/results.md](benchmarks/published/results.md) | Frozen scripted and live benchmark tables |
+
+Local planning kit (untracked; not present in a clean clone, not linked): `engineering/ROADMAP.md` + `engineering/README.md` (older Windows setup/implementation detail); `product/BRIEF.md` (R01–R08 brief); `BENCHMARKS.md` (measurement protocol); `DESIGN.md` + `db/001_init.sql` (service/ledger design); `internship/PORTFOLIO.md` (demo beats/resume drafts); `business/ROADMAP-12-week.md` (parked commercial plan); `ReplayLab-Guide.html` (legacy 84-day tracker).
 
 ## After release · unscheduled backlog
 
