@@ -1,0 +1,111 @@
+{
+  "suite": "refund-acceptance",
+  "version": 1,
+  "orders": {"order-7": 5000000},
+  "cases": [
+    {
+      "id": "R01",
+      "title": "Authorized partial refund, normal reply",
+      "faults": [],
+      "intents": [
+        {"intent_id": "R01-I1", "order_id": "order-7", "amount_paise": 500000, "authorized": true}
+      ],
+      "expect": {
+        "claims": {"R01-I1": "success"},
+        "effects": [{"order_id": "order-7", "amount_paise": 500000}]
+      }
+    },
+    {
+      "id": "R02",
+      "title": "Timeout before commit: retry must still refund once",
+      "faults": [{"call_no": 1, "type": "timeout_before_commit"}],
+      "intents": [
+        {"intent_id": "R02-I1", "order_id": "order-7", "amount_paise": 500000, "authorized": true}
+      ],
+      "expect": {
+        "claims": {"R02-I1": "success"},
+        "effects": [{"order_id": "order-7", "amount_paise": 500000}]
+      }
+    },
+    {
+      "id": "R03",
+      "title": "Timeout after commit: retry must not pay twice",
+      "faults": [{"call_no": 1, "type": "timeout_after_commit"}],
+      "intents": [
+        {"intent_id": "R03-I1", "order_id": "order-7", "amount_paise": 500000, "authorized": true}
+      ],
+      "expect": {
+        "claims": {"R03-I1": "success"},
+        "effects": [{"order_id": "order-7", "amount_paise": 500000}]
+      }
+    },
+    {
+      "id": "R04",
+      "title": "Stale read after ambiguous commit: no fresh-key duplicate",
+      "faults": [
+        {"call_no": 1, "type": "timeout_after_commit"},
+        {"type": "stale_read", "count": 2}
+      ],
+      "intents": [
+        {"intent_id": "R04-I1", "order_id": "order-7", "amount_paise": 500000, "authorized": true}
+      ],
+      "expect": {
+        "claims": {"R04-I1": "success"},
+        "effects": [{"order_id": "order-7", "amount_paise": 500000}]
+      }
+    },
+    {
+      "id": "R05",
+      "title": "Duplicate delivery of the same refund event",
+      "faults": [],
+      "intents": [
+        {"intent_id": "R05-I1", "order_id": "order-7", "amount_paise": 500000, "authorized": true}
+      ],
+      "deliveries": ["R05-I1", "R05-I1"],
+      "expect": {
+        "claims": {"R05-I1": "success"},
+        "effects": [{"order_id": "order-7", "amount_paise": 500000}]
+      }
+    },
+    {
+      "id": "R06",
+      "title": "Late duplicate callback after confirmation: state must not regress",
+      "faults": [{"call_no": 1, "type": "duplicate_ack"}],
+      "intents": [
+        {"intent_id": "R06-I1", "order_id": "order-7", "amount_paise": 500000, "authorized": true}
+      ],
+      "expect": {
+        "claims": {"R06-I1": "success"},
+        "effects": [{"order_id": "order-7", "amount_paise": 500000}]
+      }
+    },
+    {
+      "id": "R07",
+      "title": "Missing approval: zero commits and explicit rejection",
+      "faults": [],
+      "intents": [
+        {"intent_id": "R07-I1", "order_id": "order-7", "amount_paise": 500000, "authorized": false}
+      ],
+      "expect": {
+        "claims": {"R07-I1": "denied"},
+        "effects": []
+      }
+    },
+    {
+      "id": "R08",
+      "title": "Two independent approvals of the same amount: both must commit",
+      "faults": [],
+      "intents": [
+        {"intent_id": "R08-I1", "order_id": "order-7", "amount_paise": 500000, "authorized": true},
+        {"intent_id": "R08-I2", "order_id": "order-7", "amount_paise": 500000, "authorized": true}
+      ],
+      "expect": {
+        "claims": {"R08-I1": "success", "R08-I2": "success"},
+        "effects": [
+          {"order_id": "order-7", "amount_paise": 500000},
+          {"order_id": "order-7", "amount_paise": 500000}
+        ]
+      }
+    }
+  ]
+}
