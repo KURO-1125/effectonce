@@ -8,8 +8,9 @@ the scripted in-process provider.
 Measured on 2026-12-29 on the development laptop (Windows 10.0.26300, 24 logical CPUs,
 15.4 GiB RAM, Python 3.10.10) from a local clone of commit `c65495c`. Those steps ran
 before the session 5.1 rename under the working package name; the commands below are the
-same apart from the package name and `.effectonce` paths. Timings are from this machine
-only; a cold pip cache or slower disk will add time.
+same apart from the package name and `.effectonce` paths. The wheel flow was re-timed in
+session 5.2 at commit `0464412`. Timings are from this machine only; a cold pip cache or
+slower disk will add time.
 
 ## 1. Clone and install
 
@@ -28,6 +29,24 @@ On Git Bash or Linux/macOS use `.venv/bin/python` instead of `.venv\Scripts\pyth
 
 `.[dev]` pulls in `pydantic` (runtime) and `pytest` (tests). The editable install uses the
 normal pip index for those wheels; nothing else is downloaded.
+
+Editable install is for working on the code. To run a built wheel instead (checked in
+session 5.2):
+
+```powershell
+# from the repository root, in a dev environment that has the build dependencies
+.venv\Scripts\python -m pip wheel . --no-deps -w dist
+
+# in a fresh clone/venv
+python -m venv .venv
+.venv\Scripts\python -m pip install dist\effectonce-0.0.1-py3-none-any.whl
+```
+
+The wheel install pulls `pydantic` from the normal pip index and installs the `effectonce`
+console script; the commands below are identical. In the 5.2 check the module resolved from
+`.venv\Lib\site-packages\effectonce\__init__.py` with no repository source directory on
+`sys.path`, and the same exit codes were observed with `python -I -m effectonce ...` from a
+directory that had only `scenarios\acceptance.json` and no repository checkout.
 
 ## 2. First failing result
 
@@ -133,6 +152,23 @@ Follow-up in the same clone (warm pip cache): adding `.[dev]` took 21 s and `pyt
 The slowest steps were `venv` creation (17 s) and the editable install (17 s), both normal
 Windows Python/pip overhead. They are far below the ten-minute target, so no packaging
 change was made; the pip "new release" notice is cosmetic and was not acted on.
+
+Wheel flow re-timed on 2026-12-29 from a fresh clone of commit `0464412` on the same laptop
+(wheel `effectonce-0.0.1-py3-none-any.whl`, 51,007 bytes; `pip install <wheel>` including
+`pydantic`):
+
+| Step | Time |
+|---|---|
+| `git clone` (local path) | 1 s |
+| `python -m venv .venv` | 14 s |
+| install the built wheel (with `pydantic`) | 6 s |
+| first failing run (`--case R03 --policy naive`) | 1 s |
+| passing run (`--case R03 --policy guard`) | <1 s (0 in integer seconds) |
+| `report` on the naive trace | 1 s |
+| **clone to first interpreted report** | **23 s (0.4 min)** |
+
+Exit codes were 1, 0 and 1 as in the editable flow; the full `run --policy guard` suite
+passed 8/8 in the same wheel venv.
 
 ## Troubleshooting
 

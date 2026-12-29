@@ -32,14 +32,14 @@ and CLI are `effectonce`. On Git Bash or Linux/macOS use `.venv/bin/python`. Ste
 expected output, how to read the report, exit codes and troubleshooting are in
 [docs/TUTORIAL.md](docs/TUTORIAL.md).
 
-Measured on 2026-12-29 from a clean local clone of commit `c65495c` on the development
-laptop (Windows 10.0.26300, 24 logical CPUs, 15.4 GiB RAM, Python 3.10.10): clone 1 s,
-venv 17 s, editable install 17 s, each run 1 s, report 1 s — **38 s (0.6 min) from clone to
-first interpreted report**, against a ten-minute target. Those steps ran before the
-session 5.1 rename; only the package name and `.effectonce` paths changed. Test suite:
-124 tests, about 14 s. The wheel and the renamed flow are re-timed in session 5.2. The
-slowest steps (`venv` and install, 17 s each) are normal Windows Python/pip overhead and
-needed no change.
+Measured on 2026-12-29 on the development laptop (Windows 10.0.26300, 24 logical CPUs,
+15.4 GiB RAM, Python 3.10.10). Editable flow at commit `c65495c` (pre-rename): clone 1 s,
+venv 17 s, install `.[dev]` 17 s, each run 1 s, report 1 s — **38 s (0.6 min) from clone to
+first interpreted report**; 124 tests, about 14 s. Wheel flow at commit `0464412`
+(session 5.2): clone 1 s, venv 14 s, wheel install including `pydantic` 6 s, runs and
+report 3 s — **23 s (0.4 min)**, module loaded from `site-packages`, same exit codes. Both
+against a ten-minute target; the slowest steps (`venv` and install) are normal Windows
+Python/pip overhead and needed no change.
 
 ## What's here
 

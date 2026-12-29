@@ -345,3 +345,45 @@ exit 1
 - No legacy alias for `replaylab.trace.v1` is accepted; nothing was public, and all published traces were regenerated. A trace produced by a pre-5.1 local run would need the schema string updated or a fresh `run`.
 - The Week 4 `results.md` hash `1bb86c…` and manifest commit `d07e251` in the Week 3/4 entries above describe the pre-rename publications; the current published files are the `b1909fd` ones listed here.
 - No push: repository still has no remote. Name availability was not rechecked in this session; re-check before the first push.
+
+## 2026-12-29 · Session 5.2 · commit `0464412`
+
+Environment: same laptop and Python 3.10.10; network/index used only to install `pydantic` into a fresh venv. Code in the wheel is the `b1909fd` rename (working tree at `0464412`, docs-only changes after it).
+
+### Wheel build
+
+```
+.venv/Scripts/python -m pip wheel . --no-deps -w dist
+```
+
+- `dist/effectonce-0.0.1-py3-none-any.whl`, 51,007 bytes, SHA-256 `fa7c9178457cb353e11e7e8c7f43bd26a106c02e078c35b5b8f468f7bc7e9b0e`.
+- Contents: 16 modules under `effectonce/`, `effectonce-0.0.1.dist-info/{METADATA,entry_points.txt,licenses/LICENSE}`. Metadata: Name `effectonce`, Version `0.0.1`, License `MIT`, License-File `LICENSE`, Requires-Python `>=3.10`, `Requires-Dist: pydantic>=2.5`, extra `dev` → `pytest>=8`, classifiers including MIT and Python 3.10/3.11/3.12; console script `effectonce = effectonce.__main__:main`.
+
+### Fresh venv, not editable
+
+- Cloned the local repository to a scratch directory (`HEAD 0464412`), created `python -m venv .venv`, ran `pip install <wheel>`: `Successfully installed annotated-types-0.8.0 effectonce-0.0.1 pydantic-2.14.4 pydantic-core-2.50.5 typing-extensions-4.16.0 typing-inspection-0.4.5`, 6 s.
+- `effectonce.__file__` → `...\repo\.venv\lib\site-packages\effectonce\__init__.py`; no `/src` entry in `sys.path` (no editable finder).
+- Tutorial commands in that clone: R03 naive exit 1 (`FAILED CHECKS (effects_match)`, trace `.effectonce\runs\R03-naive-s7.json`), R03 guard exit 0 (`PASS (1/1 effects)`), report naive exit 1 (`FAILED CHECKS`), report guard exit 0 (`PASSED`), full `run --policy guard` 8/8 cases passed exit 0; `.venv\Scripts\effectonce.exe --help` prints `usage: effectonce ...`; trace schema is `effectonce.trace.v1`.
+- No-repo check: copied only `scenarios/acceptance.json` into an empty directory (no checkout, no source) and ran `python -I -m effectonce ...` with that venv: naive exit 1, guard exit 0, report exit 1; module still loaded from site-packages.
+
+### Timed wheel flow
+
+Fresh clone of `0464412` into a new directory on the same laptop:
+
+| Step | Time |
+|---|---|
+| clone | 1 s |
+| `python -m venv .venv` | 14 s |
+| `pip install dist\effectonce-0.0.1-py3-none-any.whl` (incl. pydantic) | 6 s |
+| naive run | 1 s |
+| guard run | <1 s (0 in integer seconds) |
+| report | 1 s |
+| **total clone → first report** | **23 s (0.4 min)** |
+
+Exit codes 1, 0, 1. Scratch directories were removed after the checks; the wheel remains in gitignored `dist/` locally.
+
+### Limits
+
+- The wheel does not bundle `scenarios/acceptance.json`; `run`/`matrix` find it from the current directory (`scenarios/acceptance.json`) or `--suite <path>`. The tutorial clones the repository, which supplies the suite. A future PyPI-only user would pass `--suite` or use the library API.
+- The clean wheel venv did not run the pytest suite (`pytest` is the `dev` extra, and the repository's pytest config sets `pythonpath = ["src"]`, which would test source instead of the wheel); the 124-test suite was run in the editable environment.
+- Install time assumes a warm pip cache and working index access for `pydantic`; a cold cache or slow network adds time.
