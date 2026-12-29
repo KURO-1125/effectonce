@@ -49,6 +49,7 @@ Python/pip overhead and needed no change.
 | Architecture, module map, failure taxonomy, report statuses | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
 | Five ADRs (intent vs key, effects separate from ledger, read-back, unresolved, SQLite) | [docs/adr/](docs/adr/) |
 | Guard design (one page) | [docs/GUARD.md](docs/GUARD.md) |
+| Offline provider-shaped HTTP stub, SDK adapter and secret redaction | [examples/provider_shape.py](examples/provider_shape.py) and [docs/PROVIDER_EXAMPLE.md](docs/PROVIDER_EXAMPLE.md) |
 | Session log and measured evidence | [docs/evidence.md](docs/evidence.md) |
 | Published results: 10,000-run scripted matrix, live batch, baseline | [benchmarks/published/results.md](benchmarks/published/results.md) and [benchmarks/published/README.md](benchmarks/published/README.md) |
 | Six-week roadmap (personal, then open source) | [ROADMAP.md](ROADMAP.md) |
@@ -63,7 +64,9 @@ Ollama adapter for `qwen3:4b` with a six-decision cap; offline trace replay with
 disabled; single-file HTML reports with honest non-pass states (`UNRESOLVED — NOT A PASS`,
 `INCOMPLETE — NOT A PASS`, `REPLAY DIVERGENCE — NOT A PASS`); and the CLI
 `python -m effectonce` with `run`, `replay`, `report`, `matrix`, `overhead`, `baseline`
-and `live-batch`. 124 tests pass.
+and `live-batch`; and an offline provider-shaped HTTP example showing an idempotency
+header, replay, JSON error bodies and redacted logs (`examples/provider_shape.py`). 135
+tests pass.
 
 **Measured results (2026-12-29)**
 
@@ -82,9 +85,9 @@ and `live-batch`. 124 tests pass.
   [benchmarks/published/README.md](benchmarks/published/README.md).
 
 **Not yet** • Nothing public: no remote, no push; no PyPI release. The package and CLI were
-renamed to EffectOnce in Week 5.1; the wheel, provider-shaped example and external tester
-come next (5.2–5.5), and the public push is Week 6. No customer, payment or production
-readiness is claimed.
+renamed to EffectOnce in Week 5.1, and the wheel and provider-shaped example are done
+(5.2–5.3). Adversarial cases and an external tester come next (5.4–5.5); the public push is
+Week 6. No customer, payment or production readiness is claimed.
 
 **Trade-offs** • Runs on the existing 8 GB GPU with one local Qwen3 4B request at a time.
 Scripted tests cover scale and live runs cover agent behavior. No cloud account, paid GPU
@@ -108,7 +111,9 @@ The original planning kit lives beside the repository as untracked local notes a
 shipped or linked from a clean clone: product brief (`product/BRIEF.md`), research
 (`market-research/RESEARCH.md`), parked commercial playbook (`business/`), old engineering
 track (`engineering/`), portfolio notes (`internship/`), `BENCHMARKS.md`, `DESIGN.md`,
-`ReplayLab-Guide.html`, `examples/day01.py`, `compose.yaml`, `cloud/` and `db/`. Keep the
+`ReplayLab-Guide.html`, `examples/day01.py`, `compose.yaml`, `cloud/` and `db/`. The
+tracked file `examples/provider_shape.py` in that folder is part of the repository example;
+the rest of `examples/` is local kit material. Keep the
 two databases separate: the local lab stores raw synthetic traces; the proposed shared
 service receives only explicitly approved counts. Never expose the development Compose
 database or default password, and keep pilot records private outside the public code tree.

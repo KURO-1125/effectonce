@@ -124,7 +124,16 @@ and `INCOMPLETE — NOT A PASS` are used whenever the evidence is not a confirme
 # regenerate the 10,000-execution scripted matrix and benchmarks/published/results.md (about 0.3 s)
 .venv\Scripts\python benchmarks\run.py --commit <hash>
 .venv\Scripts\python benchmarks\summarize.py
+
+# offline provider-shaped HTTP example (no API key or external network)
+.venv\Scripts\python examples\provider_shape.py
 ```
+
+The provider example starts a local payment-API-shaped stub on `127.0.0.1`, sends one
+refund whose response is lost after commit, and shows `Guard` recovering by read-back with
+one committed effect. It prints redacted request log lines and `redaction check: passed`.
+See [docs/PROVIDER_EXAMPLE.md](PROVIDER_EXAMPLE.md) for the wire contract, SDK adapter
+steps and secret hygiene.
 
 `run` and `report` exit codes: `0` passed, `1` failed check (or non-pass report),
 `2` infrastructure error (missing suite, bad arguments, unreadable file).
