@@ -435,3 +435,47 @@ redaction check: passed
 - `Guard.refund` calls `provider.lookup` without catching transport exceptions; the docs state this and require a real adapter to handle/retry lookup or catch around `Guard.refund` without converting lookup failures into `None`.
 - Redaction is pattern-based defense in depth, not a guarantee for arbitrary secret formats; the primary rule is not to log or trace secrets, headers, bodies or PANs.
 - The wheel from session 5.2 was not rebuilt because no package source changed; 5.7 will rebuild/check from a clean clone. No push was made; repository still has no remote.
+
+## 2026-12-29 · Session 5.4 · commit `af24850`
+
+Environment: same laptop and editable `.venv` (Python 3.10.10). Nothing was downloaded or installed in this session; no external network was used.
+
+### What was added
+
+- `src/effectonce/guard.py`: named reason constants (`REASON_INTENT_NOT_AUTHORIZED = "intent_not_authorized"`, `REASON_ATTEMPT_BUDGET_EXHAUSTED = "attempt_budget_exhausted"`, `REASON_IDEMPOTENCY_CONFLICT = "idempotency_conflict"`, `REASON_REFUND_REJECTED = "refund_rejected"`, `REASON_RECEIPT_TARGET_MISMATCH = "receipt_target_mismatch"`) and `receipt_matches(receipt, key, order_id, amount_paise)`.
+- Guard hardening: read-back, direct-provider and callback receipts must have a non-empty `effect_id` and match the stored intent's key, target order and amount. A direct or read-back mismatch ends `unresolved` with reason `receipt_target_mismatch` (direct attempt outcome `receipt_mismatch`, event `receipt_target_mismatch`); a mismatched callback returns `"mismatch"` and logs `receipt_target_mismatch` without changing state. `IdempotencyConflict` and `RefundRejected` now produce distinct `failed` reasons (`idempotency_conflict: ...`, `refund_rejected: ...`), attempt outcomes (`conflict`, `rejected`) and events. `Guard(..., max_calls=0)` raises `ValueError`.
+- `src/effectonce/ledger.py`: new `ReceiptTargetMismatch(LedgerInvariantError)`; `_insert_effect` validates the receipt against the stored intent before the existing-effect/unique checks, so `record_effect`, `complete_resolved` and `reconcile` cannot write a mismatched or empty-effect receipt.
+- `tests/test_adversarial.py`: 14 tests covering the five roadmap cases (13 test functions, one parametrized over `rate_limited` and `timeout_before_commit`).
+- `docs/ADVERSARIAL.md`: case → named error path → test table, what the guard checks, and honest limits. `docs/GUARD.md` and `docs/ARCHITECTURE.md` updated with rule 8, new failure-matrix rows and `ReceiptTargetMismatch`; `README.md` updated; `ROADMAP.md` 5.4 marked `[x]`.
+
+### Roadmap case → named path → test
+
+| Case | Named error path | Tests |
+|---|---|---|
+| Same key with changed args | `IdempotencyConflict` → `failed`, reason `idempotency_conflict: ...`, attempt `conflict`, event `idempotency_conflict`; mutated intent → `LedgerConflict` before provider call | `test_same_key_changed_args_is_idempotency_conflict`, `test_same_intent_id_changed_args_is_ledger_conflict`, `test_forged_authorization_flip_is_ledger_conflict` |
+| Wrong target | `RefundRejected` → `failed`, reason `refund_rejected: ...`, attempt `rejected`, event `refund_rejected`; mismatched receipt → `unresolved` `receipt_target_mismatch` / callback `"mismatch"` / ledger `ReceiptTargetMismatch` | `test_wrong_target_unknown_order_is_refund_rejected`, `test_wrong_target_receipt_from_provider_is_receipt_target_mismatch`, `test_wrong_target_read_back_is_receipt_target_mismatch_not_resolved`, `test_forged_wrong_target_callback_and_ledger_reject_mismatch` |
+| Lost receipt | Timeout → read-back → `reconciled_by_read_back`; stale lookup until cap → `unresolved` `attempt_budget_exhausted`, late matching callback → `reconciled_by_callback` | `test_lost_receipt_recovers_by_read_back_named_event`, `test_lost_receipt_without_read_back_is_unresolved_until_callback` |
+| Over-budget retries | Same key on every attempt; at `max_calls` stop as `unresolved` `attempt_budget_exhausted`, no further calls on repeat; `max_calls < 1` raises `ValueError` | `test_over_budget_retries_stop_at_max_calls`, `test_guard_rejects_non_positive_max_calls` |
+| Forged intent | Unauthorized → `denied` `intent_not_authorized`, zero calls/attempts; auth flip on existing id → `LedgerConflict`; forged callback for denied intent → `"anomaly"` / `unexpected_receipt`; unknown key → `"ignored"` / `unknown_receipt_ignored` | `test_forged_unauthorized_intent_is_denied_with_zero_calls`, `test_forged_authorization_flip_is_ledger_conflict`, `test_forged_receipt_callback_cannot_resolve_denied_intent` |
+
+### Tests and regression checks
+
+```
+.venv/Scripts/python -m pytest
+149 passed in 13.53s
+```
+
+- 135 prior tests + 14 new adversarial tests, all passing. No existing test changed.
+- Published live traces still replay offline under the hardened guard:
+  `.venv/Scripts/python -m effectonce replay benchmarks/published/live-batch/traces` →
+  `120/120 traces replayed identically; verdict matches 120/120.`
+
+### Limits
+
+- `Intent.authorized` is a trusted boolean: EffectOnce does not authenticate the approver or sign intents. Anything that can construct an authorized `Intent` can request a refund; real approval checks belong before the guard.
+- Receipt validation checks key, target order, amount and non-empty `effect_id`; it cannot prove the provider actually moved money or that a receipt is authentic. A wrong-target commit with a mismatched receipt is left `unresolved`, not reversed.
+- Same-key changed-args detection relies on the provider enforcing key + payload binding; a provider that silently overwrites a key defeats it.
+- Callbacks are unauthenticated in `on_receipt`; webhook signature verification belongs in the caller.
+- The SQLite ledger is local and not tamper-proof against filesystem write access; UNIQUE/CHECK constraints protect against code paths, not local edit.
+- Tests use in-process doubles and an in-memory ledger; no real payment SDK, webhook endpoint or network race was exercised.
+- The wheel from session 5.2 predates this package-source change and was not rebuilt here; 5.7 rebuilds and checks from a clean clone. No push was made; the repository still has no remote.
