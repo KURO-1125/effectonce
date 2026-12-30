@@ -11,6 +11,15 @@ PyPI. Roadmap 5.5 (observed external testers), 6.1 (stranger under-a-minute issu
 6.2 (publish), 6.3 (recorded demo), 6.5 (launch) and 6.7 (retrospective with real-user
 feedback) remain open; 5.6 is recorded in [ROADMAP.md](ROADMAP.md).
 
+### Pre-publication fixes (2026-12-30)
+
+- Reserve retries atomically across workers sharing a ledger and preserve confirmed
+  receipts when a late timeout arrives.
+- Reject mismatched case labels, unknown or missing policies and unreadable trace JSON
+  with a trace format error.
+- Include the default synthetic suite in the wheel. CI checks both distributions
+  and runs the installed CLI in an empty directory.
+
 ## [0.1.0] - 2026-12-29 · release candidate `v0.1.0-rc`
 
 ### Added

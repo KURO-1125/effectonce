@@ -58,8 +58,8 @@ The failure paths are named and tested: same-key changed args become
 `idempotency_conflict`, a rejected target becomes `refund_rejected`, a mismatched receipt
 becomes `receipt_target_mismatch` or ledger `ReceiptTargetMismatch`, an exhausted budget
 becomes `attempt_budget_exhausted`, and an unauthorized intent is `denied` with zero
-provider calls ([adversarial cases and limits](https://github.com/KURO-1125/effectonce/blob/main/docs/ADVERSARIAL.md)). The test suite currently
-has 149 passing tests.
+provider calls ([adversarial cases and limits](https://github.com/KURO-1125/effectonce/blob/main/docs/ADVERSARIAL.md)).
+At commit `4fc7e8f`, [156 tests passed locally](https://github.com/KURO-1125/effectonce/blob/main/docs/evidence.md).
 
 ## What was measured
 
@@ -111,7 +111,7 @@ The honest limit here is that `same_key` also scored 40/40. With this prompt the
 retried with `write`, so a stable key alone was enough for these cases; `guard` adds
 read-back, authorization, callback reconciliation and an attempt budget, which this
 model/prompt pair did not separate from `same_key`. Those extra paths are exercised by the
-scripted acceptance suite and the 149 tests, not by this live batch. Five seeds at
+scripted acceptance suite and targeted tests. Five seeds at
 temperature 0.7 are not independent samples of a population.
 
 ## Where the guard does not apply

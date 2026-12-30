@@ -781,3 +781,44 @@ or launch post was performed.
   completed `success` 6/6.
 - A docs-only commit records these results after the build; it does not change package
   inputs, benchmarks or the `v0.1.0-rc` tag.
+
+## 2026-12-30 · Pre-publication hardening at `4fc7e8f`
+
+Windows, Python 3.10.10. The development environment was recreated after a directory
+rename left an editable install pointing at the old source tree. The following results
+refer to the implementation commit, before changes to the release instructions.
+
+- `python -m pytest` → **156 passed in 14.26s**. Added checks for a confirmed receipt
+  followed by a timeout, concurrent one-call reservations, stale state changes, trace
+  identity, missing and invalid policies, truncated JSON and scenario precedence.
+- `python -m pytest examples/plain_pytest_fixture.py` → **2 passed**.
+  `python -m effectonce run --policy guard --out .effectonce/release-check/guard` →
+  **8/8**. `python examples/provider_shape.py` → redaction check passed.
+  `python -m pip check` → no broken requirements.
+- `python -m effectonce matrix` → naive 4/8, same_key 7/8, guard 8/8.
+  `python -m effectonce replay benchmarks/published/live-batch/traces` →
+  **120/120 identical, 120/120 verdict matches**. This used the recorded model decisions
+  from the original batch. No new model inference or customer data was involved.
+- `python benchmarks/run.py --out .effectonce/release-check/scripted` → 10,000/10,000
+  executions, zero infrastructure errors. Duplicate counts were 1,000/5,000 naive and
+  0/5,000 same_key with zero omissions. The regenerated rows matched the published
+  SHA-256 `dc200bbe5f8fdac5ce747a828bdef9332c20bc2b2c0bea865e3df75419fb9dea`.
+- In a clean local clone, `python -m build` and `python -m twine check --strict dist/*`
+  passed. The wheel included `effectonce/scenarios/acceptance.json`. These are
+  **verification builds only**. Rebuild and record new hashes for the release commit.
+
+| File at 4fc7e8f | Bytes | SHA-256 |
+|---|---:|---|
+| `effectonce-0.1.0-py3-none-any.whl` | 58,240 | `bea920a32825ef63bed87fe6f4907d48353d0693ac756ff75f2130eaeaa60e1b` |
+| `effectonce-0.1.0.tar.gz` | 108,290 | `a198304c87e241b071b5f90a71b2065ec7252bbb1c7af57feadc242b873a81c9` |
+
+- In separate fresh venvs, installed the wheel with `python -m pip install dist/effectonce-0.1.0-py3-none-any.whl`
+  and the unpacked sdist with `python -m pip install ".[dev]"`. Both passed
+  `python -I tests/smoke_install.py` from site-packages. Empty-directory CLI results
+  were help 0, R03 guard run/report 0/0, R03 naive run/report 1/1 with the expected
+  duplicate, R08 guard 0 with 2/2 effects. No suite was copied.
+- Unpacked sdist verification also passed `python -m pytest` (156 in 14.72s), plain
+  fixture (2), guard (8/8) and the provider redaction check.
+- No upload, final tag, demo recording, tester observation or public launch is claimed.
+  The RC tag remains on `fca7e46`. Hosted CI for the final release SHA must be verified
+  before publishing.

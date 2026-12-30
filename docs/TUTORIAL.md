@@ -40,11 +40,10 @@ python -m venv .venv
 .venv\Scripts\python -m pip install dist\effectonce-0.1.0-py3-none-any.whl
 ```
 
-The wheel install pulls `pydantic` from the normal pip index and installs the `effectonce`
-console script; the commands below are identical. In the 5.2 check the module resolved from
-`.venv\Lib\site-packages\effectonce\__init__.py` with no repository source directory on
-`sys.path`, and the same exit codes were observed with `python -I -m effectonce ...` from a
-directory that had only `scenarios\acceptance.json` and no repository checkout.
+The wheel installs `pydantic`, the `effectonce` command and the eight synthetic cases.
+You can run the commands below in an empty directory using the installed interpreter.
+The CLI checks `--suite PATH` first, then `scenarios/acceptance.json` in the working
+directory, then the bundled cases. Outputs go under the current directory.
 
 ## 2. First failing result
 

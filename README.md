@@ -10,6 +10,11 @@ or model.
 
 ## Quick start (clean clone, about 1 minute)
 
+Already installed the wheel? The eight synthetic cases are included. Run
+`effectonce run --case R03 --policy guard --seed 7` from any empty directory.
+Use `--suite PATH` for a custom suite. An existing `scenarios/acceptance.json`
+in your working directory takes precedence over the bundled cases.
+
 ```powershell
 git clone https://github.com/KURO-1125/effectonce.git effectonce
 cd effectonce
@@ -74,7 +79,8 @@ disabled; single-file HTML reports with honest non-pass states (`UNRESOLVED — 
 and `live-batch`; an offline provider-shaped HTTP example showing an idempotency
 header, replay, JSON error bodies and redacted logs (`examples/provider_shape.py`); and
 adversarial hardening with named error paths for same-key changed args, wrong-target
-receipts, lost receipts, over-budget retries and forged intents. 149 tests pass.
+receipts, lost receipts, over-budget retries and forged intents. [156 tests passed locally](https://github.com/KURO-1125/effectonce/blob/main/docs/evidence.md)
+at `4fc7e8f`, including races between callbacks, timeouts and concurrent retries.
 
 **Measured results (2026-12-29)**
 
@@ -92,18 +98,14 @@ receipts, lost receipts, over-budget retries and forged intents. 149 tests pass.
   matches. See [docs/evidence.md](https://github.com/KURO-1125/effectonce/blob/main/docs/evidence.md) and
   [benchmarks/published/README.md](https://github.com/KURO-1125/effectonce/blob/main/benchmarks/published/README.md).
 
-**Not yet** • The release candidate is tagged `v0.1.0-rc` (package version `0.1.0`) and
-the repository is public at <https://github.com/KURO-1125/effectonce> since 2026-12-30
-(description, topics, issue/PR templates and contributing/security docs set). The GitHub
-Actions matrix passed 6/6 jobs on commit `8cac574` (run
-[52714995027](https://github.com/KURO-1125/effectonce/actions/runs/52714995027)); that is a
-post-RC SQLite startup-lock fix after a fresh-database race surfaced on the first run, and
-the `v0.1.0-rc` tag remains on `fca7e46`. Local prep is in place: clean-clone distributions
-build at `e85ee60` and pass `twine check`, fresh wheel/sdist smoke checks pass (see
-[docs/PUBLISHING.md](https://github.com/KURO-1125/effectonce/blob/main/docs/PUBLISHING.md)),
-and tester invitation/template, verified demo beats and launch drafts are ready. Still
-missing: a TestPyPI/PyPI release, a recorded demo video or GIF, launch posts and real-user
-feedback (6.2, 6.3, 6.5, 6.7). Observed external tester sessions are pending (5.5; protocol
+**Release status** • The repository is public. The `v0.1.0-rc` tag remains on `fca7e46`.
+[CI](https://github.com/KURO-1125/effectonce/actions/workflows/ci.yml) builds both
+distributions and tests the installed wheel before the editable install.
+[Publishing instructions](https://github.com/KURO-1125/effectonce/blob/main/docs/PUBLISHING.md)
+cover the clean build and index checks.
+
+**Not yet** • TestPyPI/PyPI release, recorded demo and GIF, published article, launch
+posts and real-user feedback are pending. Observed external tester sessions are pending (5.5; protocol
 in [docs/TESTERS.md](https://github.com/KURO-1125/effectonce/blob/main/docs/TESTERS.md), 0
 recorded), and a stranger opening a useful issue in under a minute (the 6.1 proof) has not
 been tested. No customer, payment or production readiness is claimed.
@@ -124,18 +126,5 @@ and electricity.
 | 5.7 | Does one external developer get a correct result unaided? |
 | 6.7 | Is the repo public, installable and every claim backed by `benchmarks/published/`? |
 
-## Local working notes (not part of the package)
-
-The original planning kit lives beside the repository as untracked local notes and is not
-shipped or linked from a clean clone: product brief (`product/BRIEF.md`), research
-(`market-research/RESEARCH.md`), parked commercial playbook (`business/`), old engineering
-track (`engineering/`), portfolio notes (`internship/`), `BENCHMARKS.md`, `DESIGN.md`,
-`ReplayLab-Guide.html`, `examples/day01.py`, `compose.yaml`, `cloud/` and `db/`. The
-tracked file `examples/provider_shape.py` in that folder is part of the repository example;
-the rest of `examples/` is local kit material. Keep the
-two databases separate: the local lab stores raw synthetic traces; the proposed shared
-service receives only explicitly approved counts. Never expose the development Compose
-database or default password, and keep pilot records private outside the public code tree.
-
-The six-week roadmap sets the current priorities. The original engineering tasks remain as
-implementation detail; their day numbers describe an older track.
+Use synthetic inputs only. Keep private pilot records, customer data and credentials
+outside the repository. See the [security policy](https://github.com/KURO-1125/effectonce/blob/main/SECURITY.md).
