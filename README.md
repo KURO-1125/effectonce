@@ -8,12 +8,23 @@ duplicate deliveries, partial batches), and grades committed effects and claimed
 from saved traces. Scripted runs, offline replay and HTML reports need no network, server
 or model.
 
-## Quick start (clean clone, about 1 minute)
+## Install from PyPI
 
-Already installed the wheel? The eight synthetic cases are included. Run
-`effectonce run --case R03 --policy guard --seed 7` from any empty directory.
-Use `--suite PATH` for a custom suite. An existing `scenarios/acceptance.json`
-in your working directory takes precedence over the bundled cases.
+[EffectOnce 0.1.0](https://pypi.org/project/effectonce/0.1.0/) requires Python 3.10 or newer.
+Try it in a virtual environment from an empty directory.
+
+```sh
+python -m pip install effectonce==0.1.0
+python -m effectonce run --case R03 --policy naive --seed 7
+python -m effectonce run --case R03 --policy guard --seed 7
+```
+
+The naive retry intentionally fails with exit code 1. It pays the synthetic refund twice.
+The guard reads back the receipt and passes with one refund. The wheel includes all eight
+cases. Use `--suite PATH` to override them. A local `scenarios/acceptance.json` also
+takes precedence over the bundled cases.
+
+## Quick start (clean clone, about 1 minute)
 
 ```powershell
 git clone https://github.com/KURO-1125/effectonce.git effectonce
@@ -98,14 +109,15 @@ at `4fc7e8f`, including races between callbacks, timeouts and concurrent retries
   matches. See [docs/evidence.md](https://github.com/KURO-1125/effectonce/blob/main/docs/evidence.md) and
   [benchmarks/published/README.md](https://github.com/KURO-1125/effectonce/blob/main/benchmarks/published/README.md).
 
-**Release status** • The repository is public. The `v0.1.0-rc` tag remains on `fca7e46`.
-[CI](https://github.com/KURO-1125/effectonce/actions/workflows/ci.yml) builds both
-distributions and tests the installed wheel before the editable install.
-[Publishing instructions](https://github.com/KURO-1125/effectonce/blob/main/docs/PUBLISHING.md)
-cover the clean build and index checks.
+**Release status** • [v0.1.0](https://github.com/KURO-1125/effectonce/releases/tag/v0.1.0)
+was published on 2026-12-30 from `8d948f4`. Both distributions were verified on
+[TestPyPI](https://test.pypi.org/project/effectonce/0.1.0/) and
+[PyPI](https://pypi.org/project/effectonce/0.1.0/).
+See the [release checks and file hashes](https://github.com/KURO-1125/effectonce/blob/main/docs/evidence.md)
+and [CI results](https://github.com/KURO-1125/effectonce/actions/runs/52728279898).
 
-**Not yet** • TestPyPI/PyPI release, recorded demo and GIF, published article, launch
-posts and real-user feedback are pending. Observed external tester sessions are pending (5.5; protocol
+**Not yet** • The demo and GIF, article publication, launch posts and real-user feedback
+are pending. Observed external tester sessions are pending (5.5; protocol
 in [docs/TESTERS.md](https://github.com/KURO-1125/effectonce/blob/main/docs/TESTERS.md), 0
 recorded), and a stranger opening a useful issue in under a minute (the 6.1 proof) has not
 been tested. No customer, payment or production readiness is claimed.

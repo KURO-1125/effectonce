@@ -1,4 +1,16 @@
-# Release candidate checklist (roadmap 5.7)
+# Release verification
+
+## Public release 0.1.0 · 2026-12-30 (roadmap 6.2)
+
+- [x] Built wheel and source archive from a clean clone of `8d948f4`.
+- [x] [Release CI](https://github.com/KURO-1125/effectonce/actions/runs/52728279898) passed all six jobs.
+- [x] Verified both [TestPyPI](https://test.pypi.org/project/effectonce/0.1.0/) and
+      [PyPI](https://pypi.org/project/effectonce/0.1.0/) downloads against the build
+      hashes. Fresh wheels and source installs passed [the recorded checks](evidence.md).
+- [x] Published the [annotated tag and release](https://github.com/KURO-1125/effectonce/releases/tag/v0.1.0)
+      on the build commit. The release candidate remains on `fca7e46`.
+
+## Historical release candidate checklist (roadmap 5.7)
 
 Candidate: package version `0.1.0`, local annotated tag `v0.1.0-rc`, date 2026-12-29.
 At verification time the repository had **no remote** and nothing had been pushed; it was

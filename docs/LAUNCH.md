@@ -7,15 +7,14 @@ checked.
 
 ## Preconditions
 
-- [ ] 6.2 published: `pip install effectonce==0.1.0` verified in a fresh environment,
+- [x] 6.2 published: `pip install effectonce==0.1.0` verified in a fresh environment,
       TestPyPI and PyPI uploads recorded in [evidence.md](evidence.md), and the final
       `v0.1.0` tag plus GitHub release notes exist.
 - [ ] 6.3 demo recorded: 60–90 s video available at a stable URL and a GIF added to
       `README.md`; record the date, commit and file in [evidence.md](evidence.md).
 - [ ] Article live: publish [ARTICLE.md](ARTICLE.md) (or your platform's copy), record its
       URL in `docs/ARTICLE.md`, `README.md` and [evidence.md](evidence.md).
-- [ ] Quickstart works from the public clone at the release commit; CI matrix is green on
-      that commit (see the latest Actions run).
+- [x] Quickstart verified from the public tag at `8d948f4`. The [release CI matrix](https://github.com/KURO-1125/effectonce/actions/runs/52728279898) passed all six jobs.
 - [ ] Re-read [CLAIMS.md](CLAIMS.md): use only audited numbers, keep scripted and live
       results separate, and keep external tools marked untested.
 - [ ] Read each community's self-promotion rules and follow them; disclose that you are

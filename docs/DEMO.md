@@ -1,9 +1,8 @@
 # Demo beat sheet (roadmap 6.3)
 
-**Status:** not recorded. No demo video or GIF exists yet. Beat commands and outputs were
-re-verified on 2026-12-30 at main `f4021aa` (package code unchanged by the later
-packaging/docs commits). Record it only after the public repo URL works, and do not paste
-terminal prompts containing secrets or private paths you do not want published.
+**Status:** not recorded. No demo video or GIF exists yet. The demo commands passed in a fresh clone of
+[`v0.1.0`](https://github.com/KURO-1125/effectonce/releases/tag/v0.1.0) at `8d948f4`
+on 2026-12-30. Keep personal paths, secrets and unrelated terminal history out of the capture.
 
 Target length: 60–90 seconds. Use a clean terminal with small readable font and a browser
 window open to the generated single-file report. Use only synthetic data.

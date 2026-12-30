@@ -1,8 +1,12 @@
 # Publishing EffectOnce 0.1.0 (roadmap 6.2)
 
-**Status** — Local checks only. TestPyPI, PyPI and the final tag are pending.
-Keep the release commit, build files and upload evidence together. A new build
-can have different hashes even when the version stays the same.
+**Published 2026-12-30** · [TestPyPI](https://test.pypi.org/project/effectonce/0.1.0/),
+[PyPI](https://pypi.org/project/effectonce/0.1.0/) and
+[GitHub release v0.1.0](https://github.com/KURO-1125/effectonce/releases/tag/v0.1.0)
+use commit `8d948f4`. See [evidence.md](evidence.md) for the matching hashes and
+fresh installation results. The commands below document the first release.
+For subsequent releases, use a new version, tag and filenames, and project-scoped
+credentials. Do not upload 0.1.0 again.
 
 ## 1. Prepare the accounts and commit
 

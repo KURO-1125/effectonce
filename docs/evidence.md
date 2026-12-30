@@ -822,3 +822,106 @@ refer to the implementation commit, before changes to the release instructions.
 - No upload, final tag, demo recording, tester observation or public launch is claimed.
   The RC tag remains on `fca7e46`. Hosted CI for the final release SHA must be verified
   before publishing.
+
+## 2026-12-30 · 6.2 published and verified · EffectOnce 0.1.0
+
+The [GitHub release](https://github.com/KURO-1125/effectonce/releases/tag/v0.1.0)
+uses the annotated tag `v0.1.0` at [8d948f4](https://github.com/KURO-1125/effectonce/commit/8d948f45529594b3b6ccf35d0e90a58c7455095a).
+The [six CI jobs](https://github.com/KURO-1125/effectonce/actions/runs/52728279898)
+passed on Windows and Ubuntu with Python 3.10, 3.11 and 3.12. The original
+`v0.1.0-rc` tag remains on `fca7e46`.
+
+### Build and uploads
+
+A clean public clone at the release SHA was built with `python -m build`.
+Both files passed `python -m twine check --strict dist\*`. The maintainer uploaded
+the same two files to TestPyPI and then PyPI. Commands below use relative paths
+to the build environment and verified files. No credentials are included.
+
+```powershell
+Get-FileHash dist\* -Algorithm SHA256
+.venv\Scripts\python -m twine upload --repository testpypi --username __token__ dist\effectonce-0.1.0-py3-none-any.whl dist\effectonce-0.1.0.tar.gz
+.venv\Scripts\python -m twine upload --repository pypi --username __token__ dist\effectonce-0.1.0-py3-none-any.whl dist\effectonce-0.1.0.tar.gz
+```
+
+Downloaded both distributions from the [TestPyPI JSON API](https://test.pypi.org/pypi/effectonce/0.1.0/json)
+and the [PyPI JSON API](https://pypi.org/pypi/effectonce/0.1.0/json).
+All four downloads matched the local build record, the files in `dist` and the
+digests from the respective index. All four passed strict Twine validation.
+
+| File | TestPyPI UTC | PyPI UTC | Bytes | SHA-256 |
+|---|---|---|---:|---|
+| `effectonce-0.1.0-py3-none-any.whl` | 10:30:14 | 10:35:31 | 57,770 | `f7393de96ec11cda752ce376fa1f8fb9bc7748ed411ecdf67ab211f954e81349` |
+| `effectonce-0.1.0.tar.gz` | 10:30:16 | 10:35:35 | 107,420 | `54a20f559f5f08075d1445165da881a1520337cce99a7dac436f6a78b3e0e227` |
+
+Both project pages listed 0.1.0, Python >=3.10, MIT and pydantic>=2.5.
+Their descriptions matched the release README after normalizing whitespace.
+The distribution metadata captures the pre-publication README. The current
+branch records the completed release.
+
+### Fresh installation checks
+
+Windows, Python 3.10. Each index had its own empty verification directory
+containing the two verified downloads. `$root` refers to the release checkout.
+The smoke script uses an empty temporary directory without a copied scenario file.
+
+**TestPyPI wheel**
+
+```powershell
+python -m venv wheel
+$py=(Resolve-Path wheel\Scripts\python.exe).Path
+& $py -m pip --isolated --disable-pip-version-check install --quiet --index-url https://pypi.org/simple/ "pydantic>=2.5"
+& $py -m pip --isolated --disable-pip-version-check install --no-cache-dir --index-url https://test.pypi.org/simple/ --no-deps --only-binary=:all: --report wheel-install.json effectonce==0.1.0
+```
+
+**Production PyPI wheel**
+
+```powershell
+python -m venv wheel
+$py=(Resolve-Path wheel\Scripts\python.exe).Path
+& $py -m pip --isolated --disable-pip-version-check install --no-cache-dir --index-url https://pypi.org/simple/ --report wheel-install.json effectonce==0.1.0
+```
+
+**Checks repeated for each wheel and its corresponding source archive**
+
+```powershell
+& $py -m pip check
+& $py -I "$root\tests\smoke_install.py"
+& $py -I -m effectonce run --policy guard
+& $py -I -m effectonce replay "$root\benchmarks\published\live-batch\traces"
+tar -xzf effectonce-0.1.0.tar.gz
+python -m venv sdist
+$py=(Resolve-Path sdist\Scripts\python.exe).Path
+& $py -m pip --isolated --disable-pip-version-check install --no-cache-dir --index-url https://pypi.org/simple/ --quiet .\effectonce-0.1.0.tar.gz "pytest>=8"
+& $py -m pip check
+& $py -I "$root\tests\smoke_install.py"
+Set-Location effectonce-0.1.0
+& $py -m pytest -o pythonpath= --tb=short
+& $py -m pytest -o pythonpath= examples/plain_pytest_fixture.py
+& $py -I examples/provider_shape.py
+```
+
+- Both pip installation reports confirmed the expected wheel URL and hash.
+  All four environments loaded 0.1.0 from site-packages and passed `pip check`.
+- All four smoke runs passed. Help exited 0. R03 naive showed two effects and
+  `FAILED CHECKS` (run/report 1/1). R03 guard showed one effect and a reused
+  receipt (run/report 0/0). R08 guard passed with two effects (exit 0).
+- Both wheels passed 8/8 guard cases. Both reproduced 120/120 recorded traces
+  with 120/120 verdict matches offline.
+- TestPyPI source install → 156 passed in 14.64s. PyPI source install → 156
+  passed in 14.53s. Both passed the two plain pytest examples and provider
+  redaction check.
+
+### Public tag and release
+
+```powershell
+git tag -a v0.1.0 8d948f45529594b3b6ccf35d0e90a58c7455095a -m "EffectOnce v0.1.0"
+git push origin refs/tags/v0.1.0:refs/tags/v0.1.0
+```
+
+The published release was confirmed through GitHub's public API at 10:39 UTC
+as a full release. A fresh `git clone --branch v0.1.0 --depth 1` resolved to
+the build commit. An editable install from that clone reproduced the
+[demo commands](DEMO.md), including the expected R03 failure and pass, R08
+control and 120/120 offline replay. This was a rehearsal. The recording,
+external tester sessions and timed stranger issue remain pending.

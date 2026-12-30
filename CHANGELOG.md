@@ -1,18 +1,15 @@
 # Changelog
 
-All notable changes to EffectOnce are recorded here. The package version is `0.1.0`; the
-local release-candidate tag is `v0.1.0-rc` (2026-12-29).
+## [0.1.0](https://github.com/KURO-1125/effectonce/releases/tag/v0.1.0) · 2026-12-30
 
-**Release status (2026-12-30):** the repository is public at
-<https://github.com/KURO-1125/effectonce>; the local release-candidate tag `v0.1.0-rc` points
-to `fca7e46`, and `main` adds one post-RC SQLite startup fix (`8cac574`) plus packaging and
-documentation prep (`e85ee60` and docs). The package has not been published to TestPyPI or
-PyPI. Roadmap 5.5 (observed external testers), 6.1 (stranger under-a-minute issue proof),
-6.2 (publish), 6.3 (recorded demo), 6.5 (launch) and 6.7 (retrospective with real-user
-feedback) remain open; 5.6 is recorded in [ROADMAP.md](ROADMAP.md).
+First public release on [PyPI](https://pypi.org/project/effectonce/0.1.0/).
+The annotated tag `v0.1.0` points to the verified build commit `8d948f4`.
+The wheel and source archive matched [TestPyPI](https://test.pypi.org/project/effectonce/0.1.0/)
+byte for byte. See [release evidence](docs/evidence.md) for commands and checksums.
 
 ### Pre-publication fixes (2026-12-30)
 
+- Retry SQLite startup when concurrent workers initialize the same database.
 - Reserve retries atomically across workers sharing a ledger and preserve confirmed
   receipts when a late timeout arrives.
 - Reject mismatched case labels, unknown or missing policies and unreadable trace JSON
@@ -20,7 +17,7 @@ feedback) remain open; 5.6 is recorded in [ROADMAP.md](ROADMAP.md).
 - Include the default synthetic suite in the wheel. CI checks both distributions
   and runs the installed CLI in an empty directory.
 
-## [0.1.0] - 2026-12-29 · release candidate `v0.1.0-rc`
+## 0.1.0 release candidate · 2026-12-29 · `v0.1.0-rc`
 
 ### Added
 
@@ -92,7 +89,7 @@ feedback) remain open; 5.6 is recorded in [ROADMAP.md](ROADMAP.md).
   customer losses or universal exactly-once execution.
 - At the time of the local RC tag: no observed external tester had run the quickstart, no
   GitHub Actions result existed, and no public demo video or launch existed. See the
-  Unreleased section above for the post-RC CI fix.
+  public release section above for the post-RC fixes.
 
 ## Unreleased · on `main` after `v0.1.0-rc`
 
