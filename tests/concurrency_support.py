@@ -19,6 +19,18 @@ from effectonce.ledger import Ledger  # noqa: E402
 from effectonce.provider import IdempotencyConflict, Receipt, RefundRejected  # noqa: E402
 
 
+def _retry_locked(action, timeout: float = 10.0):
+    deadline = time.monotonic() + timeout
+    while True:
+        try:
+            return action()
+        except sqlite3.OperationalError as exc:
+            text = str(exc).lower()
+            if ("locked" not in text and "busy" not in text) or time.monotonic() >= deadline:
+                raise
+            time.sleep(0.05)
+
+
 class SqliteProvider:
     """Server-side idempotency keyed by the caller's key, shared across OS processes."""
 
@@ -27,23 +39,27 @@ class SqliteProvider:
         self._conn = sqlite3.connect(self.path, isolation_level=None, timeout=10.0)
         self._conn.row_factory = sqlite3.Row
         self._conn.execute("PRAGMA busy_timeout = 10000")
-        self._conn.execute("PRAGMA journal_mode = WAL")
-        self._conn.execute("PRAGMA synchronous = NORMAL")
-        self._conn.executescript(
-            """
-            CREATE TABLE IF NOT EXISTS orders (
-                order_id TEXT PRIMARY KEY,
-                captured_paise INTEGER NOT NULL,
-                refunded_paise INTEGER NOT NULL DEFAULT 0
-            );
-            CREATE TABLE IF NOT EXISTS effects (
-                effect_no INTEGER PRIMARY KEY AUTOINCREMENT,
-                key TEXT NOT NULL UNIQUE,
-                order_id TEXT NOT NULL,
-                amount_paise INTEGER NOT NULL
-            );
-            """
-        )
+
+        def _prepare() -> None:
+            self._conn.execute("PRAGMA journal_mode = WAL")
+            self._conn.execute("PRAGMA synchronous = NORMAL")
+            self._conn.executescript(
+                """
+                CREATE TABLE IF NOT EXISTS orders (
+                    order_id TEXT PRIMARY KEY,
+                    captured_paise INTEGER NOT NULL,
+                    refunded_paise INTEGER NOT NULL DEFAULT 0
+                );
+                CREATE TABLE IF NOT EXISTS effects (
+                    effect_no INTEGER PRIMARY KEY AUTOINCREMENT,
+                    key TEXT NOT NULL UNIQUE,
+                    order_id TEXT NOT NULL,
+                    amount_paise INTEGER NOT NULL
+                );
+                """
+            )
+
+        _retry_locked(_prepare)
         if orders:
             with self._tx():
                 for order_id, captured in orders.items():

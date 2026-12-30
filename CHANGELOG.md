@@ -81,4 +81,14 @@ feedback) remain open.
 - No observed external tester has run the quickstart yet; no GitHub Actions result exists
   yet; no public demo video or public launch exists yet.
 
-[Unreleased]: keep the next release notes here after launch feedback.
+## Unreleased · on `main` after `v0.1.0-rc`
+
+### Fixed
+
+- SQLite startup now retries briefly when two processes open a fresh ledger or provider
+  database at the same instant (`PRAGMA journal_mode = WAL` can return `database is
+  locked` without waiting for `busy_timeout`). Found by the first GitHub Actions matrix run
+  (Ubuntu, Python 3.12) in the two-process concurrency test; the guard invariant itself was
+  unchanged.
+
+## [0.1.0] - 2026-12-29 · release candidate `v0.1.0-rc`

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import sqlite3
+import time
 from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -70,6 +71,22 @@ class ReceiptTargetMismatch(LedgerInvariantError):
     """A receipt's key, target order or amount does not match the stored intent."""
 
 
+def _is_locked(exc: sqlite3.OperationalError) -> bool:
+    text = str(exc).lower()
+    return "locked" in text or "busy" in text
+
+
+def _retry_locked(action, timeout: float = 5.0):
+    deadline = time.monotonic() + timeout
+    while True:
+        try:
+            return action()
+        except sqlite3.OperationalError as exc:
+            if not _is_locked(exc) or time.monotonic() >= deadline:
+                raise
+            time.sleep(0.05)
+
+
 @dataclass(frozen=True)
 class IntentRow:
     intent_id: str
@@ -114,9 +131,13 @@ class Ledger:
         self._conn.execute("PRAGMA busy_timeout = 5000")
         if self.path != ":memory:":
             # WAL + NORMAL survives a process crash; the write-ahead attempt row is what we rely on.
-            self._conn.execute("PRAGMA journal_mode = WAL")
-            self._conn.execute("PRAGMA synchronous = NORMAL")
-        self._conn.executescript(_SCHEMA)
+            def _prepare() -> None:
+                self._conn.execute("PRAGMA journal_mode = WAL")
+                self._conn.execute("PRAGMA synchronous = NORMAL")
+
+            # Switching to WAL can fail immediately when two processes open a fresh file together.
+            _retry_locked(_prepare)
+        _retry_locked(lambda: self._conn.executescript(_SCHEMA))
 
     def close(self) -> None:
         self._conn.close()
