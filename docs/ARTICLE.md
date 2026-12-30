@@ -52,13 +52,13 @@ intent ledger. The guard's contract is:
 - validate direct, read-back and callback receipts against the stored intent's key, target
   order, amount and non-empty effect id;
 - cap attempts with a budget, refuse unauthorized intents, and leave mismatches `unresolved`
-  rather than declaring success ([guard design](https://github.com/KURO-1125/effectonce/blob/main/GUARD.md)).
+  rather than declaring success ([guard design](https://github.com/KURO-1125/effectonce/blob/main/docs/GUARD.md)).
 
 The failure paths are named and tested: same-key changed args become
 `idempotency_conflict`, a rejected target becomes `refund_rejected`, a mismatched receipt
 becomes `receipt_target_mismatch` or ledger `ReceiptTargetMismatch`, an exhausted budget
 becomes `attempt_budget_exhausted`, and an unauthorized intent is `denied` with zero
-provider calls ([adversarial cases and limits](https://github.com/KURO-1125/effectonce/blob/main/ADVERSARIAL.md)). The test suite currently
+provider calls ([adversarial cases and limits](https://github.com/KURO-1125/effectonce/blob/main/docs/ADVERSARIAL.md)). The test suite currently
 has 149 passing tests.
 
 ## What was measured
@@ -148,7 +148,7 @@ this article, so no head-to-head claim is made. The existing ReplayLab product
 (`replaylab.symblee.io`) focuses on capture/replay and regression guards, an adjacent
 problem; the name collision is unrelated. A plain pytest fixture of about 50 lines also
 catches this one lost-response duplicate case; a reusable guard has to earn its extra
-complexity ([comparison with untested rows marked](https://github.com/KURO-1125/effectonce/blob/main/DIFFERENTIATION.md)).
+complexity ([comparison with untested rows marked](https://github.com/KURO-1125/effectonce/blob/main/docs/DIFFERENTIATION.md)).
 
 ## Reproduce it
 
@@ -162,7 +162,7 @@ From a clone of the public repository (`git clone https://github.com/KURO-1125/e
 ```
 
 The repository entry point is [README.md](https://github.com/KURO-1125/effectonce/blob/main/README.md); the evidence file for every claim
-in this draft is [CLAIMS.md](https://github.com/KURO-1125/effectonce/blob/main/CLAIMS.md), and the frozen benchmark tables are in
+in this draft is [CLAIMS.md](https://github.com/KURO-1125/effectonce/blob/main/docs/CLAIMS.md), and the frozen benchmark tables are in
 [benchmarks/published/results.md](https://github.com/KURO-1125/effectonce/blob/main/benchmarks/published/results.md). If you try the
 guard on a real provider contract, the useful report is not "it worked" but which failure
 path fired, which key was reused and what the committed-effect ledger shows.
