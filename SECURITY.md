@@ -2,8 +2,9 @@
 
 ## Supported version
 
-EffectOnce is a pre-public release candidate (`0.1.x`, tag `v0.1.0-rc`). It has no remote,
-no published package and no hosted service. No version is supported for production use.
+EffectOnce is a pre-1.0 release candidate (`0.1.x`, tag `v0.1.0-rc`). The repository is
+public at <https://github.com/KURO-1125/effectonce>; there is no published package and no
+hosted service. No version is supported for production use.
 
 ## You should not use it with real payment credentials
 
@@ -27,11 +28,11 @@ before adapting anything.
 
 ## Reporting a vulnerability
 
-Once the repository is public, report vulnerabilities privately through GitHub's private
-vulnerability reporting on the repository's Security tab. Do not open a public issue with
-exploit details, tokens, real payment data or private traces.
+Report vulnerabilities privately through GitHub's private vulnerability reporting on the
+repository's Security tab if it is available. Do not open a public issue with exploit
+details, tokens, real payment data or private traces; if private reporting is unavailable,
+open a minimal issue asking the maintainer for a private channel without including any
+secrets or exploit details.
 
 Include the affected file or command, a minimal synthetic reproduction, the observed
-impact and the commit or tag you tested. Until the repository has a public URL, do not
-send secrets or private data to any address; this project has no deployed service to
-attack.
+impact and the commit or tag you tested. This project has no deployed service to attack.

@@ -4,7 +4,7 @@ Goal: two or three developers who have never used EffectOnce run the quickstart 
 screen shared while the moderator stays quiet. The roadmap proof is written findings and
 one tester reaching a correct result unaided.
 
-**Status:** protocol ready; **0 external sessions recorded** as of 2026-12-29. Roadmap 5.5
+**Status:** protocol ready; **0 external sessions recorded** as of 2026-12-30. Roadmap 5.5
 stays unchecked until sessions are logged in
 [findings/5.5-observed-testers.md](findings/5.5-observed-testers.md).
 
@@ -16,21 +16,16 @@ stays unchecked until sessions are logged in
 
 ## Before the session
 
-1. Build a transferable, tracked-files-only copy of the repo. Do not zip the working
-   folder: untracked local kit files must stay out.
+1. Share the public repository URL. Do not zip your working folder: untracked local kit
+   files must stay out. The tester can start exactly like the tutorial:
    ```powershell
-   git bundle create dist\effectonce-main.bundle main
-   ```
-   Share the bundle (and its SHA-256 if useful). The tester can start exactly like the
-   tutorial:
-   ```powershell
-   git clone effectonce-main.bundle effectonce
+   git clone https://github.com/KURO-1125/effectonce.git effectonce
    cd effectonce
    ```
-   Until the Week 6 public push, an external tester cannot clone the local
-   `C:\Users\ydeep\Desktop\ReplayLab` path from their own machine. If the session runs on
-   this laptop instead, use a fresh clone into a temporary directory. Record which start
-   method was used.
+   For an offline session, create a tracked-files-only bundle instead
+   (`git bundle create dist\effectonce-main.bundle main`) and clone from the bundle.
+   If the session runs on this laptop, use a fresh clone into a temporary directory.
+   Record which start method was used and the commit (`git rev-parse --short HEAD`).
 2. Ask for consent before taking notes: "May I keep anonymized notes about where you get
    stuck for the project's findings? I won't record video or names, and you can stop
    anytime."
@@ -72,7 +67,7 @@ For each session, log in
 [findings/5.5-observed-testers.md](findings/5.5-observed-testers.md):
 
 - anonymous ID (`T1`, `T2`, ...), date, rough background, OS/Python version, start method
-  (bundle clone / local clone), total minutes;
+  (public clone / bundle clone / local clone), total minutes;
 - outcome: correct unaided, correct with hint, or not reached;
 - every stumble: step, exact command/output or quote, severity (`blocker` cannot continue,
   `major` wrong result/needs hint, `minor` friction), hinted yes/no;

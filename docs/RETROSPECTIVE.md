@@ -1,8 +1,9 @@
 # Retrospective (roadmap 6.7)
 
-**Status:** local build retrospective draft, 2026-12-29. Roadmap 6.7 is **not complete**:
-no external testers have run the quickstart, the repository has not been launched, and no
-real users have filed feedback. The real-user section stays open until after 6.5.
+**Status:** local build retrospective draft, updated 2026-12-30. Roadmap 6.7 is **not
+complete**: no external testers have run the quickstart, the repository has not been
+launched, and no real users have filed feedback. The real-user section stays open until
+after 6.5.
 
 ## What real users asked for
 
@@ -27,9 +28,15 @@ permission-cleared notes from real sessions or issues; do not invent requests.
   read-back and callback receipts were not checked against the stored intent's key, target
   order and amount. Added `receipt_matches`, named reason constants,
   `ReceiptTargetMismatch` and 14 adversarial tests (`af24850`).
-- **Public gates cannot be simulated.** External testers (5.5), GitHub Actions matrix green
-  (5.6), package publishing (6.2), recorded demo (6.3) and launch (6.5) require remote
-  pushes, credentials or people. They were left unchecked and documented rather than
+- **Simultaneous first open of a fresh SQLite file.** The first GitHub Actions matrix run
+  failed on Ubuntu/Python 3.12 because both concurrency-test processes ran
+  `PRAGMA journal_mode = WAL` at the same instant and SQLite returned `database is locked`
+  without waiting for `busy_timeout`. Added a short locked-retry around SQLite startup in
+  the ledger and test provider (`8cac574`); the guard invariant did not change.
+- **Public gates cannot be simulated.** External testers (5.5), package publishing (6.2),
+  recorded demo (6.3), launch (6.5) and a stranger's under-a-minute issue check (6.1) need
+  people, credentials or a public audience. The repository push, metadata, templates and
+  CI matrix were done and recorded; the remaining gates were left unchecked rather than
   marked done.
 
 ## What I would cut
@@ -53,8 +60,9 @@ permission-cleared notes from real sessions or issues; do not invent requests.
 
 ## `v0.2` milestone — candidates only, not opened
 
-GitHub has no remote yet, so no milestone exists on GitHub. Open a `v0.2` milestone after
-launch and promote only items backed by real user feedback or failed sessions. Candidate
+The repository is public at <https://github.com/KURO-1125/effectonce> since 2026-12-30, but
+no `v0.2` milestone has been opened yet. Open it after launch and promote only items backed
+by real user feedback or failed sessions. Candidate
 backlog already listed in [ROADMAP.md](../ROADMAP.md): Postgres ledger adapter,
 OpenTelemetry spans around guarded calls, adapters for specific payment SDKs, async tool
 wrappers, framework decorators and a second workflow domain. Add the top fixes from

@@ -1,8 +1,11 @@
 # Differentiation and CI (roadmap 5.6)
 
 Status: comparison drafted and CI workflow added; **external tools were not installed or
-run**, and the GitHub Actions matrix has **not run yet** because this repository still has
-no remote and no push (Week 6). Public facts below were checked on 2026-12-29.
+run**. The GitHub Actions matrix ran on 2026-12-30: both initial runs on `fca7e46` failed
+one of six jobs in a fresh-SQLite startup race, fixed in `8cac574`; the rerun at `8cac574`
+passed **6/6 jobs** (run
+[52714995027](https://github.com/KURO-1125/effectonce/actions/runs/52714995027)). Public
+facts below were checked on 2026-12-29.
 
 ## Setup and dependencies
 
@@ -51,16 +54,23 @@ Added [.github/workflows/ci.yml](../.github/workflows/ci.yml): Python `3.10`, `3
 Local equivalents were run on Windows with Python 3.10.10 (the only local Python in the
 3.10–3.12 matrix; 3.14 is also installed but outside the matrix):
 
-- `python -m pytest` → `149 passed in 13.51s`
+- `python -m pytest` → `149 passed in 13.51s` (before the CI fix); `149 passed in 13.68s`
+  after `8cac574` on the same laptop
 - `python -m pytest examples/plain_pytest_fixture.py` → `2 passed in 0.03s`
 - `python -m effectonce run --policy guard` → `8/8 cases passed under policy guard.`
 - `python -m effectonce replay benchmarks/published/live-batch/traces` →
   `120/120 traces replayed identically; verdict matches 120/120.`
 - `python examples/provider_shape.py` → `redaction check: passed` (exit 0)
 
-**The GitHub Actions matrix itself is not green yet** because nothing has been pushed;
-that proof is pending until the repository has a remote. Roadmap 5.6 remains unchecked
-until the matrix runs green.
+**The GitHub Actions matrix is green** at commit `8cac574` on 2026-12-30: run
+[52714995027](https://github.com/KURO-1125/effectonce/actions/runs/52714995027) completed
+with `success` and all six jobs (`ubuntu-latest` and `windows-latest` × Python `3.10`,
+`3.11`, `3.12`) passed. The first two runs, on `fca7e46` (branch `main` and tag
+`v0.1.0-rc`), each passed 5/6 jobs and failed one (Ubuntu/Python 3.12 and Windows/Python
+3.10 respectively) with `sqlite3.OperationalError: database is locked` while the two
+concurrency-test processes initialised a fresh SQLite file with
+`PRAGMA journal_mode = WAL`. That startup race was fixed in `8cac574` with a short retry
+(ledger and test provider); the guard invariant was unchanged. Roadmap 5.6 is marked `[x]`.
 
 ## Sources
 

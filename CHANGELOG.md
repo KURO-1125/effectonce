@@ -3,11 +3,13 @@
 All notable changes to EffectOnce are recorded here. The package version is `0.1.0`; the
 local release-candidate tag is `v0.1.0-rc` (2026-12-29).
 
-**Release status:** local release candidate only. The repository has no remote and has not
-been pushed, and the package has not been published to TestPyPI or PyPI. Roadmap 5.5
-(observed external testers), 5.6 (GitHub Actions matrix green), 6.1 (public repo), 6.2
-(publish), 6.3 (recorded demo), 6.5 (launch) and 6.7 (retrospective with real-user
-feedback) remain open.
+**Release status (2026-12-30):** the repository is public at
+<https://github.com/KURO-1125/effectonce>; the local release-candidate tag `v0.1.0-rc` points
+to `fca7e46`, and `main` adds one post-RC SQLite startup fix (`8cac574`). The package has
+not been published to TestPyPI or PyPI. Roadmap 5.5 (observed external testers), 6.1
+(stranger under-a-minute issue proof), 6.2 (publish), 6.3 (recorded demo), 6.5 (launch) and
+6.7 (retrospective with real-user feedback) remain open; 5.6 is recorded in
+[ROADMAP.md](ROADMAP.md).
 
 ## [0.1.0] - 2026-12-29 · release candidate `v0.1.0-rc`
 
@@ -39,7 +41,8 @@ feedback) remain open.
   ReplayLab, LIMBO, RecoveryBench and plain pytest (`docs/DIFFERENTIATION.md`); external
   tools are marked untested.
 - GitHub Actions workflow (`.github/workflows/ci.yml`) for Python 3.10–3.12 on Ubuntu and
-  Windows. The matrix has not run yet because nothing has been pushed.
+  Windows. At the time of the local RC tag the matrix had not run yet because nothing had
+  been pushed.
 - Release documentation: tutorial, architecture, guard design, five ADRs, provider example
   guide, adversarial limits, tester protocol/findings template, release checklist, article
   draft, claims audit, publishing procedure, demo beat sheet and retrospective draft.
@@ -78,8 +81,9 @@ feedback) remain open.
   unauthenticated; the SQLite ledger is local and not tamper-proof.
 - All benchmark inputs are synthetic; nothing here is a claim about production traffic,
   customer losses or universal exactly-once execution.
-- No observed external tester has run the quickstart yet; no GitHub Actions result exists
-  yet; no public demo video or public launch exists yet.
+- At the time of the local RC tag: no observed external tester had run the quickstart, no
+  GitHub Actions result existed, and no public demo video or launch existed. See the
+  Unreleased section above for the post-RC CI fix.
 
 ## Unreleased · on `main` after `v0.1.0-rc`
 

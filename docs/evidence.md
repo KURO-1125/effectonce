@@ -606,3 +606,79 @@ The wheel environment ran from a separate directory containing only
   until the public push; update the quickstart clone URL after Week 6 push.
 - `docs/RELEASE_CHECKLIST.md` records the full local RC evidence; tag `v0.1.0-rc` points to
   the commit that records this log and the checklist (verify with `git show v0.1.0-rc`).
+
+## 2026-12-30 · Sessions 6.1 + 5.6 · public repository, metadata and CI matrix (main `8cac574`)
+
+Environment: GitHub public repository `KURO-1125/effectonce`; GitHub Actions hosted runners
+(`ubuntu-latest`, `windows-latest`; Python 3.10, 3.11, 3.12); local reruns on the same
+Windows 10.0.26300 laptop with Python 3.10.10.
+
+### Public repository state (6.1 setup)
+
+- Pushed `main` and annotated tag `v0.1.0-rc` to `https://github.com/KURO-1125/effectonce`
+  on 2026-12-30 after explicit confirmation. At push, remote HEAD/main was `fca7e46`
+  (`v0.1.0-rc` dereferences to `fca7e46`).
+- Repository API check: `private=false`, `visibility=public`, default branch `main`, MIT
+  license, issues enabled. Description set to `Local-first Python guard and fault harness
+  for side-effecting agent tool calls`; topics set to
+  `ai-agents`, `fault-injection`, `idempotency`, `python`, `refunds`, `testing`.
+- Public-readiness files already tracked before the push: `CONTRIBUTING.md`, `SECURITY.md`,
+  issue forms and PR template under `.github/`. `docs/TUTORIAL.md`, `README.md`,
+  `CONTRIBUTING.md` and `docs/TESTERS.md` now use the public clone URL
+  `https://github.com/KURO-1125/effectonce.git` (clone destination `effectonce`); the local
+  checkout folder on the build machine is still named `ReplayLab`.
+
+### First CI runs on `fca7e46` (failed one job each)
+
+- Run [52714423322](https://github.com/KURO-1125/effectonce/actions/runs/52714423322)
+  (push/tag sync, `fca7e46`): `completed failure`; 5/6 jobs passed, `ubuntu-latest /
+  Python 3.12` failed `tests/test_concurrency.py::test_two_processes_submitting_the_same_intent_commit_exactly_one_effect`
+  with `1 failed, 148 passed in 5.73s`. Traceback came from
+  `tests/concurrency_support.py` `SqliteProvider.__init__`:
+  `sqlite3.OperationalError: database is locked` at `PRAGMA journal_mode = WAL`.
+- Run [52714421667](https://github.com/KURO-1125/effectonce/actions/runs/52714421667)
+  (push `main` sync, `fca7e46`): `completed failure`; 5/6 jobs passed, `windows-latest /
+  Python 3.10` failed the same concurrency test with the same `database is locked` error
+  during SQLite startup (`1 failed, 148 passed in 9.29s`).
+- Diagnosis: two worker processes opened a brand-new SQLite database at the same moment and
+  raced on switching it to WAL mode; SQLite can return `SQLITE_BUSY` for that operation
+  without waiting for `busy_timeout`. This was test-setup startup contention, not a failed
+  guard invariant.
+
+### Fix `8cac574` and local verification
+
+- `git show --stat 8cac574`: `src/effectonce/ledger.py` (locked-retry around WAL/synchronous
+  setup and schema creation), `tests/concurrency_support.py` (same retry for the test
+  provider) and `CHANGELOG.md` (Unreleased fixed entry). No guard, provider or benchmark
+  logic changed.
+- Local reruns (Windows 10.0.26300, Python 3.10.10, editable `.venv`):
+  - `python -m pytest` → exit 0, `149 passed in 13.68s`
+  - `python -m pytest tests/test_concurrency.py` → exit 0, `2 passed in 5.39s`; repeated
+    3 more times, exit 0 each
+  - `python -m pytest examples/plain_pytest_fixture.py` → exit 0, `2 passed in 0.05s`
+  - `python -m effectonce run --policy guard` → exit 0, `8/8 cases passed under policy guard.`
+  - `python -m effectonce replay benchmarks/published/live-batch/traces` → exit 0,
+    `120/120 traces replayed identically; verdict matches 120/120.`
+  - `python examples/provider_shape.py` → exit 0, `redaction check: passed`
+
+### Rerun on `8cac574` (green)
+
+- Run [52714995027](https://github.com/KURO-1125/effectonce/actions/runs/52714995027)
+  on `8cac5747404960ebb34306b24e8d5458e34d504d`: API run status `completed`, conclusion
+  `success` (created 2026-12-30T08:48:19Z, updated 08:49:41Z). All six commit check runs
+  completed `success`: `ubuntu-latest / Python 3.10`, `3.11`, `3.12` and `windows-latest /
+  Python 3.10`, `3.11`, `3.12`.
+- Tag `v0.1.0-rc` was not moved: it still points to `fca7e46`; `main` adds `8cac574` and
+  the following documentation commit that records these results. Package version remains
+  `0.1.0`; published benchmark artifacts were not regenerated or modified.
+
+### Limits and open gates
+
+- 5.6 marked `[x]`: matrix green at `8cac574`; comparison still marks existing ReplayLab,
+  LIMBO and RecoveryBench **untested**.
+- 6.1 stays `[ ]`: public repo, description, topics, issue/PR templates, contributing and
+  security docs are in place, but no stranger has been timed opening a useful issue.
+- 5.5 (observed testers) still 0 sessions; 6.2 (TestPyPI/PyPI) not started; 6.3 (demo
+  video/GIF) not recorded; 6.5 (launch) not posted; 6.7 (retrospective with real-user
+  feedback and GitHub `v0.2` milestone) not complete. No external comparison tool was
+  installed or timed.

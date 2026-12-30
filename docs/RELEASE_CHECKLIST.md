@@ -1,7 +1,10 @@
 # Release candidate checklist (roadmap 5.7)
 
 Candidate: package version `0.1.0`, local annotated tag `v0.1.0-rc`, date 2026-12-29.
-Repository has **no remote** and nothing was pushed.
+At verification time the repository had **no remote** and nothing had been pushed; it was
+pushed public at <https://github.com/KURO-1125/effectonce> on 2026-12-30. The tag still
+points to `fca7e46`; `main` adds one post-RC SQLite startup-lock fix (`8cac574`) described
+in the session 6.1/5.6 entry of [evidence.md](evidence.md).
 
 Clean-clone verification ran against commit `41c5364`. The final tagged commit only records
 these results in `docs/RELEASE_CHECKLIST.md`, `docs/evidence.md`, `docs/CLAIMS.md` and
@@ -124,7 +127,7 @@ Scanned all 208 tracked files at commit `41c5364`:
 - [x] Local annotated tag `v0.1.0-rc` created on the final checklist commit (not pushed).
 
 **Signed off for local release candidate:** 2026-12-29, local clean-clone verification at
-commit `41c5364`, tag `v0.1.0-rc`. This is not a public-release sign-off: roadmap 5.5
-(observed testers), 5.6 (GitHub Actions matrix), 6.1 (public push), 6.2 (TestPyPI/PyPI),
-6.3 (recorded demo), 6.5 (launch) and 6.7 (retrospective with real-user feedback) remain
-open.
+commit `41c5364`, tag `v0.1.0-rc`. This is not a public-release sign-off: roadmap 5.6
+(GitHub Actions matrix) passed 6/6 jobs on 2026-12-30 at the post-RC fix commit `8cac574`,
+while 5.5 (observed testers), 6.1's stranger issue timing, 6.2 (TestPyPI/PyPI), 6.3
+(recorded demo), 6.5 (launch) and 6.7 (retrospective with real-user feedback) remain open.

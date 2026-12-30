@@ -1,12 +1,13 @@
 # Publishing procedure (roadmap 6.2)
 
-**Status:** not executed. There is no remote, no PyPI account token and no package on
-TestPyPI or PyPI. This file records the intended steps; keep roadmap 6.2 unchecked until a
-fresh-environment `pip install effectonce` works.
+**Status:** not executed. The repository is public (2026-12-30), but there is no PyPI
+account token configured in this workspace and no package on TestPyPI or PyPI. This file
+records the intended steps; keep roadmap 6.2 unchecked until a fresh-environment
+`pip install effectonce` works.
 
 ## 1. Preconditions
 
-- Repository is public (6.1) and the GitHub Actions matrix is green (5.6).
+- Repository is public (2026-12-30) and the GitHub Actions matrix is green at `8cac574`.
 - `pyproject.toml` and `src/effectonce/__init__.py` both say `version = "0.1.0"`.
 - Local release checks in [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) pass from a clean
   clone at the release commit.

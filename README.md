@@ -11,7 +11,7 @@ or model.
 ## Quick start (clean clone, about 1 minute)
 
 ```powershell
-git clone C:\Users\ydeep\Desktop\ReplayLab effectonce
+git clone https://github.com/KURO-1125/effectonce.git effectonce
 cd effectonce
 python -m venv .venv
 .venv\Scripts\python -m pip install -e ".[dev]"
@@ -26,11 +26,10 @@ python -m venv .venv
 .venv\Scripts\python -m effectonce report .effectonce\runs\R03-naive-s7.json
 ```
 
-Until the repository is public (Week 6), the source checkout on this machine is still the
-folder `C:\Users\ydeep\Desktop\ReplayLab`; the clone destination, package, console script
-and CLI are `effectonce`. On Git Bash or Linux/macOS use `.venv/bin/python`. Step-by-step
-expected output, how to read the report, exit codes and troubleshooting are in
-[docs/TUTORIAL.md](docs/TUTORIAL.md).
+The repository is public at <https://github.com/KURO-1125/effectonce>; the clone
+destination, package, console script and CLI are `effectonce`. On Git Bash or
+Linux/macOS use `.venv/bin/python`. Step-by-step expected output, how to read the report,
+exit codes and troubleshooting are in [docs/TUTORIAL.md](docs/TUTORIAL.md).
 
 Measured on 2026-12-29 on the development laptop (Windows 10.0.26300, 24 logical CPUs,
 15.4 GiB RAM, Python 3.10.10). Editable flow at commit `c65495c` (pre-rename): clone 1 s,
@@ -92,15 +91,18 @@ receipts, lost receipts, over-budget retries and forged intents. 149 tests pass.
   matches. See [docs/evidence.md](docs/evidence.md) and
   [benchmarks/published/README.md](benchmarks/published/README.md).
 
-**Not yet** • The local release candidate is tagged `v0.1.0-rc` (package version `0.1.0`),
-but nothing is public: no remote, no push, no PyPI release, no recorded demo video or GIF.
+**Not yet** • The release candidate is tagged `v0.1.0-rc` (package version `0.1.0`) and
+the repository is public at <https://github.com/KURO-1125/effectonce> since 2026-12-30
+(description, topics, issue/PR templates and contributing/security docs set). The GitHub
+Actions matrix passed 6/6 jobs on commit `8cac574` (run
+[52714995027](https://github.com/KURO-1125/effectonce/actions/runs/52714995027)); that is a
+post-RC SQLite startup-lock fix after a fresh-database race surfaced on the first run, and
+the `v0.1.0-rc` tag remains on `fca7e46`. Still missing: a TestPyPI/PyPI release, a
+recorded demo video or GIF, launch posts and real-user feedback (6.2, 6.3, 6.5, 6.7).
 Observed external tester sessions are pending (5.5; protocol in
-[docs/TESTERS.md](docs/TESTERS.md), 0 recorded). The 5.6 comparison and CI workflow are
-drafted, but the GitHub Actions matrix cannot run until the public push in Week 6.
-Public-repository files (`CONTRIBUTING.md`, `SECURITY.md`, issue templates), article draft,
-claims audit, publishing procedure, demo beat sheet and retrospective draft are prepared
-locally; package publishing, the recorded demo, launch and real-user feedback (6.1–6.3,
-6.5, 6.7) remain pending. No customer, payment or production readiness is claimed.
+[docs/TESTERS.md](docs/TESTERS.md), 0 recorded), and a stranger opening a useful issue in
+under a minute (the 6.1 proof) has not been tested. No customer, payment or production
+readiness is claimed.
 
 **Trade-offs** • Runs on the existing 8 GB GPU with one local Qwen3 4B request at a time.
 Scripted tests cover scale and live runs cover agent behavior. No cloud account, paid GPU

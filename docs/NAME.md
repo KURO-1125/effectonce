@@ -1,10 +1,13 @@
 # Name gate (session 4.7)
 
-Decision date: 2026-12-29. Status: applied in session 5.1 (commit `b1909fd`); **no push
-has been made** (the repository has no remote). The published artifacts were regenerated
-from `b1909fd`; the local checkout folder keeps its old name until the public push.
-Nothing in this file is legal or trademark clearance — it records availability signals
-checked on the date above. Re-check before pushing.
+Decision date: 2026-12-29. Status: applied in session 5.1 (commit `b1909fd`); the
+repository was pushed public on 2026-12-30 to
+<https://github.com/KURO-1125/effectonce> (remote `origin`, default branch `main`, tag
+`v0.1.0-rc`). The published artifacts were regenerated from `b1909fd`; the local checkout
+folder on the build machine is still named `ReplayLab`, while the documented clone
+destination, package and CLI are `effectonce`. Nothing in this file is legal or trademark
+clearance — it records availability signals checked on the date above. Availability was
+not re-checked before the 2026-12-30 push.
 
 ## Why rename
 
@@ -147,8 +150,10 @@ Every tracked file/string that changes, with the exact spots found by
       `engineering/`, `business/`, `internship/`, `market-research/`, `examples/`,
       `scenarios/refund.json`, `compose.yaml`, `cloud/`, `db/`. (Session 5.1: left
       untouched; they are local notes and are not shipped or linked from the package.)
-- [ ] Local folder rename `ReplayLab` → `effectonce` and new git remote/GitHub repo
-      `effectonce` at push time (Week 6); not before.
+- [x] New git remote `origin` and public GitHub repo `KURO-1125/effectonce` created and
+      pushed on 2026-12-30 (branch `main`, tag `v0.1.0-rc`).
+- [ ] Local folder rename `ReplayLab` → `effectonce` was not done; the local checkout on
+      the build machine intentionally keeps the old folder name.
 
 ### Verification after rename (5.1)
 

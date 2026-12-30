@@ -1,9 +1,8 @@
 # Contributing to EffectOnce
 
 EffectOnce is a local-first Python guard and fault harness for side-effecting agent tool
-calls. It is currently a pre-public release candidate: the repository has no remote yet,
-so issues and pull requests cannot be opened until the public repository exists. These
-guidelines apply once it does.
+calls. It is currently a pre-public release candidate tagged `v0.1.0-rc`; the repository is
+public at <https://github.com/KURO-1125/effectonce>, and issues and pull requests are open.
 
 ## Good first contributions
 
@@ -21,7 +20,7 @@ Python only, no hosted service, no real payment credentials.
 ## Development setup
 
 ```powershell
-git clone <repository-url> effectonce
+git clone https://github.com/KURO-1125/effectonce.git effectonce
 cd effectonce
 python -m venv .venv
 .venv\Scripts\python -m pip install -e ".[dev]"
@@ -60,7 +59,7 @@ equivalents documented in [docs/DIFFERENTIATION.md](docs/DIFFERENTIATION.md).
 
 ## Reporting bugs and security issues
 
-Use the issue templates once the repository is public. For security concerns, follow
+Use the issue templates on GitHub. For security concerns, follow
 [SECURITY.md](SECURITY.md) and do not open a public issue with exploit details or secrets.
 
 ## License

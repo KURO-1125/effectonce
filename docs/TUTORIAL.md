@@ -9,17 +9,15 @@ Measured on 2026-12-29 on the development laptop (Windows 10.0.26300, 24 logical
 15.4 GiB RAM, Python 3.10.10) from a local clone of commit `c65495c`. Those steps ran
 before the session 5.1 rename under the working package name; the commands below are the
 same apart from the package name and `.effectonce` paths. The wheel flow was re-timed in
-session 5.2 at commit `0464412`. Timings are from this machine only; a cold pip cache or
-slower disk will add time.
+session 5.2 at commit `0464412`; the repository was pushed public on 2026-12-30. Timings
+are from this machine only; a cold pip cache or slower disk will add time.
 
 ## 1. Clone and install
 
-Until the repository is public (Week 6), clone from the local folder. The source checkout
-is still named `ReplayLab` on this machine (the folder keeps that name until the public
-push); the clone destination, package and CLI are `effectonce`:
+Clone the public repository and install:
 
 ```powershell
-git clone C:\Users\ydeep\Desktop\ReplayLab effectonce
+git clone https://github.com/KURO-1125/effectonce.git effectonce
 cd effectonce
 python -m venv .venv
 .venv\Scripts\python -m pip install -e ".[dev]"
