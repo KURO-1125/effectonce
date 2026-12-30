@@ -1,0 +1,8 @@
+include CHANGELOG.md
+include CONTRIBUTING.md
+include SECURITY.md
+include scenarios/acceptance.json
+include examples/plain_pytest_fixture.py
+include examples/provider_shape.py
+recursive-include tests *.py
+recursive-include benchmarks *.py

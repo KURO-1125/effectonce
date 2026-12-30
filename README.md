@@ -29,7 +29,7 @@ python -m venv .venv
 The repository is public at <https://github.com/KURO-1125/effectonce>; the clone
 destination, package, console script and CLI are `effectonce`. On Git Bash or
 Linux/macOS use `.venv/bin/python`. Step-by-step expected output, how to read the report,
-exit codes and troubleshooting are in [docs/TUTORIAL.md](docs/TUTORIAL.md).
+exit codes and troubleshooting are in [docs/TUTORIAL.md](https://github.com/KURO-1125/effectonce/blob/main/docs/TUTORIAL.md).
 
 Measured on 2026-12-29 on the development laptop (Windows 10.0.26300, 24 logical CPUs,
 15.4 GiB RAM, Python 3.10.10). Editable flow at commit `c65495c` (pre-rename): clone 1 s,
@@ -44,23 +44,23 @@ Python/pip overhead and needed no change.
 
 | Need | Source |
 |---|---|
-| Clean clone to first failing-then-passing report, with timings | [docs/TUTORIAL.md](docs/TUTORIAL.md) |
-| Architecture, module map, failure taxonomy, report statuses | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
-| Five ADRs (intent vs key, effects separate from ledger, read-back, unresolved, SQLite) | [docs/adr/](docs/adr/) |
-| Guard design (one page) | [docs/GUARD.md](docs/GUARD.md) |
-| Adversarial cases: changed args, wrong target, lost receipt, budget, forged intent | [docs/ADVERSARIAL.md](docs/ADVERSARIAL.md) and [tests/test_adversarial.py](tests/test_adversarial.py) |
-| Differentiation vs existing ReplayLab, LIMBO, RecoveryBench and plain pytest; CI workflow | [docs/DIFFERENTIATION.md](docs/DIFFERENTIATION.md) and [.github/workflows/ci.yml](.github/workflows/ci.yml) |
-| Observed tester protocol and findings log (5.5, awaiting sessions) | [docs/TESTERS.md](docs/TESTERS.md) and [docs/findings/5.5-observed-testers.md](docs/findings/5.5-observed-testers.md) |
-| Offline provider-shaped HTTP stub, SDK adapter and secret redaction | [examples/provider_shape.py](examples/provider_shape.py) and [docs/PROVIDER_EXAMPLE.md](docs/PROVIDER_EXAMPLE.md) |
-| Session log and measured evidence | [docs/evidence.md](docs/evidence.md) |
-| Published results: 10,000-run scripted matrix, live batch, baseline | [benchmarks/published/results.md](benchmarks/published/results.md) and [benchmarks/published/README.md](benchmarks/published/README.md) |
-| Release candidate checklist, changelog and publishing steps | [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md), [CHANGELOG.md](CHANGELOG.md), [docs/PUBLISHING.md](docs/PUBLISHING.md) |
-| Contributing, security policy, issue and PR templates | [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), [.github/ISSUE_TEMPLATE/](.github/ISSUE_TEMPLATE/) |
-| Technical article draft, claims audit and retrospective draft | [docs/ARTICLE.md](docs/ARTICLE.md), [docs/CLAIMS.md](docs/CLAIMS.md), [docs/RETROSPECTIVE.md](docs/RETROSPECTIVE.md) |
-| Demo beat sheet (video and GIF not recorded yet) | [docs/DEMO.md](docs/DEMO.md) |
-| Six-week roadmap (personal, then open source) | [ROADMAP.md](ROADMAP.md) |
-| Name gate checks and rename checklist | [docs/NAME.md](docs/NAME.md) |
-| License (MIT) | [LICENSE](LICENSE) |
+| Clean clone to first failing-then-passing report, with timings | [docs/TUTORIAL.md](https://github.com/KURO-1125/effectonce/blob/main/docs/TUTORIAL.md) |
+| Architecture, module map, failure taxonomy, report statuses | [docs/ARCHITECTURE.md](https://github.com/KURO-1125/effectonce/blob/main/docs/ARCHITECTURE.md) |
+| Five ADRs (intent vs key, effects separate from ledger, read-back, unresolved, SQLite) | [docs/adr/](https://github.com/KURO-1125/effectonce/tree/main/docs/adr/) |
+| Guard design (one page) | [docs/GUARD.md](https://github.com/KURO-1125/effectonce/blob/main/docs/GUARD.md) |
+| Adversarial cases: changed args, wrong target, lost receipt, budget, forged intent | [docs/ADVERSARIAL.md](https://github.com/KURO-1125/effectonce/blob/main/docs/ADVERSARIAL.md) and [tests/test_adversarial.py](https://github.com/KURO-1125/effectonce/blob/main/tests/test_adversarial.py) |
+| Differentiation vs existing ReplayLab, LIMBO, RecoveryBench and plain pytest; CI workflow | [docs/DIFFERENTIATION.md](https://github.com/KURO-1125/effectonce/blob/main/docs/DIFFERENTIATION.md) and [.github/workflows/ci.yml](https://github.com/KURO-1125/effectonce/blob/main/.github/workflows/ci.yml) |
+| Observed tester protocol and findings log (5.5, awaiting sessions) | [docs/TESTERS.md](https://github.com/KURO-1125/effectonce/blob/main/docs/TESTERS.md) and [docs/findings/5.5-observed-testers.md](https://github.com/KURO-1125/effectonce/blob/main/docs/findings/5.5-observed-testers.md) |
+| Offline provider-shaped HTTP stub, SDK adapter and secret redaction | [examples/provider_shape.py](https://github.com/KURO-1125/effectonce/blob/main/examples/provider_shape.py) and [docs/PROVIDER_EXAMPLE.md](https://github.com/KURO-1125/effectonce/blob/main/docs/PROVIDER_EXAMPLE.md) |
+| Session log and measured evidence | [docs/evidence.md](https://github.com/KURO-1125/effectonce/blob/main/docs/evidence.md) |
+| Published results: 10,000-run scripted matrix, live batch, baseline | [benchmarks/published/results.md](https://github.com/KURO-1125/effectonce/blob/main/benchmarks/published/results.md) and [benchmarks/published/README.md](https://github.com/KURO-1125/effectonce/blob/main/benchmarks/published/README.md) |
+| Release candidate checklist, changelog and publishing steps | [docs/RELEASE_CHECKLIST.md](https://github.com/KURO-1125/effectonce/blob/main/docs/RELEASE_CHECKLIST.md), [CHANGELOG.md](https://github.com/KURO-1125/effectonce/blob/main/CHANGELOG.md), [docs/PUBLISHING.md](https://github.com/KURO-1125/effectonce/blob/main/docs/PUBLISHING.md) |
+| Contributing, security policy, issue and PR templates | [CONTRIBUTING.md](https://github.com/KURO-1125/effectonce/blob/main/CONTRIBUTING.md), [SECURITY.md](https://github.com/KURO-1125/effectonce/blob/main/SECURITY.md), [.github/ISSUE_TEMPLATE/](https://github.com/KURO-1125/effectonce/tree/main/.github/ISSUE_TEMPLATE/) |
+| Technical article draft, claims audit and retrospective draft | [docs/ARTICLE.md](https://github.com/KURO-1125/effectonce/blob/main/docs/ARTICLE.md), [docs/CLAIMS.md](https://github.com/KURO-1125/effectonce/blob/main/docs/CLAIMS.md), [docs/RETROSPECTIVE.md](https://github.com/KURO-1125/effectonce/blob/main/docs/RETROSPECTIVE.md) |
+| Demo beat sheet (video and GIF not recorded yet) | [docs/DEMO.md](https://github.com/KURO-1125/effectonce/blob/main/docs/DEMO.md) |
+| Six-week roadmap (personal, then open source) | [ROADMAP.md](https://github.com/KURO-1125/effectonce/blob/main/ROADMAP.md) |
+| Name gate checks and rename checklist | [docs/NAME.md](https://github.com/KURO-1125/effectonce/blob/main/docs/NAME.md) |
+| License (MIT) | [LICENSE](https://github.com/KURO-1125/effectonce/blob/main/LICENSE) |
 
 **Working today** • Installable `effectonce` package (also the console script
 `effectonce`): frozen contracts; a keyed `FakeProvider` with nine deterministic faults
@@ -85,11 +85,11 @@ receipts, lost receipts, over-budget retries and forged intents. 149 tests pass.
   increase in omissions) met, with the caveat that a stable key removes matching duplicates
   by construction in a provider that honors keys. Rows SHA-256 `dc200b…`; regenerating from
   deleted outputs reproduces identical rows and `results.md`. See
-  [benchmarks/published/results.md](benchmarks/published/results.md).
+  [benchmarks/published/results.md](https://github.com/KURO-1125/effectonce/blob/main/benchmarks/published/results.md).
 - Live batch (`qwen3:4b`, 120 runs): `naive` 25/40 (15 extra effects on R03, R04, R05),
   `same_key` 40/40, `guard` 40/40; 120/120 traces replay offline identically with verdict
-  matches. See [docs/evidence.md](docs/evidence.md) and
-  [benchmarks/published/README.md](benchmarks/published/README.md).
+  matches. See [docs/evidence.md](https://github.com/KURO-1125/effectonce/blob/main/docs/evidence.md) and
+  [benchmarks/published/README.md](https://github.com/KURO-1125/effectonce/blob/main/benchmarks/published/README.md).
 
 **Not yet** • The release candidate is tagged `v0.1.0-rc` (package version `0.1.0`) and
 the repository is public at <https://github.com/KURO-1125/effectonce> since 2026-12-30
@@ -100,7 +100,7 @@ post-RC SQLite startup-lock fix after a fresh-database race surfaced on the firs
 the `v0.1.0-rc` tag remains on `fca7e46`. Still missing: a TestPyPI/PyPI release, a
 recorded demo video or GIF, launch posts and real-user feedback (6.2, 6.3, 6.5, 6.7).
 Observed external tester sessions are pending (5.5; protocol in
-[docs/TESTERS.md](docs/TESTERS.md), 0 recorded), and a stranger opening a useful issue in
+[docs/TESTERS.md](https://github.com/KURO-1125/effectonce/blob/main/docs/TESTERS.md), 0 recorded), and a stranger opening a useful issue in
 under a minute (the 6.1 proof) has not been tested. No customer, payment or production
 readiness is claimed.
 
