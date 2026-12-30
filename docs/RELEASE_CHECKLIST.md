@@ -124,7 +124,8 @@ Scanned all 208 tracked files at commit `41c5364`:
 ## 5. Sign-off
 
 - [x] All checks above filled with actual commands, counts and timings.
-- [x] Local annotated tag `v0.1.0-rc` created on the final checklist commit (not pushed).
+- [x] Local annotated tag `v0.1.0-rc` created on the final checklist commit and later
+      pushed to `origin` on 2026-12-30 (tag still points to `fca7e46`).
 
 **Signed off for local release candidate:** 2026-12-29, local clean-clone verification at
 commit `41c5364`, tag `v0.1.0-rc`. This is not a public-release sign-off: roadmap 5.6
