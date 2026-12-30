@@ -1,8 +1,9 @@
 # Agents report success in 90% of episodes where they duplicate
 
-*Draft — not published. This article links to the local repository and the frozen benchmark
-file; add the public repository URL after Week 6 push. EffectOnce is a local-first Python
-guard and fault harness for side-effecting agent tool calls.*
+*Draft — not published. Public repository: <https://github.com/KURO-1125/effectonce>.
+This article links to files in that public repository so it can be copy-pasted into an
+external platform; add the live article URL here only after publication. EffectOnce is a
+local-first Python guard and fault harness for side-effecting agent tool calls.*
 
 An agent calls a refund tool. The request times out. The agent retries, the retry succeeds,
 and the agent reports success. In many of those episodes the first call had already
@@ -35,7 +36,7 @@ A stable key helps only if the provider actually honors it and the runtime keeps
 it. In EffectOnce's live batch with `qwen3:4b`, the `naive` policy failed R03, R04 and R05
 on all five seeds: 15 extra committed effects across 40 runs. After the lost response or
 duplicate delivery it sent a second write with a new key and still claimed success in the
-representative failure traces ([live batch details](../benchmarks/published/README.md)).
+representative failure traces ([live batch details](https://github.com/KURO-1125/effectonce/blob/main/benchmarks/published/README.md)).
 
 ## What the guard adds
 
@@ -51,13 +52,13 @@ intent ledger. The guard's contract is:
 - validate direct, read-back and callback receipts against the stored intent's key, target
   order, amount and non-empty effect id;
 - cap attempts with a budget, refuse unauthorized intents, and leave mismatches `unresolved`
-  rather than declaring success ([guard design](GUARD.md)).
+  rather than declaring success ([guard design](https://github.com/KURO-1125/effectonce/blob/main/GUARD.md)).
 
 The failure paths are named and tested: same-key changed args become
 `idempotency_conflict`, a rejected target becomes `refund_rejected`, a mismatched receipt
 becomes `receipt_target_mismatch` or ledger `ReceiptTargetMismatch`, an exhausted budget
 becomes `attempt_budget_exhausted`, and an unauthorized intent is `denied` with zero
-provider calls ([adversarial cases and limits](ADVERSARIAL.md)). The test suite currently
+provider calls ([adversarial cases and limits](https://github.com/KURO-1125/effectonce/blob/main/ADVERSARIAL.md)). The test suite currently
 has 149 passing tests.
 
 ## What was measured
@@ -68,8 +69,8 @@ traffic or a real payment provider.
 ### Scripted matrix (deterministic, 10,000 executions)
 
 Source commit `b1909fd`, frozen rows in
-[`benchmarks/published/scripted-matrix/`](../benchmarks/published/scripted-matrix/),
-summary in [results.md](../benchmarks/published/results.md). The matrix compares `naive`
+[`benchmarks/published/scripted-matrix/`](https://github.com/KURO-1125/effectonce/tree/main/benchmarks/published/scripted-matrix/),
+summary in [results.md](https://github.com/KURO-1125/effectonce/blob/main/benchmarks/published/results.md). The matrix compares `naive`
 against `same_key` over 5,000 matched single-refund inputs (1,000 seeds × five fault plans:
 clean, timeout before commit, timeout after commit, rate limited, service unavailable),
 with at most two provider calls per intent. `guard` is not one of the two strategies in
@@ -92,8 +93,8 @@ exactly-once execution.
 ### Live batch (`qwen3:4b`, 120 runs)
 
 Source commit `b1909fd`, raw traces under
-[`benchmarks/published/live-batch/`](../benchmarks/published/live-batch/), summary in
-[published README](../benchmarks/published/README.md). One model (`qwen3:4b`, Q4_K_M), one
+[`benchmarks/published/live-batch/`](https://github.com/KURO-1125/effectonce/tree/main/benchmarks/published/live-batch/), summary in
+[published README](https://github.com/KURO-1125/effectonce/blob/main/benchmarks/published/README.md). One model (`qwen3:4b`, Q4_K_M), one
 prompt, eight synthetic cases (R01–R08), three policies, five seeds.
 
 | Policy | Passed (valid runs) | Extra effects | Notes |
@@ -147,11 +148,11 @@ this article, so no head-to-head claim is made. The existing ReplayLab product
 (`replaylab.symblee.io`) focuses on capture/replay and regression guards, an adjacent
 problem; the name collision is unrelated. A plain pytest fixture of about 50 lines also
 catches this one lost-response duplicate case; a reusable guard has to earn its extra
-complexity ([comparison with untested rows marked](DIFFERENTIATION.md)).
+complexity ([comparison with untested rows marked](https://github.com/KURO-1125/effectonce/blob/main/DIFFERENTIATION.md)).
 
 ## Reproduce it
 
-From a clone of the repository:
+From a clone of the public repository (`git clone https://github.com/KURO-1125/effectonce.git`):
 
 ```bash
 .venv/Scripts/python -m effectonce run --case R03 --policy naive --seed 7  # exit 1, duplicate
@@ -160,8 +161,8 @@ From a clone of the repository:
 .venv/Scripts/python -m pytest
 ```
 
-The repository entry point is [README.md](../README.md); the evidence file for every claim
-in this draft is [CLAIMS.md](CLAIMS.md), and the frozen benchmark tables are in
-[benchmarks/published/results.md](../benchmarks/published/results.md). If you try the
+The repository entry point is [README.md](https://github.com/KURO-1125/effectonce/blob/main/README.md); the evidence file for every claim
+in this draft is [CLAIMS.md](https://github.com/KURO-1125/effectonce/blob/main/CLAIMS.md), and the frozen benchmark tables are in
+[benchmarks/published/results.md](https://github.com/KURO-1125/effectonce/blob/main/benchmarks/published/results.md). If you try the
 guard on a real provider contract, the useful report is not "it worked" but which failure
 path fired, which key was reused and what the committed-effect ledger shows.

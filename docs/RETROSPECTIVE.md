@@ -1,16 +1,18 @@
 # Retrospective (roadmap 6.7)
 
-**Status:** local build retrospective draft, updated 2026-12-30. Roadmap 6.7 is **not
+**Status:** local build retrospective draft, prep updated 2026-12-30. Roadmap 6.7 is **not
 complete**: no external testers have run the quickstart, the repository has not been
 launched, and no real users have filed feedback. The real-user section stays open until
-after 6.5.
+after 6.5; launch drafts and the response log template are in
+[docs/LAUNCH.md](LAUNCH.md) and [findings/6.5-launch.md](findings/6.5-launch.md).
 
 ## What real users asked for
 
 Not known yet. External tester sessions = 0 (see
 [findings/5.5-observed-testers.md](findings/5.5-observed-testers.md)); launch feedback =
-none (no Show HN, Reddit or community posts made). Fill this section only with dated,
-permission-cleared notes from real sessions or issues; do not invent requests.
+none (no Show HN, Reddit or community posts made; drafts are ready, nothing posted). Fill
+this section only with dated, permission-cleared notes from real sessions or issues; do
+not invent requests.
 
 ## What broke during the build, and what changed
 

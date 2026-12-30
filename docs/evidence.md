@@ -682,3 +682,85 @@ Windows 10.0.26300 laptop with Python 3.10.10.
   video/GIF) not recorded; 6.5 (launch) not posted; 6.7 (retrospective with real-user
   feedback and GitHub `v0.2` milestone) not complete. No external comparison tool was
   installed or timed.
+
+## 2026-12-30 · Session 6.2 + 5.5/6.3/6.5 prep · packaging and manual-gate preparation (packaging commit `e85ee60`)
+
+Environment: Windows 10.0.26300, Python 3.10.10, local clean clone of `e85ee60`; fresh
+temporary venvs outside the repository. No package index upload, tester session, recording
+or launch post was performed.
+
+### Packaging changes (`e85ee60`)
+
+- `pyproject.toml`: added `readme = "README.md"`, replaced the deprecated license table and
+  classifier with PEP 639 `license = "MIT"`, raised the build requirement to
+  `setuptools>=77`, and added project URLs (Homepage/Repository/Issues/Changelog/
+  Documentation). No runtime dependency or package code changed.
+- `MANIFEST.in`: includes `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`,
+  `scenarios/acceptance.json`, both example scripts, all tracked test Python files
+  (including `tests/concurrency_support.py`) and the three benchmark scripts. Local kit
+  files remain untracked and excluded.
+- `README.md`: all 33 relative links converted to absolute
+  `https://github.com/KURO-1125/effectonce/...` URLs so the README renders on PyPI.
+  `docs/ARTICLE.md` links were converted the same way and the draft note now names the
+  public repository.
+
+### Build and artifact checks at `e85ee60`
+
+- `python -m build` from a clean clone: exit 0, **17 s**, 0 warnings.
+- Artifacts: `effectonce-0.1.0-py3-none-any.whl` **56,628 bytes**;
+  `effectonce-0.1.0.tar.gz` **105,318 bytes**.
+- `.venv/Scripts/python -m twine check dist/*`: exit 0; both artifacts **PASSED**.
+- Wheel metadata: `Metadata-Version: 2.4`, `License-Expression: MIT`,
+  `Description-Content-Type: text/markdown`, README long description present (absolute
+  public links present), project URLs present; `Requires-Python >=3.10`,
+  `Requires-Dist: pydantic>=2.5`, dev extra `pytest>=8`.
+- Sdist contents checked: package modules plus `tests/` (16 files including
+  `concurrency_support.py`), `examples/plain_pytest_fixture.py`,
+  `examples/provider_shape.py`, `benchmarks/run.py`, `benchmarks/summarize.py`,
+  `benchmarks/export_published.py`, `scenarios/acceptance.json`, `CHANGELOG.md`,
+  `CONTRIBUTING.md`, `SECURITY.md`, `LICENSE`, `README.md`, `PKG-INFO`, `pyproject.toml`,
+  `MANIFEST.in`, `setup.cfg`; no local kit, private traces or `.venv` files.
+- Fresh wheel venv (24 s phase): `pip install` from the built wheel exit 0; `-I` import
+  resolved from `site-packages\effectonce\__init__.py`, version `0.1.0`; R03 naive exit 1,
+  R03 guard exit 0, naive report exit 1 (scenario copied to temp workdir),
+  `effectonce.exe --help` exit 0.
+- Fresh sdist unpack + venv (57 s phase): `pip install ".[dev]"` exit 0; import resolved
+  from `site-packages`, version `0.1.0`; `python -m pytest` → `149 passed in 14.56s`;
+  `pytest examples/plain_pytest_fixture.py` → 2 passed; `effectonce run --policy guard` →
+  `8/8 cases passed under policy guard.`; `python examples/provider_shape.py` → exit 0
+  (`redaction check: passed`). The published live traces are not bundled in the sdist, so
+  the replay command is a repository-clone check, not an sdist check.
+
+### Documentation and manual-gate prep
+
+- `docs/PUBLISHING.md` now records the verified build/twine/wheel/sdist results and the
+  corrected TestPyPI/PyPI smoke procedure (copy `scenarios/acceptance.json` into the temp
+  workdir because the wheel does not bundle it; expected exits 0/1; token/TOTP handling).
+- `docs/DEMO.md`: beat commands re-verified at `f4021aa` (package code unchanged by
+  `e85ee60`): R03 naive exit 1 with two `order-7` 500000 effects and a 9,531-byte report
+  containing `Duplicate effect` / `Key changed across writes`; R03 guard exit 0 with report
+  `PASSED` and `reused receipt`; R08 guard exit 0 (`PASS (2/2 effects)`); replay exit 0
+  with `120/120 traces replayed identically; verdict matches 120/120.` Recording remains
+  undone.
+- `docs/TESTERS.md`: added copy-paste invitation and anonymized session note template;
+  `docs/findings/5.5-observed-testers.md` links them and still records **0 sessions**.
+- `docs/ARTICLE.md`: made publication-ready links absolute/public; still marked draft and
+  unpublished.
+- `docs/LAUNCH.md` and `docs/findings/6.5-launch.md`: added claim-safe Show HN, r/Python,
+  community and article-share drafts, preconditions, and an empty response/issues log.
+  Nothing was posted; 0 responses.
+- Updated `README.md`, `ROADMAP.md`, `CHANGELOG.md`, `docs/RETROSPECTIVE.md` and
+  `docs/CLAIMS.md` (rows 13 and 17, launch-draft check) to separate prep from completed
+  external gates.
+
+### Limits and open gates
+
+- 5.5 remains `[ ]` (0 external testers); 6.1 stranger timing remains unverified; 6.2
+  remains `[ ]` (no TestPyPI/PyPI upload; no PyPI token configured in workspace); 6.3
+  remains `[ ]` (no video/GIF); 6.5 remains `[ ]` (nothing posted); 6.7 remains `[ ]` (no
+  real-user feedback, no GitHub `v0.2` milestone).
+- Tag `v0.1.0-rc` stays on `fca7e46`; `main` adds the post-RC SQLite startup fix
+  (`8cac574`), packaging prep (`e85ee60`) and documentation prep. Published benchmark
+  artifacts and package runtime behavior were not changed.
+- GitHub Actions status for the docs-prep commit is recorded after it is pushed; the local
+  checks above do not replace the hosted matrix.

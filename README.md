@@ -57,6 +57,7 @@ Python/pip overhead and needed no change.
 | Release candidate checklist, changelog and publishing steps | [docs/RELEASE_CHECKLIST.md](https://github.com/KURO-1125/effectonce/blob/main/docs/RELEASE_CHECKLIST.md), [CHANGELOG.md](https://github.com/KURO-1125/effectonce/blob/main/CHANGELOG.md), [docs/PUBLISHING.md](https://github.com/KURO-1125/effectonce/blob/main/docs/PUBLISHING.md) |
 | Contributing, security policy, issue and PR templates | [CONTRIBUTING.md](https://github.com/KURO-1125/effectonce/blob/main/CONTRIBUTING.md), [SECURITY.md](https://github.com/KURO-1125/effectonce/blob/main/SECURITY.md), [.github/ISSUE_TEMPLATE/](https://github.com/KURO-1125/effectonce/tree/main/.github/ISSUE_TEMPLATE/) |
 | Technical article draft, claims audit and retrospective draft | [docs/ARTICLE.md](https://github.com/KURO-1125/effectonce/blob/main/docs/ARTICLE.md), [docs/CLAIMS.md](https://github.com/KURO-1125/effectonce/blob/main/docs/CLAIMS.md), [docs/RETROSPECTIVE.md](https://github.com/KURO-1125/effectonce/blob/main/docs/RETROSPECTIVE.md) |
+| Launch drafts (Show HN, r/Python, community posts) and response log (not posted yet) | [docs/LAUNCH.md](https://github.com/KURO-1125/effectonce/blob/main/docs/LAUNCH.md) and [docs/findings/6.5-launch.md](https://github.com/KURO-1125/effectonce/blob/main/docs/findings/6.5-launch.md) |
 | Demo beat sheet (video and GIF not recorded yet) | [docs/DEMO.md](https://github.com/KURO-1125/effectonce/blob/main/docs/DEMO.md) |
 | Six-week roadmap (personal, then open source) | [ROADMAP.md](https://github.com/KURO-1125/effectonce/blob/main/ROADMAP.md) |
 | Name gate checks and rename checklist | [docs/NAME.md](https://github.com/KURO-1125/effectonce/blob/main/docs/NAME.md) |
@@ -97,12 +98,15 @@ the repository is public at <https://github.com/KURO-1125/effectonce> since 2026
 Actions matrix passed 6/6 jobs on commit `8cac574` (run
 [52714995027](https://github.com/KURO-1125/effectonce/actions/runs/52714995027)); that is a
 post-RC SQLite startup-lock fix after a fresh-database race surfaced on the first run, and
-the `v0.1.0-rc` tag remains on `fca7e46`. Still missing: a TestPyPI/PyPI release, a
-recorded demo video or GIF, launch posts and real-user feedback (6.2, 6.3, 6.5, 6.7).
-Observed external tester sessions are pending (5.5; protocol in
-[docs/TESTERS.md](https://github.com/KURO-1125/effectonce/blob/main/docs/TESTERS.md), 0 recorded), and a stranger opening a useful issue in
-under a minute (the 6.1 proof) has not been tested. No customer, payment or production
-readiness is claimed.
+the `v0.1.0-rc` tag remains on `fca7e46`. Local prep is in place: clean-clone distributions
+build at `e85ee60` and pass `twine check`, fresh wheel/sdist smoke checks pass (see
+[docs/PUBLISHING.md](https://github.com/KURO-1125/effectonce/blob/main/docs/PUBLISHING.md)),
+and tester invitation/template, verified demo beats and launch drafts are ready. Still
+missing: a TestPyPI/PyPI release, a recorded demo video or GIF, launch posts and real-user
+feedback (6.2, 6.3, 6.5, 6.7). Observed external tester sessions are pending (5.5; protocol
+in [docs/TESTERS.md](https://github.com/KURO-1125/effectonce/blob/main/docs/TESTERS.md), 0
+recorded), and a stranger opening a useful issue in under a minute (the 6.1 proof) has not
+been tested. No customer, payment or production readiness is claimed.
 
 **Trade-offs** • Runs on the existing 8 GB GPU with one local Qwen3 4B request at a time.
 Scripted tests cover scale and live runs cover agent behavior. No cloud account, paid GPU

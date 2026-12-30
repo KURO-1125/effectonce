@@ -1,11 +1,30 @@
 # Demo beat sheet (roadmap 6.3)
 
-**Status:** not recorded. No demo video or GIF exists yet. Record it only after the public
-repo URL works, and do not paste terminal prompts containing secrets or private paths you
-do not want published.
+**Status:** not recorded. No demo video or GIF exists yet. Beat commands and outputs were
+re-verified on 2026-12-30 at main `f4021aa` (package code unchanged by the later
+packaging/docs commits). Record it only after the public repo URL works, and do not paste
+terminal prompts containing secrets or private paths you do not want published.
 
 Target length: 60–90 seconds. Use a clean terminal with small readable font and a browser
 window open to the generated single-file report. Use only synthetic data.
+
+## Verified beat outputs (2026-12-30)
+
+From a repository checkout with `.venv` installed (`pip install -e ".[dev]"`):
+
+| Beat | Command | Exit | Observed output |
+|---|---|---:|---|
+| 1–2 | `run --case R03 --policy naive --seed 7` | 1 | `FAILED CHECKS (effects_match)`, `actual=[('order-7', 500000), ('order-7', 500000)]`; trace `.effectonce\runs\R03-naive-s7.json` |
+| 3 | `report .effectonce\runs\R03-naive-s7.json` | 1 | `report: .effectonce\runs\R03-naive-s7.html (FAILED CHECKS)`; 9,531-byte HTML; report contains `Duplicate effect` and `Key changed across writes`, keys `R03-I1-k1` and `R03-I1-k2` |
+| 4 | `run --case R03 --policy guard --seed 7` | 0 | `PASS (1/1 effects)`; trace `.effectonce\runs\R03-guard-s7.json` |
+| 4 | `report .effectonce\runs\R03-guard-s7.json` | 0 | `report: .effectonce\runs\R03-guard-s7.html (PASSED)`; report contains `PASSED` and `reused receipt` |
+| 5 | `run --case R08 --policy guard --seed 7` | 0 | `PASS (2/2 effects)` |
+| optional | `replay benchmarks/published/live-batch/traces` | 0 | `120/120 traces replayed identically; verdict matches 120/120.` |
+
+Warm the environment before recording: create/install `.venv`, run the naive and guard
+commands once, open both reports, then clear the terminal (or use a fresh terminal pane) so
+the capture only shows the five beats. Rehearse `git rev-parse --short HEAD` to report the
+release commit in the published notes, not on screen if it shows a local path.
 
 ## Beats
 

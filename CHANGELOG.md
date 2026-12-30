@@ -5,11 +5,11 @@ local release-candidate tag is `v0.1.0-rc` (2026-12-29).
 
 **Release status (2026-12-30):** the repository is public at
 <https://github.com/KURO-1125/effectonce>; the local release-candidate tag `v0.1.0-rc` points
-to `fca7e46`, and `main` adds one post-RC SQLite startup fix (`8cac574`). The package has
-not been published to TestPyPI or PyPI. Roadmap 5.5 (observed external testers), 6.1
-(stranger under-a-minute issue proof), 6.2 (publish), 6.3 (recorded demo), 6.5 (launch) and
-6.7 (retrospective with real-user feedback) remain open; 5.6 is recorded in
-[ROADMAP.md](ROADMAP.md).
+to `fca7e46`, and `main` adds one post-RC SQLite startup fix (`8cac574`) plus packaging and
+documentation prep (`e85ee60` and docs). The package has not been published to TestPyPI or
+PyPI. Roadmap 5.5 (observed external testers), 6.1 (stranger under-a-minute issue proof),
+6.2 (publish), 6.3 (recorded demo), 6.5 (launch) and 6.7 (retrospective with real-user
+feedback) remain open; 5.6 is recorded in [ROADMAP.md](ROADMAP.md).
 
 ## [0.1.0] - 2026-12-29 · release candidate `v0.1.0-rc`
 
@@ -95,4 +95,11 @@ not been published to TestPyPI or PyPI. Roadmap 5.5 (observed external testers),
   (Ubuntu, Python 3.12) in the two-process concurrency test; the guard invariant itself was
   unchanged.
 
-## [0.1.0] - 2026-12-29 · release candidate `v0.1.0-rc`
+### Changed
+
+- PyPI packaging prep (`e85ee60`): `pyproject.toml` now declares the README long
+  description, PEP 639 `license = "MIT"`, and project URLs; `MANIFEST.in` includes the
+  test-support files, examples, benchmark scripts and `scenarios/acceptance.json` in the
+  sdist; README and article links now use absolute public-repository URLs. No package
+  runtime behavior changed; wheel and sdist build cleanly and pass `twine check`.
+

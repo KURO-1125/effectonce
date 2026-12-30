@@ -74,6 +74,61 @@ For each session, log in
 - privacy: no real names, secrets, private repos or private traces in notes; keep raw
   notes private and publish only anonymized findings.
 
+## Copy-paste invitation
+
+Send this to one developer at a time (email, DM or Discord); replace only the scheduling
+line:
+
+> Hi [name] — I built a small open-source Python tool called EffectOnce and I am looking
+> for 20–30 minutes of feedback from developers who have never used it. It is a local
+> fault harness that shows how a refund agent can pay twice after a lost response, and how
+> a guard prevents the duplicate.
+>
+> Would you be willing to share your screen and try the quickstart from the public repo
+> https://github.com/KURO-1125/effectonce while I stay quiet and take anonymized notes on
+> where you get stuck? You only need git and a terminal; no payment or refund knowledge is
+> needed. I will not record video or your name, and you can stop anytime. The main path is
+> cloning the repo, creating a venv, and running two short commands from
+> `docs/TUTORIAL.md` (about 10 minutes if installs go smoothly).
+>
+> Are you free [two specific time options]? If now is not a good time, no problem.
+
+Do not send the repository as a zip and do not pre-explain the guard or the report. If
+someone wants to try asynchronously, ask them to note the exact command and output where
+they pause and send anonymized notes instead of a screen recording.
+
+## Anonymized session note template
+
+Keep raw notes private; copy only the anonymized version into
+[findings/5.5-observed-testers.md](findings/5.5-observed-testers.md).
+
+```text
+Session: T[1]
+Date: YYYY-MM-DD
+Background: [peer / OSS community / local developer; no name]
+OS / Python: [e.g. Windows 11 / Python 3.12.4]
+Commit: [git rev-parse --short HEAD]
+Start method: [public clone / bundle clone / local clone]
+Consent for anonymized notes: yes
+Minutes: [total]
+Outcome: [correct unaided / correct with hint / not reached]
+Correct-result criteria met:
+- naive exit 1 observed: [yes/no]
+- guard exit 0 observed: [yes/no]
+- tester pointed to two writes / changed key: [yes/no + quote]
+- tester explained read-back by key: [yes/no + quote]
+
+Stumbles (one per line):
+- Step: [tutorial section / command]
+  Observed: [exact command, error text or quote]
+  Severity: [blocker / major / minor]
+  Hinted: [yes/no]
+  Fix candidate: [none yet / idea]
+
+Optional steps attempted: [tests / provider example / none]
+Anything else: [short quote or none]
+```
+
 ## After the sessions
 
 List every stumble, fix the top three, and re-check one tester if a fix changes the
