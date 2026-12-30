@@ -19,7 +19,7 @@ from .provider import (
     RefundRejected,
     ServiceUnavailable,
 )
-from .runner import CaseResult, build_agent, build_case_result
+from .runner import POLICIES, CaseResult, build_agent, build_case_result
 
 TRACE_SCHEMA = "effectonce.trace.v1"
 
@@ -148,10 +148,14 @@ def validate_trace(trace: Any) -> dict[str, Any]:
         raise TraceFormatError(f"unsupported trace schema {trace.get('schema')!r}; expected {TRACE_SCHEMA!r}")
     if trace.get("mode") not in ("scripted", "live"):
         raise TraceFormatError(f"unknown trace mode {trace.get('mode')!r}")
+    if trace.get("policy") not in POLICIES:
+        raise TraceFormatError(f"missing or unknown trace policy {trace.get('policy')!r}")
     try:
-        RefundCase.model_validate(trace.get("case"))
+        case = RefundCase.model_validate(trace.get("case"))
     except Exception as exc:
         raise TraceFormatError(f"trace case is missing or invalid: {exc}") from exc
+    if trace.get("case_id") != case.id:
+        raise TraceFormatError(f"trace case_id {trace.get('case_id')!r} does not match case {case.id!r}")
     _orders_from_trace(trace)
     if not isinstance(trace.get("deliveries"), list) or not isinstance(trace.get("result"), dict):
         raise TraceFormatError("trace is missing deliveries or result")
@@ -166,7 +170,11 @@ def save_trace(trace: dict[str, Any], path: str | Path) -> Path:
 
 
 def load_trace(path: str | Path) -> dict[str, Any]:
-    return validate_trace(json.loads(Path(path).read_text(encoding="utf-8")))
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise TraceFormatError(f"cannot read trace: {exc}") from exc
+    return validate_trace(data)
 
 
 # --------------------------------------------------------------------------- scripted

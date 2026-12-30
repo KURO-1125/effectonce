@@ -48,6 +48,23 @@ def test_finish_attempt_only_once():
     assert ledger.attempts(intent.intent_id)[0].outcome == "timeout"
 
 
+def test_stale_worker_cannot_reopen_a_resolved_intent():
+    ledger = Ledger()
+    intent = _intent()
+    key = derive_key(intent.intent_id)
+    pending = ledger.upsert_intent(intent, key)
+    first = ledger.begin_attempt(intent.intent_id, key, observed=pending, max_calls=3)
+    assert ledger.begin_attempt(intent.intent_id, key, observed=pending, max_calls=3) is None
+    second = ledger.begin_attempt(intent.intent_id, key, max_calls=3)
+    ledger.mark_outcome(intent.intent_id, first, "timeout", "ambiguous")
+    assert ledger.get_intent(intent.intent_id).state == "in_flight"
+    ledger.complete_resolved(intent.intent_id, second, "success", _receipt())
+    ledger.set_state(intent.intent_id, "unresolved", "late timeout")
+    assert ledger.begin_attempt(intent.intent_id, key, max_calls=3) is None
+    row = ledger.get_intent(intent.intent_id)
+    assert (row.state, row.reason, row.attempts) == ("resolved", None, 2)
+
+
 def test_one_effect_per_key_and_per_intent():
     ledger = Ledger()
     intent = _intent()

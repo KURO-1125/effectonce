@@ -182,6 +182,38 @@ def test_replay_rejects_unknown_schema_and_invalid_cases():
         replay_scripted_trace(make_live_trace(_case("R01"), "guard", suite.orders, ScriptedSource([_decision("finish", "R01-I1", "success")])))
 
 
+def test_wrong_case_label_cannot_replay_as_identical():
+    trace = make_scripted_trace(_case("R03"), "guard", load_suite().orders, seed=7)
+    trace["case_id"] = "R08"
+    with pytest.raises(TraceFormatError, match="case_id"):
+        replay_trace(trace)
+
+
+def test_missing_policy_is_a_trace_format_error(tmp_path, capsys):
+    from effectonce.__main__ import main
+
+    trace = make_scripted_trace(_case("R03"), "guard", load_suite().orders)
+    del trace["policy"]
+    with pytest.raises(TraceFormatError, match="policy"):
+        replay_trace(trace)
+    path = save_trace(trace, tmp_path / "missing-policy.json")
+    for command in ("report", "replay"):
+        assert main([command, str(path)]) == 2
+        assert "policy" in capsys.readouterr().out
+
+
+def test_replay_rejects_unknown_live_policy_and_truncated_json(tmp_path):
+    trace = make_live_trace(_case("R01"), "guard", load_suite().orders,
+                            ScriptedSource([_decision("finish", "R01-I1", "success")]))
+    trace["policy"] = "guess"
+    with pytest.raises(TraceFormatError, match="policy"):
+        replay_trace(trace)
+    path = tmp_path / "truncated.json"
+    path.write_text("{", encoding="utf-8")
+    with pytest.raises(TraceFormatError, match="cannot read trace"):
+        replay_file(path)
+
+
 def test_replay_cli_exit_codes(tmp_path, capsys):
     from effectonce.__main__ import main
 

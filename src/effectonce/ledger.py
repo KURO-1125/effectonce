@@ -13,6 +13,7 @@ from .contracts import Intent
 from .provider import Receipt
 
 STATES = ("pending", "in_flight", "ambiguous", "resolved", "denied", "failed", "unresolved")
+REASON_ATTEMPT_BUDGET_EXHAUSTED = "attempt_budget_exhausted"
 
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS intents (
@@ -226,21 +227,36 @@ class Ledger:
             raise LedgerError(f"unknown state {state!r}")
         with self._tx() as conn:
             cur = conn.execute(
-                "UPDATE intents SET state = ?, reason = ?, updated_at = ? WHERE intent_id = ?",
+                "UPDATE intents SET state = ?, reason = ?, updated_at = ? WHERE intent_id = ? "
+                "AND state IN ('pending', 'in_flight', 'ambiguous')",
                 (state, reason, self._now(), intent_id),
             )
-            if cur.rowcount != 1:
+            if cur.rowcount != 1 and self._select_intent(conn, intent_id) is None:
                 raise LedgerError(f"unknown intent {intent_id}")
 
-    def begin_attempt(self, intent_id: str, key: str) -> int:
-        now = self._now()
+    def begin_attempt(
+        self, intent_id: str, key: str, *, observed: IntentRow | None = None, max_calls: int | None = None
+    ) -> int | None:
+        """Reserve a call under the write lock. None means reload before doing any I/O."""
         with self._tx() as conn:
-            row = conn.execute("SELECT 1 FROM intents WHERE intent_id = ?", (intent_id,)).fetchone()
+            row = self._select_intent(conn, intent_id)
             if row is None:
                 raise LedgerError(f"unknown intent {intent_id}")
-            next_no = conn.execute(
-                "SELECT COALESCE(MAX(attempt_no), 0) + 1 AS n FROM attempts WHERE intent_id = ?", (intent_id,)
-            ).fetchone()["n"]
+            if key != row["key"] or not row["authorized"]:
+                raise LedgerConflict(f"invalid attempt for intent {intent_id}")
+            # A competing worker may have sent a write since our last read-back.
+            if observed is not None and self._to_row(row) != observed:
+                return None
+            if row["state"] not in ("pending", "in_flight", "ambiguous"):
+                return None
+            now = self._now()
+            if max_calls is not None and row["attempts"] >= max_calls:
+                conn.execute(
+                    "UPDATE intents SET state = 'unresolved', reason = ?, updated_at = ? WHERE intent_id = ?",
+                    (REASON_ATTEMPT_BUDGET_EXHAUSTED, now, intent_id),
+                )
+                return None
+            next_no = row["attempts"] + 1
             conn.execute(
                 "INSERT INTO attempts (intent_id, attempt_no, key, started_at) VALUES (?, ?, ?, ?)",
                 (intent_id, next_no, key, now),
@@ -270,9 +286,13 @@ class Ledger:
         now = self._now()
         with self._tx() as conn:
             self._finish_attempt(conn, intent_id, attempt_no, outcome)
+            # Always retain the attempt history. Only the latest pending response
+            # can change state, and it cannot undo a reconciled receipt.
             conn.execute(
-                "UPDATE intents SET state = ?, reason = ?, updated_at = ? WHERE intent_id = ?",
-                (state, reason, now, intent_id),
+                "UPDATE intents SET state = ?, reason = ?, updated_at = ? "
+                "WHERE intent_id = ? AND state = 'in_flight' AND "
+                "? = (SELECT MAX(attempt_no) FROM attempts WHERE intent_id = ?)",
+                (state, reason, now, intent_id, attempt_no, intent_id),
             )
 
     def record_effect(self, intent_id: str, receipt: Receipt) -> bool:

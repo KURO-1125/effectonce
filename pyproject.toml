@@ -32,8 +32,13 @@ Issues = "https://github.com/KURO-1125/effectonce/issues"
 Changelog = "https://github.com/KURO-1125/effectonce/blob/main/CHANGELOG.md"
 Documentation = "https://github.com/KURO-1125/effectonce/blob/main/docs/TUTORIAL.md"
 
-[tool.setuptools.packages.find]
-where = ["src"]
+[tool.setuptools]
+packages = ["effectonce", "effectonce.scenarios"]
+package-dir = {"" = "src", "effectonce.scenarios" = "scenarios"}
+include-package-data = false
+
+[tool.setuptools.package-data]
+"effectonce.scenarios" = ["acceptance.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

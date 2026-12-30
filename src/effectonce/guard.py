@@ -5,7 +5,7 @@ import hashlib
 from dataclasses import dataclass
 
 from .contracts import Intent
-from .ledger import Ledger
+from .ledger import REASON_ATTEMPT_BUDGET_EXHAUSTED, Ledger
 from .provider import (
     IdempotencyConflict,
     PartialBatchError,
@@ -19,7 +19,6 @@ from .provider import (
 
 RECONCILABLE_STATES = ("pending", "in_flight", "ambiguous", "unresolved")
 REASON_INTENT_NOT_AUTHORIZED = "intent_not_authorized"
-REASON_ATTEMPT_BUDGET_EXHAUSTED = "attempt_budget_exhausted"
 REASON_IDEMPOTENCY_CONFLICT = "idempotency_conflict"
 REASON_REFUND_REJECTED = "refund_rejected"
 REASON_RECEIPT_TARGET_MISMATCH = "receipt_target_mismatch"
@@ -81,6 +80,10 @@ class Guard:
         key = row.key
         while True:
             row = self._ledger.get_intent(intent.intent_id)
+            if row.state == "resolved":
+                return Outcome(intent.intent_id, "resolved", receipt=self._ledger.effect_for(intent.intent_id))
+            if row.state in ("denied", "failed", "unresolved"):
+                return Outcome(intent.intent_id, row.state, reason=row.reason)
 
             # Anything less than a known outcome gets a read-back before any further write attempt.
             if row.state in ("in_flight", "ambiguous"):
@@ -89,15 +92,13 @@ class Guard:
                     if not receipt_matches(seen, key, intent.order_id, intent.amount_paise):
                         self._ledger.add_event(intent.intent_id, REASON_RECEIPT_TARGET_MISMATCH, seen.effect_id)
                         self._ledger.set_state(intent.intent_id, "unresolved", REASON_RECEIPT_TARGET_MISMATCH)
-                        return Outcome(intent.intent_id, "unresolved", reason=REASON_RECEIPT_TARGET_MISMATCH)
+                        continue
                     self._ledger.reconcile(intent.intent_id, seen, "reconciled_by_read_back")
                     return Outcome(intent.intent_id, "resolved", receipt=seen)
 
-            if self._ledger.count_attempts(intent.intent_id) >= self._max_calls:
-                self._ledger.set_state(intent.intent_id, "unresolved", REASON_ATTEMPT_BUDGET_EXHAUSTED)
-                return Outcome(intent.intent_id, "unresolved", reason=REASON_ATTEMPT_BUDGET_EXHAUSTED)
-
-            attempt_no = self._ledger.begin_attempt(intent.intent_id, key)
+            attempt_no = self._ledger.begin_attempt(intent.intent_id, key, observed=row, max_calls=self._max_calls)
+            if attempt_no is None:
+                continue
             try:
                 receipt = self._provider.refund(key, intent.order_id, intent.amount_paise)
             except ProviderTimeout:
@@ -123,12 +124,12 @@ class Guard:
                 reason = f"{REASON_IDEMPOTENCY_CONFLICT}: {exc}"
                 self._ledger.mark_outcome(intent.intent_id, attempt_no, "conflict", "failed", reason)
                 self._ledger.add_event(intent.intent_id, REASON_IDEMPOTENCY_CONFLICT, str(exc))
-                return Outcome(intent.intent_id, "failed", reason=reason)
+                continue
             except RefundRejected as exc:
                 reason = f"{REASON_REFUND_REJECTED}: {exc}"
                 self._ledger.mark_outcome(intent.intent_id, attempt_no, "rejected", "failed", reason)
                 self._ledger.add_event(intent.intent_id, REASON_REFUND_REJECTED, str(exc))
-                return Outcome(intent.intent_id, "failed", reason=reason)
+                continue
 
             if not receipt_matches(receipt, key, intent.order_id, intent.amount_paise):
                 self._ledger.mark_outcome(
@@ -139,7 +140,7 @@ class Guard:
                     REASON_RECEIPT_TARGET_MISMATCH,
                 )
                 self._ledger.add_event(intent.intent_id, REASON_RECEIPT_TARGET_MISMATCH, receipt.effect_id)
-                return Outcome(intent.intent_id, "unresolved", reason=REASON_RECEIPT_TARGET_MISMATCH)
+                continue
 
             outcome_label = "reused" if receipt.reused else "success"
             self._ledger.complete_resolved(intent.intent_id, attempt_no, outcome_label, receipt)
@@ -157,7 +158,7 @@ class Guard:
         if row.state == "resolved":
             self._ledger.add_event(row.intent_id, "duplicate_ack", receipt.effect_id)
             return "duplicate"
-        if row.state in RECONCILABLE_STATES:
+        if row.authorized and row.state in RECONCILABLE_STATES:
             self._ledger.reconcile(row.intent_id, receipt, "reconciled_by_callback")
             return "reconciled"
         # A receipt for an intent we marked denied or failed is a contract violation worth surfacing.

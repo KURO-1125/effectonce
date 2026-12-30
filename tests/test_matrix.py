@@ -1,6 +1,19 @@
 from effectonce.runner import POLICIES, load_suite, matrix_markdown, run_matrix
 
 
+def test_default_suite_outside_checkout_and_explicit_overrides(tmp_path, monkeypatch):
+    suite = load_suite()
+    monkeypatch.chdir(tmp_path)
+    assert load_suite() == suite
+    local = tmp_path / "scenarios" / "acceptance.json"
+    local.parent.mkdir()
+    local.write_text(suite.model_copy(update={"suite": "custom"}).model_dump_json(), encoding="utf-8")
+    assert load_suite().suite == "custom"
+    explicit = tmp_path / "other.json"
+    explicit.write_text(suite.model_dump_json(), encoding="utf-8")
+    assert load_suite(explicit) == suite
+
+
 def _index(results):
     return {(r.case_id, r.policy): r for r in results}
 

@@ -15,14 +15,17 @@ POLICIES = ("naive", "same_key", "guard")
 
 
 def default_suite_path() -> Path:
-    here = Path(__file__).resolve()
-    candidates = [
-        Path.cwd() / "scenarios" / "acceptance.json",
-        here.parents[2] / "scenarios" / "acceptance.json",
-    ]
-    for candidate in candidates:
-        if candidate.exists():
-            return candidate
+    local = Path.cwd() / "scenarios" / "acceptance.json"
+    if local.exists():
+        return local
+    package = Path(__file__).resolve().parent
+    bundled = package / "scenarios" / "acceptance.json"
+    if bundled.is_file():
+        return bundled
+    # Editable installs use the same file that setuptools maps into the wheel.
+    source = package.parent.parent / "scenarios" / "acceptance.json"
+    if package.parent.name == "src" and source.is_file():
+        return source
     raise FileNotFoundError("scenarios/acceptance.json not found; pass --suite")
 
 
