@@ -1,15 +1,17 @@
 # Publishing procedure (roadmap 6.2)
 
-**Status:** local packaging prep complete at commit `e85ee60` (2026-12-30); **not
-uploaded**. The repository is public, but no TestPyPI/PyPI token is configured in this
-workspace and no package exists on either index. Keep roadmap 6.2 unchecked until a
-fresh-environment install from the index works. This file records the verified local
-steps and the remaining manual upload checks.
+**Status:** local packaging prep complete at commit `e85ee60` and rebuilt at current prep
+HEAD `d316897` (2026-12-30); **not uploaded**. The repository is public, but no
+TestPyPI/PyPI token is configured in this workspace and no package exists on either index.
+Keep roadmap 6.2 unchecked until a fresh-environment install from the index works. This
+file records the verified local steps and the remaining manual upload checks.
 
 ## 1. Preconditions
 
 - Repository is public (2026-12-30) and the GitHub Actions matrix is green at the
-  packaging/docs prep commit (see [evidence.md](evidence.md) and the latest Actions run).
+  packaging/docs prep commit `d316897` (run
+  [52719378173](https://github.com/KURO-1125/effectonce/actions/runs/52719378173), 6/6
+  jobs; see [evidence.md](evidence.md)).
 - `pyproject.toml` and `src/effectonce/__init__.py` both say `version = "0.1.0"`.
 - Local release checks in [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) pass from a clean
   clone at the release commit; the packaging checks below passed at `e85ee60`.
@@ -50,6 +52,7 @@ Environment: Windows 10.0.26300, Python 3.10.10.
 | Sdist contents | package modules + `tests/` (including `concurrency_support.py`), both example scripts, three benchmark scripts, `scenarios/acceptance.json`, `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, `LICENSE`, `README.md`; no local kit or private files |
 | Fresh wheel venv | install exit 0; module resolved from `site-packages`, version `0.1.0`; R03 naive exit 1, R03 guard exit 0, naive report exit 1, `effectonce.exe --help` exit 0; 24 s for the phase |
 | Fresh sdist unpack + venv | install `.[dev]` exit 0; `149 passed in 14.56s`; plain pytest fixture 2 passed; full guard suite 8/8 passed; provider example exit 0; 57 s for the phase |
+| Rebuild at current prep HEAD `d316897` (after README/docs edits) | exit 0, 16 s, 0 warnings; wheel 56,822 bytes; sdist 105,933 bytes; `twine check` PASSED both |
 
 The wheel does not bundle `scenarios/acceptance.json`; the package resolves the default
 suite from `scenarios/acceptance.json` in the working directory or the repository

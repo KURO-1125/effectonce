@@ -762,5 +762,22 @@ or launch post was performed.
 - Tag `v0.1.0-rc` stays on `fca7e46`; `main` adds the post-RC SQLite startup fix
   (`8cac574`), packaging prep (`e85ee60`) and documentation prep. Published benchmark
   artifacts and package runtime behavior were not changed.
-- GitHub Actions status for the docs-prep commit is recorded after it is pushed; the local
-  checks above do not replace the hosted matrix.
+- GitHub Actions status for the docs-prep commit was recorded after it was pushed (below);
+  the local checks above do not replace the hosted matrix.
+
+### Final prep HEAD build and hosted CI (`d316897`)
+
+- Rebuilt from a clean clone at `d316897` (after docs/README edits): `python -m build`
+  exit 0, **16 s**, 0 warnings; wheel **56,822 bytes**, sdist **105,933 bytes**;
+  `twine check dist/*` both **PASSED**; `git status --short` clean. Package code,
+  dependencies and `scenarios/acceptance.json` are unchanged from `e85ee60`, so the fresh
+  wheel/sdist install runs above remain valid; README text in the artifact is the newer
+  one.
+- GitHub Actions run [52719378173](https://github.com/KURO-1125/effectonce/actions/runs/52719378173)
+  on `d316897` completed `success` at 2026-12-30T09:17:29Z; commit check-runs show all
+  6 jobs completed `success` (`ubuntu-latest` and `windows-latest`, Python 3.10/3.11/3.12).
+  The earlier docs-prep commit `3d0e6fa` run
+  [52719269076](https://github.com/KURO-1125/effectonce/actions/runs/52719269076) also
+  completed `success` 6/6.
+- A docs-only commit records these results after the build; it does not change package
+  inputs, benchmarks or the `v0.1.0-rc` tag.
